@@ -47,7 +47,7 @@ const orgSchema = {
     name: `Лицензия Минкультуры РФ № ${SITE.licence.number}`,
   },
   knowsAbout: ['объекты культурного наследия', 'ПСД', 'ГИКЭ', 'авторский надзор', 'лазерное сканирование'],
-  ...(Astro.site ? { url: Astro.site.href } : {}),
+  ...(Astro.site ? { url: new URL(withBase('/'), Astro.site).href } : {}),
   ...(SITE.contacts.email ? { email: SITE.contacts.email } : {}),
   ...(SITE.contacts.phone ? { telephone: SITE.contacts.phone } : {}),
   sameAs: [SITE.contacts.telegram],
