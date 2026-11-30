@@ -13,19 +13,13 @@ import People from '../components/People.astro';
 import Credentials from '../components/Credentials.astro';
 import LeadForm from '../components/LeadForm.astro';
 import Contacts from '../components/Contacts.astro';
-import { groupByStage, parseRussiaGeo, silhouetteToSvg } from '../lib/geo.mjs';
+import { groupByStage, parseRussiaGeo } from '../lib/geo.mjs';
 import rawGeo from '../data/russia.geojson?raw';
 
 // Битые данные уронят сборку с понятным сообщением, а не карту в браузере.
 const geo = parseRussiaGeo(rawGeo);
 const groups = groupByStage(geo.objects);
 const locations = new Set(geo.objects.map((object) => object.location)).size;
-
-const silhouette = silhouetteToSvg(geo.country.geometry.coordinates, geo.objects, {
-  width: 720,
-  height: 420,
-  padding: 8,
-});
 
 const stats = [
   { value: String(geo.objects.length), label: 'объектов в портфеле' },
@@ -41,7 +35,7 @@ const description = `Обследование, концепция и ПСД по
   title="Приспособление ОКН под ключ — «Лаборатория Наследие» | лицензия МКРФ 21688"
   description={description}
 >
-  <Hero stats={stats} silhouette={silhouette} />
+  <Hero stats={stats} />
   <Services />
   <Geography geo={geo} />
   <Proof done={groups.done.length} total={geo.objects.length} />
