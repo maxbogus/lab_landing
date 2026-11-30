@@ -1,0 +1,104 @@
+/* =========================================================================
+   ПСК «Наследие» — дизайн-токены и оси матрицы.
+   Ось Y (палитры) переключается ТОЛЬКО подменой значений :root-переменных
+   через атрибут data-palette. Перерисовка мгновенная, без JS-рекомпозиции.
+   ========================================================================= */
+
+/* --- 1. Материальная память (дефолт): академичность, фундаментальность --- */
+:root,
+:root[data-palette='material'] {
+  --bg-base: #f4f1ea;          /* теплый камень */
+  --bg-surface: #fbfaf6;
+  --bg-elevated: #ffffff;
+  --text-primary: #2c2c2c;     /* графит */
+  --text-muted: #7a736a;
+  --accent-action: #a63c3c;    /* терракота: кнопки, активные маркеры */
+  --accent-secondary: #d4af37; /* приглушенное золото: статусы «Реализовано» */
+  --geo-fill: #e7e1d3;
+  --geo-stroke: #b9af9a;
+  --map-grid: rgba(44, 44, 44, 0.08);
+  --marker-concept: #a63c3c;
+  --marker-okn-regional: #d4af37;
+  --marker-okn-federal: #2c2c2c;
+  --shadow-sheet: 0 -12px 48px rgba(44, 44, 44, 0.25);
+}
+
+/* --- 2. Архитектурный модерн: премиальность, эксклюзивность ------------- */
+:root[data-palette='modern'] {
+  --bg-base: #1a1d1f;          /* глубокий антрацит */
+  --bg-surface: #22262a;
+  --bg-elevated: #2a2f34;
+  --text-primary: #e8e6e1;     /* мраморная крошка */
+  --text-muted: #9aa0a3;
+  --accent-action: #4a6c6f;    /* окисленная медь */
+  --accent-secondary: #c8b273; /* латунь */
+  --geo-fill: #262b30;
+  --geo-stroke: #3d464c;
+  --map-grid: rgba(232, 230, 225, 0.06);
+  --marker-concept: #c8b273;
+  --marker-okn-regional: #4a6c6f;
+  --marker-okn-federal: #e8e6e1;
+  --shadow-sheet: 0 -12px 48px rgba(0, 0, 0, 0.6);
+}
+
+/* --- 3. Цифровая реставрация: технологичность, смарт-инженерия ---------- */
+:root[data-palette='digital'] {
+  --bg-base: #fafafa;          /* холодный белый */
+  --bg-surface: #ffffff;
+  --bg-elevated: #ffffff;
+  --text-primary: #0f172a;     /* чернильно-синий */
+  --text-muted: #64748b;
+  --accent-action: #0d9488;    /* лазерный бирюзовый */
+  --accent-secondary: #f59e0b; /* янтарь */
+  --geo-fill: #edf1f2;
+  --geo-stroke: #cbd5e1;
+  --map-grid: rgba(15, 23, 42, 0.06);
+  --marker-concept: #f59e0b;
+  --marker-okn-regional: #0d9488;
+  --marker-okn-federal: #0f172a;
+  --shadow-sheet: 0 -12px 48px rgba(15, 23, 42, 0.18);
+}
+
+:root {
+  /* Прочие токены (не зависят от палитры) */
+  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --radius-s: 6px;
+  --radius-m: 12px;
+  --radius-l: 20px;
+  --tap: 44px;                 /* зона касания, mobile-first */
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* Смена палитры — мгновенная, но цвета плавно догоняют (учёт RDM ниже) */
+html {
+  background: var(--bg-base);
+  color: var(--text-primary);
+  transition: background-color 0.25s var(--ease), color 0.25s var(--ease);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  line-height: 1.55;
+  -webkit-text-size-adjust: 100%;
+}
+
+a { color: var(--accent-action); }
+
+:focus-visible {
+  outline: 2px solid var(--accent-action);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { transition: none; }
+  *, *::before, *::after {
+    animation-duration: 0.001s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001s !important;
+    scroll-behavior: auto !important;
+  }
+}

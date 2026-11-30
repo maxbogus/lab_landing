@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ru" data-palette={ Astro.props.palette ?? 'material' }>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{Astro.props.title ?? 'ПСК «Наследие» — карта объектов и технологий'}</title>
+    <meta name="description" content={Astro.props.description ?? 'География объектов культурного наследия в портфеле ПСК «Наследие»: обследование, концепции, ПСД, ДОМ.РФ.'} />
+    <meta name="theme-color" content="#f4f1ea" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23A63C3C'/><path d='M16 5l9 7v15H7V12z' fill='none' stroke='%23F4F1EA' stroke-width='2.5'/></svg>" />
+    <!-- Анти-мигание палитры: читаем сохранённый выбор до первого рендера -->
+    <script is:inline>
+      try {
+        var p = localStorage.getItem('nh-palette');
+        if (p) document.documentElement.dataset.palette = p;
+      } catch (e) {}
+    </script>
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">К содержанию</a>
+    <header class="site-header">
+      <div class="wrap site-header__in">
+        <span class="brand">
+          <span class="brand__mark" aria-hidden="true"></span>
+          ПСК&nbsp;«Наследие»
+        </span>
+        <span class="brand__tag">Прототип карты присутствия · v0.1</span>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>© {new Date().getFullYear()} ПСК «Наследие». Геоданные: Natural Earth (public domain), упрощение low-poly.</p>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+  @import '../styles/tokens.css';
+
+  .skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    background: var(--accent-action);
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 0 0 var(--radius-s) 0;
+    z-index: 100;
+  }
+  .skip-link:focus { left: 0; }
+
+  .wrap {
+    width: min(100% - 32px, 1120px);
+    margin-inline: auto;
+  }
+
+  .site-header {
+    border-bottom: 1px solid var(--geo-stroke);
+    background: var(--bg-surface);
+  }
+  .site-header__in {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding-block: 14px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+  .brand__mark {
+    width: 14px;
+    height: 14px;
+    border-radius: 3px;
+    background: var(--accent-action);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-action) 22%, transparent);
+  }
+  .brand__tag {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+  }
+
+  .site-footer {
+    margin-top: 64px;
+    border-top: 1px solid var(--geo-stroke);
+    color: var(--text-muted);
+    font-size: 0.85rem;
+  }
+  .site-footer .wrap { padding-block: 20px; }
+
+  h1, h2, h3 { line-height: 1.2; text-wrap: balance; }
+</style>
