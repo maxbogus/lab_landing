@@ -77,3 +77,9 @@ export const STATUS_LABELS = {
   'okn-regional': 'ОКН регионального значения',
   concept: 'Концепция / ЗКЗ',
 };
+
+/** Две группы клиентской легенды: реализовано / в работе. */
+export const STAGE_LABELS = {
+  done: 'Реализовано',
+  'in-progress': 'В работе',
+};

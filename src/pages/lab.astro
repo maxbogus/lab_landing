@@ -1,0 +1,115 @@
+---
+/**
+ * /lab — внутренний стенд: матрица «механика × палитра».
+ * Сюда перенесены переключатели и полоса стадий, чтобы главная продавала,
+ * а технологичность можно было показать отдельно.
+ */
+import Base from '../layouts/Base.astro';
+import MatrixControls from '../components/MatrixControls.astro';
+import HeritageMap from '../components/HeritageMap.astro';
+import { parseRussiaGeo } from '../lib/geo.mjs';
+import { STATUS_LABELS } from '../data/palettes.mjs';
+import { withBase } from '../lib/site.mjs';
+import rawGeo from '../data/russia.geojson?raw';
+
+const geo = parseRussiaGeo(rawGeo);
+const statuses = Object.entries(STATUS_LABELS).map(([id, label]) => ({ id, label }));
+---
+
+<Base
+  title="Лаборатория визуализаций — ПСК «Наследие»"
+  description="Внутренний стенд: механика визуализации × палитра. Демонстрация технологий, не клиентский лендинг."
+  canonicalPath="/lab/"
+  persistPalette
+>
+  <section class="section">
+    <div class="wrap">
+      <p class="lab__back"><a href={withBase('/')}>← На главную</a></p>
+      <span class="kicker">Лаборатория</span>
+      <h1 class="lab__title">Матрица визуализаций</h1>
+      <p class="lead lab__intro">
+        Внутренний стенд: переключение механики рендеринга и цветовых палитр на одних и тех же
+        геоданных. Это демонстрация технологичности, а не клиентская страница — на главной карта
+        работает в одном строгом режиме.
+      </p>
+
+      <p class="lab__caption" id="mode-caption">Режим: Строгий GeoJSON · Палитра: Материальная память</p>
+
+      <HeritageMap geo={geo} variant="lab">
+        <MatrixControls />
+      </HeritageMap>
+
+      <ul class="lab__legend">
+        {statuses.map((status) => (
+          <li class="lab__legend-item">
+            <span class={`lab__dot lab__dot--${status.id}`} aria-hidden="true" />
+            {status.label}
+          </li>
+        ))}
+      </ul>
+
+      <p class="lab__note">
+        Палитра сохраняется в браузере и применяется только на этой странице: главная всегда
+        открывается в «Материальной памяти».
+      </p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .lab__back {
+    margin-bottom: 18px;
+    font-size: 0.85rem;
+  }
+
+  .lab__title {
+    margin-bottom: 12px;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+  }
+
+  .lab__intro {
+    margin-bottom: 20px;
+  }
+
+  .lab__caption {
+    margin-bottom: 10px;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+  }
+
+  .lab__legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    margin-top: 16px;
+    color: var(--text-muted);
+    font-size: 0.82rem;
+  }
+
+  .lab__legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .lab__dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--marker-concept);
+  }
+
+  .lab__dot--okn-regional {
+    background: var(--marker-okn-regional);
+  }
+
+  .lab__dot--okn-federal {
+    background: var(--marker-okn-federal);
+  }
+
+  .lab__note {
+    margin-top: 16px;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+  }
+</style>

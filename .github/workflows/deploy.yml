@@ -38,6 +38,9 @@ jobs:
       - name: Validate geodata
         run: node tools/check-geojson.mjs
 
+      - name: Test geo helpers
+        run: yarn test
+
       - name: Build
         run: yarn build
 

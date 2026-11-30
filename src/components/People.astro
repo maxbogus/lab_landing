@@ -1,0 +1,200 @@
+---
+/**
+ * People — Анастасия (ГИП+ГАП, МАРХИ+МГСУ) и проектная команда.
+ * Имена и фото остальных сотрудников не публикуются: их нет в проверенных
+ * источниках, поэтому карточки описывают роли, а не выдуманных людей.
+ */
+const team = [
+  {
+    tag: 'Архитектура',
+    title: 'Концепция и архитектурные решения',
+    text: '2–3 сценария приспособления, задание на проектирование, архитектурные разделы и рабочая документация.',
+  },
+  {
+    tag: 'Инженерия',
+    title: 'Конструкции, сети и смета',
+    text: 'Расчёты несущих конструкций, инженерные разделы, смета. Проверка решений до подачи на ГИКЭ.',
+  },
+  {
+    tag: 'Партнёры',
+    title: 'Обследование и лазерное сканирование',
+    text: 'Партнёрская сеть: облако точек LiDAR, лабораторные исследования, дефектоскопия. Без дорогого оборудования в штате.',
+  },
+];
+---
+
+<section class="section section--surface" id="people">
+  <div class="wrap">
+    <span class="kicker">Люди</span>
+    <h2 class="section-title reveal">Кто отвечает за ваш объект</h2>
+    <p class="section-intro reveal">
+      Небольшая команда — это не компромисс, а скорость: на объекте работает тот, кто проектирует,
+      без менеджеров-посредников и передач задачи «в следующий отдел».
+    </p>
+
+    <div class="people">
+      <article class="person reveal">
+        {/* TODO: заменить фолбэк на фото Анастасии, когда оно появится. */}
+        <div class="person__portrait" aria-hidden="true">АБ</div>
+        <h3 class="person__name">Анастасия Богуславская</h3>
+        <p class="person__role">ГИП + ГАП, руководитель проектов</p>
+
+        <ul class="person__list">
+          <li>Диплом МАРХИ — главный архитектор проекта (ГАП)</li>
+          <li>Диплом МГСУ — главный инженер проекта (ГИП)</li>
+          <li>Член Союза архитекторов России</li>
+          <li>Генеральный директор и учредитель ООО «Лаборатория «Наследие»</li>
+        </ul>
+
+        <p class="person__note">
+          Подписывает проект и отвечает за результат: концепцию, инженерные расчёты и прохождение ГИКЭ.
+        </p>
+
+        <a class="btn btn--ghost person__cta" href="#lead" data-lead-topic="Консультация по объекту">Задать вопрос по объекту</a>
+      </article>
+
+      <div class="team">
+        {team.map((item, index) => (
+          <article class="team__card reveal" style={`transition-delay:${index * 60}ms`}>
+            <span class="team__tag">{item.tag}</span>
+            <h3 class="team__title">{item.title}</h3>
+            <p class="team__text">{item.text}</p>
+          </article>
+        ))}
+
+        <p class="team__note">
+          Если объекту нужен узкий специалист — подключаем его из партнёрской сети и фиксируем
+          ответственность в договоре. Штат не раздуваем: он не входит в смету заказчика.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .people {
+    display: grid;
+    grid-template-columns: minmax(280px, 0.9fr) minmax(0, 1.3fr);
+    gap: 20px;
+    align-items: start;
+  }
+
+  .person {
+    padding: clamp(20px, 2.6vw, 28px);
+    border: 1px solid var(--geo-stroke);
+    border-radius: var(--radius-l);
+    background: var(--bg-elevated);
+  }
+
+  .person__portrait {
+    display: grid;
+    place-items: center;
+    width: 88px;
+    height: 88px;
+    margin-bottom: 18px;
+    border: 1px solid var(--geo-stroke);
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--accent-action) 12%, var(--bg-surface));
+    color: var(--accent-action);
+    font-size: 1.6rem;
+    font-weight: 700;
+  }
+
+  .person__name {
+    font-size: 1.25rem;
+  }
+
+  .person__role {
+    margin-top: 4px;
+    color: var(--accent-action);
+    font-size: 0.88rem;
+    font-weight: 600;
+  }
+
+  .person__list {
+    display: grid;
+    gap: 8px;
+    margin-top: 18px;
+    color: var(--text-muted);
+    font-size: 0.88rem;
+  }
+
+  .person__list li {
+    position: relative;
+    padding-left: 16px;
+  }
+
+  .person__list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.55em;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent-secondary);
+  }
+
+  .person__note {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--geo-stroke);
+    color: var(--text-muted);
+    font-size: 0.85rem;
+  }
+
+  .person__cta {
+    margin-top: 18px;
+    width: 100%;
+  }
+
+  .team {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+  }
+
+  .team__card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: clamp(16px, 2.2vw, 22px);
+    border: 1px solid var(--geo-stroke);
+    border-radius: var(--radius-m);
+    background: var(--bg-elevated);
+  }
+
+  .team__tag {
+    align-self: flex-start;
+    color: var(--accent-action);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .team__title {
+    font-size: 1rem;
+  }
+
+  .team__text {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    line-height: 1.55;
+  }
+
+  .team__note {
+    grid-column: 1 / -1;
+    padding: 14px 16px;
+    border: 1px dashed var(--geo-stroke);
+    border-radius: var(--radius-m);
+    color: var(--text-muted);
+    font-size: 0.82rem;
+  }
+
+  @media (max-width: 900px) {
+    .people {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

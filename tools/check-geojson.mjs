@@ -11,7 +11,7 @@
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parseRussiaGeo, pointInMultiPolygon, toMultiPolygon } from '../src/lib/geo.mjs';
+import { parseRussiaGeo, pointInMultiPolygon, toMultiPolygon, groupByStage } from '../src/lib/geo.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const file = join(root, 'src/data/russia.geojson');
@@ -47,4 +47,15 @@ if (toMultiPolygon({ type: 'Polygon', coordinates: multi[0] })?.length !== 1) {
   process.exit(1);
 }
 
-console.log(`[check-geojson] ok: polygons=${multi.length} objects=${geo.objects.length}`);
+// 4. Стадии: обе группы легенды должны быть непустыми.
+const groups = groupByStage(geo.objects);
+if (!groups.done.length || !groups['in-progress'].length) {
+  console.error(
+    `[check-geojson] обе группы легенды должны быть непустыми: done=${groups.done.length} in-progress=${groups['in-progress'].length}`
+  );
+  process.exit(1);
+}
+
+console.log(
+  `[check-geojson] ok: polygons=${multi.length} objects=${geo.objects.length} done=${groups.done.length} in-progress=${groups['in-progress'].length}`
+);

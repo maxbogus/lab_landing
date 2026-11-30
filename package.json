@@ -7,7 +7,9 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "test": "node --test tools/*.test.mjs",
+    "check": "node tools/check-geojson.mjs && node --test tools/*.test.mjs"
   },
   "dependencies": {
     "astro": "^5.0.0",

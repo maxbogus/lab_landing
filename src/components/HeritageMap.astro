@@ -1,0 +1,485 @@
+---
+/**
+ * HeritageMap — карта объектов. Один экземпляр на страницу.
+ *
+ * Leaflet грузится динамически, когда кадр приближается к вьюпорту:
+ * на главной карта стоит третьим блоком и не должна быть LCP.
+ * Кластеры считаются на сборке (clusterObjects): три московских объекта
+ * превращаются в один маркер «Москва · 3 объекта».
+ *
+ * variant="lab" включает режимы визуализации и полосу стадий;
+ * variant="sales" всегда рисует строгий GeoJSON.
+ */
+import '../styles/leaflet-subset.css';
+import { clusterObjects } from '../lib/geo.mjs';
+import { STATUS_LABELS } from '../data/palettes.mjs';
+
+interface GeoPayload {
+  country: object;
+  objects: object[];
+}
+
+interface Props {
+  geo: GeoPayload;
+  variant?: 'sales' | 'lab';
+}
+
+const { geo, variant = 'sales' } = Astro.props;
+const clusters = clusterObjects(geo.objects, 0.25);
+const mapData = JSON.stringify({
+  country: geo.country,
+  clusters,
+  statusLabels: STATUS_LABELS,
+}).replace(/</g, '\\u003c');
+---
+
+<div class="map-frame" data-map-frame data-mode="geojson" data-variant={variant}>
+  <slot />
+  <div id="map" class="map" role="application" aria-label="Карта объектов культурного наследия"></div>
+
+  {
+    variant === 'lab' && (
+      <ol class="stages" aria-label="Стадии проекта">
+        <li class="stage">Обследование</li>
+        <li class="stage">Концепция / ЗКЗ</li>
+        <li class="stage">ПСД</li>
+        <li class="stage">Реализация</li>
+      </ol>
+    )
+  }
+
+  <!-- Геоданные инкапсулированы в страницу: клиент читает их из DOM, без fetch. -->
+  <script type="application/json" id="map-data" set:html={mapData} is:inline />
+</div>
+
+<script>
+  import { pointInMultiPolygon } from '../lib/geo.mjs';
+
+  const frame = /** @type {HTMLElement | null} */ (document.querySelector('[data-map-frame]'));
+  const mapEl = /** @type {HTMLElement | null} */ (frame?.querySelector('#map') ?? null);
+  const dataEl = document.getElementById('map-data');
+  const variant = frame?.getAttribute('data-variant') === 'lab' ? 'lab' : 'sales';
+  const MODES = ['geojson', 'cloud', 'tunnel'];
+  const CLOUD_DOTS = 900;
+
+  /** Склонение «объект» для заголовка кластера. */
+  function objectsWord(count) {
+    const mod10 = count % 10;
+    const mod100 = count % 100;
+    if (mod10 === 1 && mod100 !== 11) return 'объект';
+    if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return 'объекта';
+    return 'объектов';
+  }
+
+  /** Сообщение об ошибке поверх карты (без innerHTML с данными). */
+  function showError(message) {
+    if (!mapEl) return;
+    const p = document.createElement('p');
+    p.className = 'map-error';
+    p.textContent = message;
+    mapEl.append(p);
+  }
+
+  /** CTA-ссылка в попапе: подставляет объект в форму заявки. */
+  function buildCta(object, label) {
+    const link = document.createElement('a');
+    link.className = 'popup__cta';
+    link.href = '#lead';
+    link.dataset.leadObject = object.name;
+    link.textContent = label ?? object.ctaText ?? 'Получить расчёт по аналогичному объекту';
+    return link;
+  }
+
+  /** Попап одного объекта: описание + бизнес-эффект + CTA. */
+  function buildObjectPopup(object, statusLabel) {
+    const root = document.createElement('article');
+    root.className = 'popup';
+
+    const title = document.createElement('h3');
+    title.className = 'popup__title';
+    title.textContent = object.name;
+    root.append(title);
+
+    const meta = document.createElement('p');
+    meta.className = 'popup__meta';
+    meta.textContent = [object.location, object.year, statusLabel].filter(Boolean).join(' · ');
+    root.append(meta);
+
+    for (const [text, className] of [
+      [object.description, 'popup__text'],
+      [object.businessValue, 'popup__value'],
+    ]) {
+      if (!text) continue;
+      const p = document.createElement('p');
+      p.className = className;
+      p.textContent = text;
+      root.append(p);
+    }
+
+    root.append(buildCta(object));
+    return root;
+  }
+
+  /** Попап кластера: список объектов в одной точке (например, Москва). */
+  function buildClusterPopup(cluster, statusLabels) {
+    const root = document.createElement('article');
+    root.className = 'popup';
+
+    const title = document.createElement('h3');
+    title.className = 'popup__title';
+    title.textContent = `${cluster.objects[0].location} · ${cluster.objects.length} ${objectsWord(cluster.objects.length)}`;
+    root.append(title);
+
+    const list = document.createElement('ul');
+    list.className = 'popup__list';
+    for (const object of cluster.objects) {
+      const item = document.createElement('li');
+      const link = buildCta(object, object.name);
+      link.className = 'popup__object-link';
+      item.append(link);
+
+      const meta = document.createElement('span');
+      meta.className = 'popup__meta';
+      meta.textContent = [object.year, statusLabels[object.status]].filter(Boolean).join(' · ');
+      item.append(meta);
+      list.append(item);
+    }
+    root.append(list);
+
+    const note = document.createElement('p');
+    note.className = 'popup__text';
+    note.textContent = 'Выберите объект, чтобы запросить расчёт по аналогичному.';
+    root.append(note);
+
+    return root;
+  }
+
+
+  /** Облако точек: rejection sampling внутри контура (только в лаборатории). */
+  function buildCloud(L, multi, bounds, layer) {
+    const west = bounds.getWest();
+    const south = bounds.getSouth();
+    const spanX = bounds.getEast() - west;
+    const spanY = bounds.getNorth() - south;
+    let placed = 0;
+
+    for (let attempt = 0; attempt < CLOUD_DOTS * 40 && placed < CLOUD_DOTS; attempt++) {
+      const px = west + Math.random() * spanX;
+      const py = south + Math.random() * spanY;
+      if (!pointInMultiPolygon(px, py, multi)) continue;
+      L.circleMarker([py, px], { radius: 1.4, className: 'cloud-dot', interactive: false }).addTo(layer);
+      placed++;
+    }
+    return placed;
+  }
+
+  function init(L, data) {
+    const map = L.map(mapEl, {
+      zoomControl: false,
+      scrollWheelZoom: false,
+      minZoom: 1,
+      maxZoom: 7,
+      zoomSnap: 0.5,
+    });
+    L.control.zoom({ position: 'bottomleft' }).addTo(map);
+    map.attributionControl.setPrefix(false);
+    map.attributionControl.addAttribution('Границы: Natural Earth (public domain)');
+
+    const countryLayer = L.geoJSON(data.country, { className: 'country-shape' }).addTo(map);
+    const markers = L.layerGroup();
+
+    for (const cluster of data.clusters ?? []) {
+      if (cluster.objects.length > 1) {
+        L.marker([cluster.lat, cluster.lon], {
+          icon: L.divIcon({
+            className: 'cluster-marker',
+            html: `<span>${cluster.objects.length}</span>`,
+            iconSize: [30, 30],
+            iconAnchor: [15, 15],
+          }),
+          title: `${cluster.objects[0].location}: ${cluster.objects.length} ${objectsWord(cluster.objects.length)}`,
+        })
+          .bindPopup(buildClusterPopup(cluster, data.statusLabels ?? {}))
+          .addTo(markers);
+        continue;
+      }
+
+      const object = cluster.objects[0];
+      const modifier =
+        variant === 'lab' ? `object-marker--${object.status}` : `object-marker--stage-${object.stage}`;
+
+      L.circleMarker([object.lat, object.lon], {
+        radius: 6,
+        weight: 2,
+        className: `object-marker ${modifier}`,
+      })
+        .bindPopup(buildObjectPopup(object, data.statusLabels?.[object.status]))
+        .addTo(markers);
+    }
+    markers.addTo(map);
+    map.fitBounds(countryLayer.getBounds(), { padding: [16, 16] });
+
+    if (variant === 'lab' && frame) {
+      const multi = data.country?.geometry?.coordinates ?? null;
+      const cloudLayer = L.layerGroup();
+      let cloudBuilt = false;
+
+      const setMode = (mode) => {
+        if (!MODES.includes(mode)) return;
+        frame.dataset.mode = mode;
+        if (mode === 'cloud') {
+          if (!multi) return;
+          if (!cloudBuilt) cloudBuilt = buildCloud(L, multi, countryLayer.getBounds(), cloudLayer) > 0;
+          cloudLayer.addTo(map);
+        } else {
+          map.removeLayer(cloudLayer);
+        }
+      };
+
+      window.addEventListener('nh:mode', (event) => setMode(String(event.detail)));
+      setMode(frame.dataset.mode || 'geojson');
+    }
+  }
+
+  async function start() {
+    if (!frame || !mapEl || !dataEl) return;
+
+    let data;
+    try {
+      data = JSON.parse(dataEl.textContent || '');
+    } catch (error) {
+      console.error('[map] не удалось прочитать map-data:', error);
+      showError('Не удалось прочитать геоданные страницы.');
+      return;
+    }
+
+    try {
+      const leaflet = await import('leaflet');
+      init(leaflet.default, data);
+    } catch (error) {
+      console.error('[map] не удалось загрузить или отрисовать карту:', error);
+      showError('Карта не загрузилась. Список объектов ниже остаётся доступным.');
+    }
+  }
+
+  if (frame && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        observer.disconnect();
+        start();
+      },
+      { rootMargin: '320px 0px' }
+    );
+    observer.observe(frame);
+  } else {
+    start();
+  }
+</script>
+
+
+<style is:global>
+  .map-frame {
+    position: relative;
+    /* Панель матрицы в лаборатории — absolute-оверлей внутри кадра. */
+    isolation: isolate;
+    overflow: hidden;
+    border: 1px solid var(--geo-stroke);
+    border-radius: var(--radius-m);
+    background: var(--bg-surface);
+  }
+
+  .map {
+    width: 100%;
+    height: clamp(320px, 58vh, 560px);
+  }
+
+  .stages {
+    display: none;
+    margin: 0;
+    padding: 12px 14px;
+    list-style: none;
+    gap: 8px;
+    border-top: 1px solid var(--geo-stroke);
+    background: var(--bg-elevated);
+    counter-reset: stage;
+  }
+
+  .map-frame[data-mode='tunnel'] .stages {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .stage {
+    flex: 1 1 140px;
+    padding: 8px 12px;
+    border: 1px solid var(--geo-stroke);
+    border-radius: var(--radius-s);
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    counter-increment: stage;
+  }
+
+  .stage::before {
+    content: counter(stage) '. ';
+    color: var(--accent-action);
+    font-weight: 700;
+  }
+
+  .map.leaflet-container {
+    background-color: var(--bg-base);
+    background-image: radial-gradient(var(--map-grid) 1px, transparent 1px);
+    background-size: 24px 24px;
+    font: inherit;
+  }
+
+  .map .country-shape {
+    fill: var(--geo-fill);
+    fill-opacity: 0.9;
+    stroke: var(--geo-stroke);
+    stroke-width: 1;
+    transition: fill 0.2s var(--ease), fill-opacity 0.2s var(--ease);
+  }
+
+  .map-frame[data-mode='cloud'] .country-shape {
+    fill-opacity: 0.35;
+  }
+
+  .map .cloud-dot {
+    fill: var(--accent-action);
+    fill-opacity: 0.45;
+    stroke: none;
+  }
+
+  /* Продающая карта: цвет по стадии; лаборатория — по категории ОКН. */
+  .map .object-marker {
+    fill: var(--marker-active);
+    stroke: var(--bg-surface);
+    stroke-width: 1.5;
+    cursor: pointer;
+  }
+
+  .map .object-marker--stage-done {
+    fill: var(--marker-done);
+  }
+
+  .map .object-marker--stage-in-progress {
+    fill: var(--marker-active);
+  }
+
+  .map .object-marker--okn-regional {
+    fill: var(--marker-okn-regional);
+  }
+
+  .map .object-marker--okn-federal {
+    fill: var(--marker-okn-federal);
+  }
+
+  .map .object-marker--concept {
+    fill: var(--marker-concept);
+  }
+
+  .cluster-marker {
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--accent-action);
+    color: var(--accent-contrast);
+    font-weight: 700;
+    font-size: 0.8rem;
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent-action) 22%, transparent);
+    cursor: pointer;
+  }
+
+  .map .leaflet-popup-content-wrapper {
+    border-radius: var(--radius-m);
+    background: var(--bg-elevated);
+    color: var(--text-primary);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+  }
+
+  .map .leaflet-popup-tip {
+    background: var(--bg-elevated);
+  }
+
+  .map .leaflet-popup-content {
+    margin: 14px 16px;
+    font-size: 0.85rem;
+  }
+
+  .popup__title {
+    margin: 0 0 4px;
+    font-size: 0.95rem;
+  }
+
+  .popup__meta {
+    display: block;
+    margin: 0 0 8px;
+    color: var(--text-muted);
+    font-size: 0.75rem;
+  }
+
+  .popup__text {
+    margin: 0 0 8px;
+  }
+
+  .popup__value {
+    margin: 0 0 8px;
+    padding-left: 10px;
+    border-left: 2px solid var(--accent-action);
+    color: var(--text-muted);
+  }
+
+  .popup__cta {
+    display: inline-block;
+    margin-top: 4px;
+    color: var(--accent-action);
+    font-weight: 600;
+    font-size: 0.85rem;
+  }
+
+  .popup__list {
+    display: grid;
+    gap: 8px;
+    margin: 0 0 10px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .popup__list li {
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--geo-stroke);
+  }
+
+  .popup__object-link {
+    display: block;
+    color: var(--text-primary);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .popup__object-link:hover {
+    color: var(--accent-action);
+  }
+
+  .map-error {
+    position: absolute;
+    inset: 50% 24px auto;
+    z-index: 900;
+    margin: 0;
+    padding: 10px 14px;
+    transform: translateY(-50%);
+    border: 1px solid var(--accent-action);
+    border-radius: var(--radius-s);
+    background: var(--bg-elevated);
+    color: var(--text-primary);
+    font-size: 0.85rem;
+  }
+
+  .map .leaflet-control-attribution {
+    background: color-mix(in srgb, var(--bg-surface) 82%, transparent);
+    color: var(--text-muted);
+    font-size: 0.68rem;
+  }
+</style>
+

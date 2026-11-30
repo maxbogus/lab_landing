@@ -8,6 +8,9 @@
 
 const KNOWN_STATUSES = new Set(['okn-federal', 'okn-regional', 'concept']);
 
+/** Стадии жизненного цикла: две группы клиентской легенды. */
+export const KNOWN_STAGES = new Set(['done', 'in-progress']);
+
 /** Точка GeoJSON — пара чисел [lon, lat]. */
 function isPosition(value) {
   return (
@@ -96,13 +99,18 @@ export function parseObjects(raw) {
     if (!KNOWN_STATUSES.has(item.status)) {
       throw new Error(`${where}: неизвестный статус "${item.status}"`);
     }
+    if (!KNOWN_STAGES.has(item.stage)) {
+      throw new Error(`${where}: неизвестная стадия "${item.stage}"`);
+    }
 
     return {
       id: String(item.id),
       name: String(item.name),
       location: item.location ? String(item.location) : '',
+      locationGenitive: item.locationGenitive ? String(item.locationGenitive) : '',
       year: item.year ? String(item.year) : '',
       status: item.status,
+      stage: item.stage,
       lat: item.lat,
       lon: item.lon,
       description: item.description ? String(item.description) : '',
@@ -114,7 +122,122 @@ export function parseObjects(raw) {
 }
 
 /**
- * Точка внутри кольца — ray casting, координаты [lon, lat].
+ * Делит объекты по стадии — две группы клиентской легенды.
+ * @param {{ stage: string }[]} objects
+ * @returns {{ done: object[], 'in-progress': object[] }}
+ */
+export function groupByStage(objects) {
+  const groups = { done: [], 'in-progress': [] };
+  for (const object of objects) {
+    if (groups[object.stage]) groups[object.stage].push(object);
+  }
+  return groups;
+}
+
+/**
+ * Склеивает близкие точки в один маркер (например, три объекта в Москве),
+ * чтобы на карте страны они не рисовались друг поверх друга.
+ *
+ * Порядок детерминирован: кластеры обходятся в порядке появления объектов,
+ * центр пересчитывается как среднее. Порог задаётся в градусах — на широте
+ * Москвы 0.25° ≈ 15 км, этого достаточно для городской группы и мало для
+ * соседних регионов.
+ *
+ * @param {{ lat: number, lon: number }[]} objects
+ * @param {number} thresholdDeg
+ * @returns {{ lat: number, lon: number, objects: object[] }[]}
+ */
+export function clusterObjects(objects, thresholdDeg = 0.25) {
+  const clusters = [];
+  for (const object of objects) {
+    const target = clusters.find(
+      (cluster) =>
+        Math.abs(cluster.lat - object.lat) <= thresholdDeg &&
+        Math.abs(cluster.lon - object.lon) <= thresholdDeg
+    );
+
+    if (!target) {
+      clusters.push({ lat: object.lat, lon: object.lon, objects: [object] });
+      continue;
+    }
+
+    const count = target.objects.length;
+    target.lat = (target.lat * count + object.lat) / (count + 1);
+    target.lon = (target.lon * count + object.lon) / (count + 1);
+    target.objects.push(object);
+  }
+  return clusters;
+}
+
+/** Округление координаты SVG до десятых — payload меньше, глазам хватает. */
+function round(value) {
+  return Math.round(value * 10) / 10;
+}
+
+/**
+ * Проецирует контур страны и объекты в SVG (равнопромежуточная проекция).
+ * Используется как декоративный якорь в hero: ноль JS, ноль второго Leaflet,
+ * силуэт всегда синхронен геоданным.
+ *
+ * @param {number[][][][]} multi координаты MultiPolygon
+ * @param {{ lat: number, lon: number }[]} objects
+ * @param {{ width?: number, height?: number, padding?: number }} [options]
+ * @returns {{ viewBox: string, path: string, markers: { x: number, y: number }[] }}
+ */
+export function silhouetteToSvg(multi, objects, options = {}) {
+  const width = options.width ?? 640;
+  const height = options.height ?? 360;
+  const padding = options.padding ?? 12;
+
+  let minLon = Infinity;
+  let maxLon = -Infinity;
+  let minLat = Infinity;
+  let maxLat = -Infinity;
+
+  for (const polygon of multi) {
+    for (const ring of polygon) {
+      for (const [lon, lat] of ring) {
+        if (lon < minLon) minLon = lon;
+        if (lon > maxLon) maxLon = lon;
+        if (lat < minLat) minLat = lat;
+        if (lat > maxLat) maxLat = lat;
+      }
+    }
+  }
+
+  const spanX = maxLon - minLon || 1;
+  const spanY = maxLat - minLat || 1;
+  const innerWidth = width - padding * 2;
+  const innerHeight = height - padding * 2;
+
+  const projectX = (lon) => round(padding + ((lon - minLon) / spanX) * innerWidth);
+  const projectY = (lat) => round(padding + ((maxLat - lat) / spanY) * innerHeight);
+
+  const parts = [];
+  for (const polygon of multi) {
+    for (const ring of polygon) {
+      const [firstLon, firstLat] = ring[0];
+      const commands = [`M${projectX(firstLon)},${projectY(firstLat)}`];
+      for (let i = 1; i < ring.length; i++) {
+        const [lon, lat] = ring[i];
+        commands.push(`L${projectX(lon)},${projectY(lat)}`);
+      }
+      parts.push(`${commands.join(' ')} Z`);
+    }
+  }
+
+  return {
+    viewBox: `0 0 ${width} ${height}`,
+    path: parts.join(' '),
+    markers: objects.map((object) => ({
+      x: projectX(object.lon),
+      y: projectY(object.lat),
+    })),
+  };
+}
+
+/**
+
  * @param {number} px долгота
  * @param {number} py широта
  * @param {number[][]} ring замкнутое кольцо

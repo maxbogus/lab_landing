@@ -1,0 +1,92 @@
+---
+/**
+ * Proof — цифры доверия. Формулировки сверены с внутренней стратегией:
+ * 30% — ускорение проектирования за счёт ГИП+ГАП, 70% — меньше замечаний
+ * на ГИКЭ. Гарантия возврата — только при ошибке на нашей стороне.
+ */
+interface Props {
+  done: number;
+  total: number;
+}
+
+const { done, total } = Astro.props;
+
+const metrics = [
+  {
+    value: '30%',
+    title: 'быстрее проектирование',
+    text: 'ГИП и ГАП в одном лице: архитектурные и инженерные решения принимаются в одном цикле, без переписки между подрядчиками.',
+  },
+  {
+    value: '70%',
+    title: 'меньше замечаний на ГИКЭ',
+    text: 'Инженер проверяет решения до подачи, поэтому проект уходит на экспертизу уже собранным, а не «на поиск проблем».',
+  },
+  {
+    value: 'ГИКЭ',
+    title: 'гарантия или возврат средств',
+    text: 'Если экспертиза не пройдена по нашей вине — возвращаем стоимость проекта. Условия фиксируем в договоре.',
+  },
+  {
+    value: `${done} из ${total}`,
+    title: 'объектов уже реализовано',
+    text: 'Остальные — в работе: обследование, концепция, ПСД и сопровождение стройки.',
+  },
+];
+---
+
+<section class="section" id="proof">
+  <div class="wrap">
+    <span class="kicker">Почему мы</span>
+    <h2 class="section-title reveal">Меньше согласований, меньше замечаний</h2>
+    <p class="section-intro reveal">
+      Экономия времени и денег заказчика — не лозунг, а следствие того, как устроена работа:
+      один специалист отвечает и за концепцию, и за инженерные расчёты.
+    </p>
+
+    <ul class="proof">
+      {metrics.map((metric, index) => (
+        <li class="proof__card reveal" style={`transition-delay:${index * 60}ms`}>
+          <b class="proof__value">{metric.value}</b>
+          <span class="proof__title">{metric.title}</span>
+          <p class="proof__text">{metric.text}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .proof {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+  }
+
+  .proof__card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: clamp(18px, 2.4vw, 24px);
+    border: 1px solid var(--geo-stroke);
+    border-radius: var(--radius-m);
+    background: var(--bg-elevated);
+  }
+
+  .proof__value {
+    color: var(--accent-action);
+    font-size: clamp(1.8rem, 3.4vw, 2.4rem);
+    line-height: 1;
+  }
+
+  .proof__title {
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+
+  .proof__text {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    line-height: 1.55;
+  }
+</style>

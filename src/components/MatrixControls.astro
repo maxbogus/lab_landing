@@ -1,8 +1,10 @@
 ---
 /**
  * MatrixControls — панель переключателей матрицы «Визуализация × Палитра».
+ * Живёт плавающим оверлеем внутри .map-frame (position: absolute, z-index 600:
+ * выше слоёв Leaflet, ниже поп-апов и контролов), поэтому карта остаётся видна.
  * Ось Y меняет только data-palette на <html> (CSS-переменные), без перезагрузки.
- * Ось X переключает режим рендеринга через событие nh:mode (Astro-условия в MapMatrix).
+ * Ось X переключает режим рендеринга через событие nh:mode (его слушает HeritageMap).
  */
 import { PALETTES, VISUALIZATIONS } from '../data/palettes.mjs';
 
@@ -54,9 +56,23 @@ const { initialMode = 'geojson', initialPalette = 'material' } = Astro.props;
 
 <style>
   .matrix {
+    /* Плавающий оверлей поверх карты: absolute внутри .map-frame, вне его потока. */
+    position: absolute;
+    inset: 12px 12px auto;
+    z-index: 600; /* выше слоёв карты (400), ниже поп-апов (700) и контролов (800) */
     display: grid;
-    gap: 14px;
-    margin-bottom: 18px;
+    gap: 10px;
+    max-height: calc(100% - 24px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 12px;
+    border: 1px solid var(--geo-stroke);
+    border-radius: var(--radius-m);
+    /* Полупрозрачная подложка: карта просвечивает, текст остаётся читаемым. */
+    background: color-mix(in srgb, var(--bg-surface) 90%, transparent);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
   }
   .matrix__label {
     display: block;
@@ -85,16 +101,18 @@ const { initialMode = 'geojson', initialPalette = 'material' } = Astro.props;
     padding: 8px 14px;
     border-radius: var(--radius-m);
     border: 1px solid var(--geo-stroke);
-    background: var(--bg-surface);
+    /* Непрозрачная подложка: чип читается на фоне карты под оверлеем. */
+    background: var(--bg-elevated);
     color: var(--text-primary);
     cursor: pointer;
     transition: border-color 0.15s var(--ease), background-color 0.15s var(--ease), box-shadow 0.15s var(--ease);
   }
   .chip:hover { border-color: var(--accent-action); }
+  .chip:focus-visible { outline-offset: -2px; } /* фокус не обрезается скроллом панели */
   .chip[aria-checked='true'] {
     border-color: var(--accent-action);
     box-shadow: inset 0 0 0 1px var(--accent-action);
-    background: color-mix(in srgb, var(--accent-action) 8%, var(--bg-surface));
+    background: color-mix(in srgb, var(--accent-action) 8%, var(--bg-elevated));
   }
   .chip__name { font-weight: 600; font-size: 0.9rem; }
   .chip__note { font-size: 0.75rem; color: var(--text-muted); }
@@ -113,6 +131,20 @@ const { initialMode = 'geojson', initialPalette = 'material' } = Astro.props;
   .chip__swatches i:nth-child(2) { background: var(--sw-2); }
   .chip__swatches i:nth-child(3) { background: var(--sw-3); }
   .chip__swatches i:nth-child(4) { background: var(--sw-4); }
+
+  /* На узких экранах панель занимает почти всю ширину, поэтому ужимаем её по высоте. */
+  @media (max-width: 640px) {
+    .matrix {
+      inset: 8px 8px auto;
+      max-height: calc(100% - 16px);
+      gap: 8px;
+      padding: 8px;
+    }
+    .matrix__label { margin-bottom: 4px; }
+    .chip { padding: 6px 12px; }
+    /* Пояснения к режимам прячем: важнее сохранить высоту карты. */
+    .chip__note { display: none; }
+  }
 </style>
 
 <script>

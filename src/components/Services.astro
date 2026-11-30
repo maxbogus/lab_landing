@@ -1,0 +1,150 @@
+---
+/**
+ * Services — три направления работ + широкая CTA-карточка.
+ * Формулировки опираются на факты из портфеля (лазерное сканирование,
+ * ПСД под лицензией, авторский надзор), без выдуманных цифр.
+ */
+const services = [
+  {
+    tag: 'Обследование',
+    title: 'Лазерное сканирование и обмеры ОКН',
+    text: 'Облако точек, цифровой двойник, обследование конструкций и дефектоскопия. На Сентинском храме число выездных обследований сократилось с 7 до 2.',
+    note: 'LiDAR · обмеры · цифровой двойник',
+  },
+  {
+    tag: 'ПСД · МКРФ 21688',
+    title: 'Концепция приспособления и проектная документация',
+    text: '2–3 сценария использования, задание и концепция, согласование с охраной, ПСД под льготный кредит ДОМ.РФ. Работаем под лицензией Минкультуры.',
+    note: 'Концепция · ЗКЗ · ГИКЭ · ПСД',
+  },
+  {
+    tag: 'Надзор',
+    title: 'Авторский надзор и сопровождение стройки',
+    text: 'Выезды на объект, решения на месте, согласование изменений с охраной и контроль соблюдения охранных требований.',
+    note: 'Выезды · согласования · контроль',
+  },
+];
+---
+
+<section class="section" id="services">
+  <div class="wrap">
+    <span class="kicker">Услуги</span>
+    <h2 class="section-title reveal">Что мы делаем</h2>
+    <p class="section-intro reveal">
+      Полный цикл по объекту культурного наследия: от обмеров и концепции до ПСД и надзора на стройке.
+      Один подрядчик — одна ответственность за результат.
+    </p>
+
+    <div class="services">
+      {services.map((service, index) => (
+        <article class="service reveal" style={`transition-delay:${index * 50}ms`}>
+          <span class="service__tag">{service.tag}</span>
+          <h3 class="service__title">{service.title}</h3>
+          <p class="service__text">{service.text}</p>
+          <p class="service__note">{service.note}</p>
+        </article>
+      ))}
+
+      <article class="service service--wide reveal">
+        <div>
+          <span class="service__tag">Первый шаг</span>
+          <h3 class="service__title">Не знаете, что можно делать с объектом?</h3>
+          <p class="service__text">
+            Проверим предмет охраны и ограничения, покажем 2–3 сценария приспособления и оценим
+            стоимость ПСД — до покупки объекта и до заявки на финансирование.
+          </p>
+        </div>
+        <a class="btn btn--primary service__cta" href="#lead" data-lead-topic="Расчёт стоимости ПСД">Получить расчёт ПСД</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+  .services {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+  }
+
+  .service {
+    display: flex;
+    flex-direction: column;
+    padding: clamp(18px, 2.4vw, 26px);
+    border: 1px solid var(--geo-stroke);
+    border-radius: var(--radius-m);
+    background: var(--bg-elevated);
+    transition:
+      border-color 0.2s var(--ease),
+      transform 0.2s var(--ease),
+      box-shadow 0.2s var(--ease);
+  }
+
+  .service.is-visible:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent-action);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.08);
+  }
+
+  .service__tag {
+    align-self: flex-start;
+    margin-bottom: 14px;
+    padding: 4px 10px;
+    border: 1px solid var(--geo-stroke);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--accent-action) 6%, transparent);
+    color: var(--accent-action);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .service__title {
+    margin-bottom: 10px;
+    font-size: 1.12rem;
+  }
+
+  .service__text {
+    flex: 1;
+    color: var(--text-muted);
+    font-size: 0.92rem;
+    line-height: 1.6;
+  }
+
+  .service__note {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid var(--geo-stroke);
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+  }
+
+  .service--wide {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 24px;
+    border-color: color-mix(in srgb, var(--accent-action) 55%, var(--geo-stroke));
+    background:
+      linear-gradient(120deg, color-mix(in srgb, var(--accent-action) 7%, transparent), transparent 60%),
+      var(--bg-elevated);
+  }
+
+  .service__cta {
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 720px) {
+    .service--wide {
+      grid-template-columns: 1fr;
+      align-items: start;
+    }
+    .service__cta {
+      width: 100%;
+    }
+  }
+</style>
+

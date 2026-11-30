@@ -1,0 +1,273 @@
+---
+/**
+ * Hero — оффер первого экрана.
+ * Справа — карточка ГИП+ГАП (фото добавляется вместо фолбэка с инициалами),
+ * фоном — силуэт РФ, спроецированный из тех же геоданных на сборке.
+ */
+import { SITE } from '../lib/site.mjs';
+
+interface Props {
+  stats: { value: string; label: string }[];
+  silhouette: { viewBox: string; path: string; markers: { x: number; y: number }[] };
+}
+
+const { stats, silhouette } = Astro.props;
+---
+
+<section class="hero" id="hero">
+  <div class="hero__backdrop" aria-hidden="true">
+    <svg viewBox={silhouette.viewBox} preserveAspectRatio="xMidYMid meet" focusable="false">
+      <path d={silhouette.path} class="hero__country" />
+      {silhouette.markers.map((marker) => (
+        <circle cx={marker.x} cy={marker.y} r="3.2" class="hero__marker" />
+      ))}
+    </svg>
+  </div>
+
+  <div class="wrap hero__inner">
+    <div class="hero__text">
+      <span class="hero__badge">
+        Лицензия Минкультуры № {SITE.licence.number} от {SITE.licence.issuedAt}
+      </span>
+
+      <h1 class="hero__title">
+        Приспособление объектов культурного наследия <span class="hero__accent">под ключ</span>
+      </h1>
+
+      <p class="hero__lead">
+        Обследование, концепция и ПСД под лицензией Минкультуры. ГИП и ГАП в одном лице:
+        проектирование на 30% быстрее, на 70% меньше замечаний на ГИКЭ.
+      </p>
+
+      <div class="hero__cta">
+        <a class="btn btn--primary" href="#lead" data-lead-topic="Расчёт стоимости ПСД">Получить расчёт стоимости ПСД</a>
+        <a class="btn btn--ghost" href="#geography">Смотреть объекты</a>
+      </div>
+
+      <ul class="hero__stats" aria-label="Компания в цифрах">
+        {stats.map((stat) => (
+          <li>
+            <b>{stat.value}</b>
+            <span>{stat.label}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <aside class="hero__card" aria-label="Руководитель проектов">
+      {/* TODO: заменить фолбэк на фото Анастасии, когда оно появится. */}
+      <div class="hero__portrait" aria-hidden="true">АБ</div>
+      <h2 class="hero__name">Анастасия Богуславская</h2>
+      <p class="hero__role">ГИП + ГАП в одном лице</p>
+      <ul class="hero__credentials">
+        <li>Диплом МАРХИ — главный архитектор проекта</li>
+        <li>Диплом МГСУ — главный инженер проекта</li>
+        <li>Член Союза архитекторов России</li>
+      </ul>
+      <p class="hero__note">
+        Один специалист отвечает и за концепцию, и за инженерные расчёты — проект не «перекидывают»
+        между архитектором и конструктором.
+      </p>
+    </aside>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    overflow: clip;
+    padding-block: clamp(36px, 5vw, 64px) clamp(48px, 7vw, 88px);
+  }
+
+  .hero__backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    pointer-events: none;
+  }
+
+  .hero__backdrop svg {
+    width: min(74%, 880px);
+    height: auto;
+    opacity: 0.55;
+  }
+
+  .hero__country {
+    fill: color-mix(in srgb, var(--geo-fill) 68%, transparent);
+    stroke: var(--geo-stroke);
+    stroke-width: 0.6;
+  }
+
+  .hero__marker {
+    fill: var(--accent-action);
+    opacity: 0.55;
+  }
+
+  .hero__inner {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.75fr);
+    gap: clamp(24px, 4vw, 56px);
+    align-items: start;
+  }
+
+  .hero__badge {
+    display: inline-block;
+    margin-bottom: 18px;
+    padding: 6px 12px;
+    border: 1px solid var(--geo-stroke);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--bg-surface) 72%, transparent);
+    font-size: 0.75rem;
+    letter-spacing: 0.03em;
+    color: var(--text-muted);
+  }
+
+  .hero__title {
+    max-width: 20ch;
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    line-height: 1.06;
+  }
+
+  .hero__accent {
+    color: var(--accent-action);
+  }
+
+  .hero__lead {
+    max-width: 52ch;
+    margin-top: 18px;
+    color: var(--text-muted);
+    font-size: clamp(1rem, 1.6vw, 1.125rem);
+  }
+
+  .hero__cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+  }
+
+  .hero__stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: clamp(16px, 3vw, 36px);
+    margin-top: 36px;
+  }
+
+  .hero__stats li {
+    display: grid;
+    gap: 2px;
+  }
+
+  .hero__stats b {
+    font-size: clamp(1.35rem, 2.5vw, 1.8rem);
+    line-height: 1;
+    color: var(--accent-action);
+  }
+
+  .hero__stats span {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+
+  .hero__card {
+    align-self: start;
+    padding: clamp(18px, 2.4vw, 26px);
+    border: 1px solid var(--geo-stroke);
+    border-radius: var(--radius-l);
+    background: color-mix(in srgb, var(--bg-elevated) 92%, transparent);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+  }
+
+  .hero__portrait {
+    display: grid;
+    place-items: center;
+    width: 72px;
+    height: 72px;
+    margin-bottom: 16px;
+    border: 1px solid var(--geo-stroke);
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--accent-action) 12%, var(--bg-surface));
+    color: var(--accent-action);
+    font-size: 1.35rem;
+    font-weight: 700;
+  }
+
+  .hero__name {
+    font-size: 1.15rem;
+  }
+
+  .hero__role {
+    margin-top: 4px;
+    color: var(--accent-action);
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  .hero__credentials {
+    display: grid;
+    gap: 8px;
+    margin-top: 16px;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+
+  .hero__credentials li {
+    position: relative;
+    padding-left: 16px;
+  }
+
+  .hero__credentials li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.55em;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent-secondary);
+  }
+
+  .hero__note {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--geo-stroke);
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+
+  @media (max-width: 980px) {
+    .hero__inner {
+      grid-template-columns: 1fr;
+    }
+    .hero__backdrop {
+      justify-content: center;
+      opacity: 0.4;
+    }
+    .hero__backdrop svg {
+      width: 100%;
+    }
+    .hero__card {
+      max-width: 520px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .hero__backdrop {
+      display: none;
+    }
+    .hero__title {
+      max-width: none;
+    }
+    .hero__cta .btn {
+      width: 100%;
+    }
+  }
+</style>
+

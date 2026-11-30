@@ -1,0 +1,261 @@
+---
+/**
+ * Navigation — липкая шапка с якорями и мобильным меню.
+ * На внутренних страницах (/:lab, /privacy) якоря ведут на главную,
+ * на главной — обычные #hash без перезагрузки.
+ */
+import { SITE, withBase } from '../lib/site.mjs';
+
+const NAV_ITEMS = [
+  { label: 'Услуги', hash: '#services' },
+  { label: 'География', hash: '#geography' },
+  { label: 'Почему мы', hash: '#proof' },
+  { label: 'Люди', hash: '#people' },
+  { label: 'Лицензии', hash: '#credentials' },
+  { label: 'Контакты', hash: '#contacts' },
+];
+
+const pathname = Astro.url.pathname;
+// На CI путь главной — '/lab_landing' или '/lab_landing/', локально — '/'.
+// Нормализуем хвостовой слэш, иначе якоря на главной превращаются в переходы.
+const normalize = (value) => value.replace(/\/index\.html$/, '/').replace(/\/$/, '') || '/';
+const onHome = normalize(pathname) === normalize(withBase('/'));
+const link = (hash) => (onHome ? hash : `${withBase('/')}${hash}`);
+---
+
+<header class="site-header">
+  <div class="wrap site-header__in">
+    <a class="brand" href={withBase('/')} aria-label={`${SITE.brand} — на главную`}>
+      <span class="brand__mark" aria-hidden="true"></span>
+      <span class="brand__text">
+        <span class="brand__name">{SITE.brand}</span>
+        <span class="brand__tag">проектирование ОКН</span>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="Основная навигация">
+      <ul class="nav__list">
+        {NAV_ITEMS.map((item) => (
+          <li>
+            <a class="nav__link" href={link(item.hash)}>{item.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <a class="btn btn--primary nav__cta" href={link('#lead')} data-lead-topic="Расчёт стоимости ПСД">Получить расчёт ПСД</a>
+
+    <button
+      class="nav__burger"
+      type="button"
+      aria-label="Открыть меню"
+      aria-expanded="false"
+      aria-controls="nav-mobile"
+    >
+      <span class="nav__burger-line" aria-hidden="true"></span>
+      <span class="nav__burger-line" aria-hidden="true"></span>
+      <span class="nav__burger-line" aria-hidden="true"></span>
+    </button>
+  </div>
+
+  <div class="nav__mobile" id="nav-mobile" hidden>
+    <ul class="nav__mobile-list">
+      {NAV_ITEMS.map((item) => (
+        <li><a class="nav__mobile-link" href={link(item.hash)}>{item.label}</a></li>
+      ))}
+      <li><a class="nav__mobile-link nav__mobile-link--cta" href={link('#lead')} data-lead-topic="Расчёт стоимости ПСД">Получить расчёт ПСД</a></li>
+    </ul>
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector('.site-header');
+  const burger = header?.querySelector<HTMLButtonElement>('.nav__burger');
+  const mobile = header?.querySelector<HTMLElement>('#nav-mobile');
+
+  function closeMenu() {
+    if (!burger || !mobile) return;
+    burger.setAttribute('aria-expanded', 'false');
+    burger.setAttribute('aria-label', 'Открыть меню');
+    mobile.hidden = true;
+    header?.classList.remove('is-open');
+  }
+
+  burger?.addEventListener('click', () => {
+    if (!mobile) return;
+    const open = burger.getAttribute('aria-expanded') !== 'true';
+    burger.setAttribute('aria-expanded', String(open));
+    burger.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+    mobile.hidden = !open;
+    header?.classList.toggle('is-open', open);
+  });
+
+  mobile?.querySelectorAll('a').forEach((anchor) => anchor.addEventListener('click', closeMenu));
+
+  // При переходе на широкий экран мобильное меню не должно «залипать».
+  window.matchMedia('(min-width: 921px)').addEventListener('change', (event) => {
+    if (event.matches) closeMenu();
+  });
+</script>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid var(--geo-stroke);
+    background: color-mix(in srgb, var(--bg-surface) 94%, transparent);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+
+  .site-header__in {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    min-height: var(--header-h);
+    padding-block: 8px;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+    color: var(--text-primary);
+    text-decoration: none;
+  }
+
+  .brand__mark {
+    width: 14px;
+    height: 14px;
+    border-radius: 3px;
+    background: var(--accent-action);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-action) 22%, transparent);
+  }
+
+  .brand__text {
+    display: grid;
+    line-height: 1.15;
+  }
+
+  .brand__name {
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+
+  .brand__tag {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+  }
+
+  .nav {
+    margin-left: auto;
+  }
+
+  .nav__list {
+    display: flex;
+    gap: 18px;
+  }
+
+  .nav__link {
+    color: var(--text-primary);
+    font-size: 0.88rem;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .nav__link:hover {
+    color: var(--accent-action);
+  }
+
+  .nav__cta {
+    padding: 10px 16px;
+    font-size: 0.85rem;
+    white-space: nowrap;
+  }
+
+  .nav__burger {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: var(--tap);
+    height: var(--tap);
+    margin-left: auto;
+    padding: 0;
+    border: 1px solid var(--geo-stroke);
+    border-radius: var(--radius-s);
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .nav__burger-line {
+    display: block;
+    width: 20px;
+    height: 2px;
+    margin-inline: auto;
+    background: var(--text-primary);
+    transition: transform 0.2s var(--ease), opacity 0.2s var(--ease);
+  }
+
+  .site-header.is-open .nav__burger-line:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .site-header.is-open .nav__burger-line:nth-child(2) {
+    opacity: 0;
+  }
+
+  .site-header.is-open .nav__burger-line:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  .nav__mobile {
+    border-top: 1px solid var(--geo-stroke);
+    background: var(--bg-surface);
+  }
+
+  .nav__mobile[hidden] {
+    display: none;
+  }
+
+  .nav__mobile-list {
+    display: grid;
+    padding: 6px 16px 14px;
+  }
+
+  .nav__mobile-link {
+    display: block;
+    padding: 13px 4px;
+    border-bottom: 1px solid var(--geo-stroke);
+    color: var(--text-primary);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .nav__mobile-link--cta {
+    color: var(--accent-action);
+    border-bottom: 0;
+  }
+
+  @media (max-width: 1020px) {
+    .nav__list {
+      gap: 12px;
+    }
+    .nav__cta {
+      display: none;
+    }
+  }
+
+  @media (max-width: 920px) {
+    .nav {
+      display: none;
+    }
+    .nav__burger {
+      display: flex;
+    }
+  }
+</style>
+

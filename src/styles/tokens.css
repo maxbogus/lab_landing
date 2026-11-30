@@ -20,6 +20,10 @@
   --marker-concept: #a63c3c;
   --marker-okn-regional: #d4af37;
   --marker-okn-federal: #2c2c2c;
+  /* Группы легенды: реализовано / в работе */
+  --marker-done: #d4af37;
+  --marker-active: #a63c3c;
+  --accent-contrast: #ffffff;
   --shadow-sheet: 0 -12px 48px rgba(44, 44, 44, 0.25);
 }
 
@@ -38,6 +42,9 @@
   --marker-concept: #c8b273;
   --marker-okn-regional: #4a6c6f;
   --marker-okn-federal: #e8e6e1;
+  --marker-done: #c8b273;
+  --marker-active: #4a6c6f;
+  --accent-contrast: #ffffff;
   --shadow-sheet: 0 -12px 48px rgba(0, 0, 0, 0.6);
 }
 
@@ -56,12 +63,17 @@
   --marker-concept: #f59e0b;
   --marker-okn-regional: #0d9488;
   --marker-okn-federal: #0f172a;
+  --marker-done: #0d9488;
+  --marker-active: #f59e0b;
+  --accent-contrast: #ffffff;
   --shadow-sheet: 0 -12px 48px rgba(15, 23, 42, 0.18);
 }
 
 :root {
   /* Прочие токены (не зависят от палитры) */
   --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --container: 1120px;
+  --header-h: 64px;
   --radius-s: 6px;
   --radius-m: 12px;
   --radius-l: 20px;

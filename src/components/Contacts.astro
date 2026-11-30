@@ -1,0 +1,124 @@
+---
+/**
+ * Contacts — финальный CTA и контакты. Пустые поля не рендерятся,
+ * чтобы не публиковать заглушки вместо реальных данных.
+ */
+import { SITE } from '../lib/site.mjs';
+
+const rows = [
+  SITE.contacts.phone && {
+    label: 'Телефон',
+    value: SITE.contacts.phone,
+    href: `tel:${SITE.contacts.phone.replace(/[^\d+]/g, '')}`,
+  },
+  {
+    label: 'Email',
+    value: SITE.contacts.email,
+    href: `mailto:${SITE.contacts.email}`,
+  },
+  {
+    label: 'Telegram',
+    value: SITE.contacts.telegramLabel,
+    href: SITE.contacts.telegram,
+    external: true,
+  },
+  {
+    label: 'География',
+    value: SITE.contacts.city,
+  },
+  {
+    label: 'Время ответа',
+    value: SITE.contacts.responseTime,
+  },
+].filter(Boolean);
+---
+
+<section class="section" id="contacts">
+  <div class="wrap contacts">
+    <div class="contacts__cta reveal">
+      <span class="kicker">Контакты</span>
+      <h2 class="section-title">Обсудим ваш объект</h2>
+      <p class="section-intro">
+        Расскажите, что за объект и на какой он стадии. Вернёмся с планом первого шага:
+        что проверить, какие документы нужны и сколько займёт ПСД.
+      </p>
+      <a class="btn btn--primary" href="#lead" data-lead-topic="Расчёт стоимости ПСД">Получить расчёт ПСД</a>
+    </div>
+
+    <ul class="contacts__list">
+      {rows.map((row) => (
+        <li class="contacts__row">
+          <span class="contacts__label">{row.label}</span>
+          {row.href ? (
+            <a
+              class="contacts__value"
+              href={row.href}
+              target={row.external ? '_blank' : undefined}
+              rel={row.external ? 'noopener noreferrer' : undefined}
+            >
+              {row.value}
+            </a>
+          ) : (
+            <span class="contacts__value">{row.value}</span>
+          )}
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .contacts {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(260px, 0.8fr);
+    gap: clamp(24px, 4vw, 56px);
+    align-items: start;
+  }
+
+  .contacts__list {
+    display: grid;
+    border: 1px solid var(--geo-stroke);
+    border-radius: var(--radius-m);
+    background: var(--bg-elevated);
+    overflow: hidden;
+  }
+
+  .contacts__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px 16px;
+    padding: 13px 16px;
+    border-bottom: 1px solid var(--geo-stroke);
+  }
+
+  .contacts__row:last-child {
+    border-bottom: 0;
+  }
+
+  .contacts__label {
+    color: var(--text-muted);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .contacts__value {
+    color: var(--text-primary);
+    font-weight: 600;
+    font-size: 0.92rem;
+    text-decoration: none;
+  }
+
+  a.contacts__value:hover {
+    color: var(--accent-action);
+  }
+
+  @media (max-width: 860px) {
+    .contacts {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

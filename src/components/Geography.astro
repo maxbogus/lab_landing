@@ -1,0 +1,276 @@
+---
+/**
+ * Geography — карта портфеля с клиентской легендой «реализовано / в работе».
+ * Все цифры в заголовке и легенде считаются из geojson, а не хардкодятся.
+ * Под картой — список всех объектов: no-JS фолбэк, SEO и быстрый скан.
+ */
+import HeritageMap from './HeritageMap.astro';
+import { groupByStage } from '../lib/geo.mjs';
+import { STATUS_LABELS, STAGE_LABELS } from '../data/palettes.mjs';
+
+interface Props {
+  geo: { country: object; objects: any[] };
+}
+
+const { geo } = Astro.props;
+const groups = groupByStage(geo.objects);
+const total = geo.objects.length;
+const locations = new Set(geo.objects.map((object) => object.location)).size;
+
+const west = geo.objects.reduce((a, b) => (b.lon < a.lon ? b : a));
+const east = geo.objects.reduce((a, b) => (b.lon > a.lon ? b : a));
+
+const byStatus = geo.objects.reduce((acc, object) => {
+  acc[object.status] = (acc[object.status] ?? 0) + 1;
+  return acc;
+}, {});
+
+const triggers = [
+  { value: '−40%', label: 'срок согласования', object: 'ДК «Алюминщик»' },
+  { value: '7 → 2', label: 'выездных обследований', object: 'Сентинский храм' },
+  { value: '−18%', label: 'бюджет заказчика', object: 'Верх-Исетский завод' },
+];
+
+const stageOrder = ['done', 'in-progress'];
+---
+
+<section class="section section--surface" id="geography">
+  <div class="wrap">
+    <span class="kicker">География</span>
+    <h2 class="section-title reveal">
+      {total} объектов в {locations} городах и регионах — от {west.locationGenitive || west.location} до {east.locationGenitive || east.location}
+    </h2>
+    <p class="section-intro reveal">
+      {byStatus['okn-federal']} федеральных ОКН, {byStatus['okn-regional']} региональных,
+      {byStatus.concept} концепции приспособления. На карте — реализованные проекты и те, что в работе.
+    </p>
+
+    <div class="geo">
+      <div class="geo__map">
+        <HeritageMap geo={geo} />
+      </div>
+
+      <aside class="geo__side" aria-label="Легенда и эффекты">
+        <ul class="geo__legend">
+          {stageOrder.map((stage) => (
+            <li class="geo__legend-item">
+              <span class={`geo__dot geo__dot--${stage}`} aria-hidden="true" />
+              <span>{STAGE_LABELS[stage]}</span>
+              <b>{groups[stage].length}</b>
+            </li>
+          ))}
+        </ul>
+
+        <p class="geo__hint">
+          Нажмите на маркер: внутри — что сделали, какой эффект получил заказчик и кнопка запроса расчёта.
+        </p>
+
+        <ul class="geo__triggers" aria-label="Эффект на объектах">
+          {triggers.map((trigger) => (
+            <li class="geo__trigger">
+              <b>{trigger.value}</b>
+              <span>{trigger.label}</span>
+              <small>{trigger.object}</small>
+            </li>
+          ))}
+        </ul>
+      </aside>
+    </div>
+
+    <details class="geo__list">
+      <summary>Все объекты списком ({total})</summary>
+
+      {stageOrder.map((stage) => (
+        <div class="geo__group">
+          <h3 class="geo__group-title">{STAGE_LABELS[stage]} · {groups[stage].length}</h3>
+          <ul class="geo__items">
+            {groups[stage].map((object) => (
+              <li class="geo__item">
+                <span class="geo__item-name">{object.name}</span>
+                <span class="geo__item-meta">
+                  {[object.location, object.year, STATUS_LABELS[object.status]].filter(Boolean).join(' · ')}
+                </span>
+                {object.businessValue && <p class="geo__item-value">{object.businessValue}</p>}
+                <a class="geo__item-cta" href="#lead" data-lead-object={object.name}>
+                  Запросить расчёт →
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </details>
+  </div>
+</section>
+
+<style>
+  .geo {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(260px, 0.8fr);
+    gap: 20px;
+    align-items: start;
+  }
+
+  .geo__side {
+    display: grid;
+    gap: 16px;
+  }
+
+  .geo__legend {
+    display: grid;
+    gap: 8px;
+    padding: 14px 16px;
+    border: 1px solid var(--geo-stroke);
+    border-radius: var(--radius-m);
+    background: var(--bg-elevated);
+  }
+
+  .geo__legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+  }
+
+  .geo__legend-item b {
+    margin-left: auto;
+    color: var(--text-primary);
+  }
+
+  .geo__dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+  }
+
+  .geo__dot--done {
+    background: var(--marker-done);
+  }
+
+  .geo__dot--in-progress {
+    background: var(--marker-active);
+  }
+
+  .geo__hint {
+    color: var(--text-muted);
+    font-size: 0.82rem;
+    line-height: 1.55;
+  }
+
+  .geo__triggers {
+    display: grid;
+    gap: 8px;
+  }
+
+  .geo__trigger {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 10px;
+    padding: 10px 12px;
+    border: 1px solid var(--geo-stroke);
+    border-radius: var(--radius-s);
+    background: var(--bg-elevated);
+  }
+
+  .geo__trigger b {
+    grid-row: span 2;
+    align-self: center;
+    color: var(--accent-action);
+    font-size: 1.1rem;
+    white-space: nowrap;
+  }
+
+  .geo__trigger span {
+    font-size: 0.82rem;
+  }
+
+  .geo__trigger small {
+    color: var(--text-muted);
+    font-size: 0.72rem;
+  }
+
+  .geo__list {
+    margin-top: 24px;
+    border: 1px solid var(--geo-stroke);
+    border-radius: var(--radius-m);
+    background: var(--bg-elevated);
+  }
+
+  .geo__list summary {
+    display: block;
+    padding: 14px 16px;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .geo__list summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .geo__list summary::after {
+    content: '+';
+    float: right;
+    color: var(--accent-action);
+    font-weight: 700;
+  }
+
+  .geo__list[open] summary::after {
+    content: '–';
+  }
+
+  .geo__group {
+    padding: 0 16px 16px;
+  }
+
+  .geo__group-title {
+    margin: 10px 0;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .geo__items {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 12px;
+  }
+
+  .geo__item {
+    display: grid;
+    gap: 4px;
+    padding: 12px;
+    border: 1px solid var(--geo-stroke);
+    border-radius: var(--radius-s);
+  }
+
+  .geo__item-name {
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+
+  .geo__item-meta {
+    color: var(--text-muted);
+    font-size: 0.72rem;
+  }
+
+  .geo__item-value {
+    padding-left: 8px;
+    border-left: 2px solid var(--accent-secondary);
+    color: var(--text-muted);
+    font-size: 0.8rem;
+  }
+
+  .geo__item-cta {
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+
+  @media (max-width: 980px) {
+    .geo {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+

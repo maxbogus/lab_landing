@@ -13,3 +13,7 @@ dist/
 !.yarn/releases
 !.yarn/sdks
 !.yarn/versions
+
+# Python
+__pycache__/
+*.pyc

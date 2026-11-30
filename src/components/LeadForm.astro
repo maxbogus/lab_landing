@@ -1,0 +1,300 @@
+---
+/**
+ * LeadForm — лид-магнит (чек-лист) + запрос расчёта ПСД.
+ * Статический сайт без бэкенда: заявка формируется в письмо через mailto.
+ * Если появится Formspree/вебхук — достаточно заменить обработчик submit.
+ * Объект из попапа карты подставляется в скрытое поле через data-lead-object.
+ */
+import { SITE, withBase } from '../lib/site.mjs';
+
+const topics = [
+  'Чек-лист проверки ОКН',
+  'Расчёт стоимости ПСД',
+  'Копии лицензии и допусков',
+  'Консультация по объекту',
+];
+---
+
+<section class="section section--surface" id="lead">
+  <div class="wrap leadblock">
+    <div class="leadblock__text">
+      <span class="kicker">Лид-магнит</span>
+      <h2 class="section-title reveal">
+        Чек-лист проверки ОКН перед покупкой под льготное финансирование ДОМ.РФ
+      </h2>
+      <p class="section-intro reveal">
+        Что проверить до сделки: предмет охраны, границы и режимы, состояние конструкций,
+        состав ПСД и требования ГИКЭ. Заодно посчитаем стоимость ПСД, если нужен расчёт.
+      </p>
+
+      <ul class="leadblock__points">
+        <li>Без звонков «просто узнать про акцию» — только по вашему запросу.</li>
+        <li>Ответ в течение 24 часов в рабочие дни.</li>
+        <li>Расчёт ПСД — по площади, составу работ и категории объекта.</li>
+      </ul>
+
+      <p class="leadblock__contact">
+        Уже готовы обсуждать? <a href={`mailto:${SITE.contacts.email}`}>{SITE.contacts.email}</a>
+        {SITE.contacts.phone && <> · <a href={`tel:${SITE.contacts.phone.replace(/[^\d+]/g, '')}`}>{SITE.contacts.phone}</a></>}
+      </p>
+    </div>
+
+    <form class="leadform" id="lead-form">
+      <p class="leadform__object" data-lead-object-label hidden>
+        Объект: <b data-lead-object-value></b>
+      </p>
+
+      <label class="field">
+        <span>Имя *</span>
+        <input type="text" name="name" autocomplete="name" required />
+      </label>
+
+      <div class="leadform__row">
+        <label class="field">
+          <span>Телефон</span>
+          <input type="tel" name="phone" autocomplete="tel" inputmode="tel" />
+        </label>
+        <label class="field">
+          <span>Email *</span>
+          <input type="email" name="email" autocomplete="email" required />
+        </label>
+      </div>
+
+      <label class="field">
+        <span>Что нужно</span>
+        <select name="topic">
+          {topics.map((topic) => <option value={topic}>{topic}</option>)}
+        </select>
+      </label>
+
+      <label class="field field--check">
+        <input type="checkbox" name="consent" required />
+        <span>
+          Согласен(-на) с <a href={withBase('/privacy/')}>политикой обработки персональных данных</a>
+        </span>
+      </label>
+
+      <input type="hidden" name="object" value="" data-lead-object-input />
+
+      <button class="btn btn--primary leadform__submit" type="submit">Получить чек-лист</button>
+      <p class="leadform__note">* Обязательные поля. Ответим в течение 24 часов в рабочие дни.</p>
+      <p class="leadform__status" role="status" aria-live="polite" data-lead-status></p>
+    </form>
+  </div>
+</section>
+
+<script>
+  import { SITE } from '../lib/site.mjs';
+
+  const form = /** @type {HTMLFormElement | null} */ (document.getElementById('lead-form'));
+  const statusEl = form?.querySelector('[data-lead-status]');
+  const objectInput = form?.querySelector('[data-lead-object-input]');
+  const objectLabel = form?.querySelector('[data-lead-object-label]');
+  const objectValue = form?.querySelector('[data-lead-object-value]');
+  const topicSelect = form?.querySelector('select[name="topic"]');
+  const submitBtn = form?.querySelector('button[type="submit"]');
+
+  /** Кнопка повторяет выбранный запрос: расчёт, чек-лист или документы. */
+  function syncSubmitLabel() {
+    if (!submitBtn || !topicSelect) return;
+    const topic = topicSelect.value;
+    submitBtn.textContent = topic.includes('Чек-лист')
+      ? 'Получить чек-лист'
+      : topic.includes('Расчёт')
+        ? 'Получить расчёт'
+        : topic.includes('лицензии')
+          ? 'Запросить документы'
+          : 'Отправить заявку';
+  }
+
+  topicSelect?.addEventListener('change', syncSubmitLabel);
+  syncSubmitLabel();
+
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+
+    const data = new FormData(form);
+    const value = (key) => String(data.get(key) || '').trim();
+    const name = value('name');
+    const object = value('object');
+    const topic = value('topic');
+
+    const subject = `Заявка с сайта — ${topic} — ${name}`;
+    const body = [
+      'ЗАЯВКА С САЙТА ПСК «НАСЛЕДИЕ»',
+      '',
+      `Имя: ${name}`,
+      `Телефон: ${value('phone') || '—'}`,
+      `Email: ${value('email')}`,
+      `Запрос: ${topic}`,
+      `Объект: ${object || '—'}`,
+      '',
+      `Отправлено: ${new Date().toLocaleString('ru-RU')}`,
+      SITE.checklist ? `\nЧек-лист: ${SITE.checklist}` : '',
+    ].join('\n');
+
+    window.location.href = `mailto:${SITE.contacts.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+    if (statusEl) {
+      statusEl.textContent =
+        `Заявка сформирована. Откроется почтовый клиент; если он не открылся — напишите на ${SITE.contacts.email} или в Telegram.`;
+    }
+  });
+
+  // CTA из попапа карты, списка или других блоков: подставляем объект и запрос.
+  document.addEventListener('click', (event) => {
+    const trigger = /** @type {HTMLElement | null} */ (
+      event.target instanceof Element
+        ? event.target.closest('[data-lead-object], [data-lead-topic]')
+        : null
+    );
+    if (!trigger) return;
+
+    const objectName = trigger.dataset.leadObject ?? '';
+    const topic = trigger.dataset.leadTopic ?? '';
+
+    if (objectName && objectInput) {
+      objectInput.value = objectName;
+      if (objectValue) objectValue.textContent = objectName;
+      if (objectLabel) objectLabel.hidden = false;
+    }
+
+    if (topicSelect) {
+      if (topic) topicSelect.value = topic;
+      else if (objectName) topicSelect.value = 'Расчёт стоимости ПСД';
+      syncSubmitLabel();
+    }
+  });
+</script>
+
+
+<style>
+  .leadblock {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(300px, 0.95fr);
+    gap: clamp(24px, 4vw, 56px);
+    align-items: start;
+  }
+
+  .leadblock__points {
+    display: grid;
+    gap: 8px;
+    margin-top: 16px;
+    color: var(--text-muted);
+    font-size: 0.88rem;
+  }
+
+  .leadblock__points li {
+    position: relative;
+    padding-left: 18px;
+  }
+
+  .leadblock__points li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--accent-action);
+    font-weight: 700;
+  }
+
+  .leadblock__contact {
+    margin-top: 18px;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+
+  .leadform {
+    display: grid;
+    gap: 12px;
+    padding: clamp(18px, 2.6vw, 26px);
+    border: 1px solid var(--geo-stroke);
+    border-radius: var(--radius-l);
+    background: var(--bg-elevated);
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.06);
+  }
+
+  .leadform__object {
+    padding: 10px 12px;
+    border-left: 2px solid var(--accent-action);
+    background: color-mix(in srgb, var(--accent-action) 7%, transparent);
+    font-size: 0.82rem;
+  }
+
+  .leadform__object[hidden] {
+    display: none;
+  }
+
+  .leadform__row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .field {
+    display: grid;
+    gap: 6px;
+    color: var(--text-muted);
+    font-size: 0.82rem;
+  }
+
+  .field input,
+  .field select {
+    min-height: var(--tap);
+    padding: 10px 12px;
+    border: 1px solid var(--geo-stroke);
+    border-radius: var(--radius-s);
+    background: var(--bg-surface);
+    color: var(--text-primary);
+  }
+
+  .field input:focus,
+  .field select:focus {
+    border-color: var(--accent-action);
+    outline: none;
+  }
+
+  .field--check {
+    grid-template-columns: auto 1fr;
+    align-items: start;
+    gap: 8px;
+    font-size: 0.8rem;
+  }
+
+  .field--check input {
+    width: 18px;
+    height: 18px;
+    min-height: 0;
+    margin-top: 2px;
+    accent-color: var(--accent-action);
+  }
+
+  .leadform__submit {
+    width: 100%;
+    margin-top: 4px;
+  }
+
+  .leadform__note {
+    color: var(--text-muted);
+    font-size: 0.72rem;
+  }
+
+  .leadform__status {
+    min-height: 1.2em;
+    color: var(--accent-action);
+    font-size: 0.82rem;
+  }
+
+  @media (max-width: 900px) {
+    .leadblock {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .leadform__row {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
