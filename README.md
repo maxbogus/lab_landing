@@ -18,8 +18,9 @@ CSS-переменных (`data-palette` на `<html>`), без перерисо
 | `yarn dev` | dev-сервер на http://localhost:4321/ |
 | `yarn build` | статическая сборка в `dist/` |
 | `yarn preview` | предпросмотр собранного `dist/` |
+| `node tools/check-geojson.mjs` | проверка геоданных: структура, объекты внутри контура |
 | `node tools/leaflet-subset.mjs` | пересобрать `src/styles/leaflet-subset.css` |
-| `python3 tools/build-russia-geojson.py` | пересобрать `public/data/russia-simplified.geojson` |
+| `python3 tools/build-russia-geojson.py` | пересобрать `src/data/russia.geojson` |
 
 ## Структура
 
@@ -27,12 +28,24 @@ CSS-переменных (`data-palette` на `<html>`), без перерисо
 src/pages/index.astro               страница: карта + матрица + легенда
 src/layouts/Base.astro              каркас страницы (шапка, футер, токены)
 src/components/MatrixControls.astro переключатели осей (палитра / механика)
+src/lib/geo.mjs                     разбор/валидация геоданных, point-in-polygon
 src/data/palettes.mjs               палитры, механики, подписи статусов
+src/data/russia.geojson             контур РФ (Natural Earth 110m) + objects
 src/styles/tokens.css               CSS-переменные палитр
 src/styles/leaflet-subset.css       сгенерированный subset Leaflet CSS
-public/data/russia-simplified.geojson контур РФ (Natural Earth 110m, low-poly)
-tools/                              генераторы геоданных и CSS
+tools/                              генераторы и проверки геоданных
 ```
+
+## Геоданные
+
+`src/data/russia.geojson` **бандлится в страницу**: он импортируется через `?raw`
+в frontmatter, разбирается и валидируется на сборке (`src/lib/geo.mjs`), а клиент
+получает готовый payload из `<script type="application/json" id="map-data">`.
+Отдельных HTTP-запросов и зависимости от `base` нет.
+
+Валидация (глубина координат, диапазоны, замкнутость колец, статусы объектов,
+попадание объектов внутрь контура) выполняется дважды: при `yarn build`
+и отдельно в CI шагом `node tools/check-geojson.mjs`.
 
 ## Деплой
 
@@ -41,14 +54,20 @@ tools/                              генераторы геоданных и C
 
 На CI (`GITHUB_ACTIONS=true`) `astro.config.mjs` выставляет `site`/`base`, поэтому
 project-site живёт по адресу `https://maxbogus.github.io/lab_landing/`, а локально
-сборка и dev-сервер работают в корне (`/`). Base берётся из `import.meta.env.BASE_URL`
-и нормализуется (завершающий слэш) в `src/pages/index.astro`.
+сборка и dev-сервер работают в корне (`/`). Геоданные при этом не зависят от `base`:
+они бандлятся в страницу, а не запрашиваются по URL.
 
 ## Заметки
 
 - `nodeLinker: node-modules` — Astro/Vite не поддерживают Yarn PnP корректно, плюс на
   Node 25.7+ PnP-загрузчик падает с `EBADF: bad file descriptor, fstat`.
   Yarn должен быть >= 4.14 (в проекте — 4.19.0).
-- Точек объектов в наборе пока нет: карта показывает только базовую географию,
-  легенда статусов описывает будущие слои.
+- `tools/build-russia-geojson.py` пишет `MultiPolygon` глубины 4
+  (`[[[ [lon, lat], … ]]]`). Плоские координаты (глубина 3) Leaflet не переваривает:
+  `Invalid LatLng object: (undefined, undefined)`. На всякий случай `src/lib/geo.mjs`
+  нормализует такой формат, но источник данных должен быть корректным.
+- Маркеры объектов окрашиваются CSS-переменными статуса
+  (`--marker-concept`, `--marker-okn-regional`, `--marker-okn-federal`), поэтому
+  переключение палитры перекрашивает и их без JS.
+
 

@@ -1,16 +1,25 @@
 ---
 /**
  * Главная страница прототипа: карта присутствия ПСК «Наследие».
- * Данные карты — public/data/russia-simplified.geojson (Natural Earth 110m).
+ * Геоданные лежат в src/data/russia.geojson и бандлятся в страницу (импорт
+ * `?raw`), поэтому отдельных HTTP-запросов и зависимости от base нет.
+ * Разбор и валидация выполняются на сборке (src/lib/geo.mjs).
  * Палитры переключаются атрибутом data-palette на <html> (см. tokens.css),
  * поэтому цвета карты заданы CSS-переменными и не требуют перерисовки в JS.
  */
 import Base from '../layouts/Base.astro';
 import MatrixControls from '../components/MatrixControls.astro';
+import { parseRussiaGeo } from '../lib/geo.mjs';
 import { STATUS_LABELS } from '../data/palettes.mjs';
+import rawGeo from '../data/russia.geojson?raw';
 import '../styles/leaflet-subset.css';
 
+// Битые данные уронят сборку с понятным сообщением, а не карту в браузере.
+const geo = parseRussiaGeo(rawGeo);
 const statuses = Object.entries(STATUS_LABELS).map(([id, label]) => ({ id, label }));
+
+// Экранируем "<", чтобы JSON нельзя было закрыть тегом </script>.
+const mapData = JSON.stringify(geo).replace(/</g, '\\u003c');
 ---
 
 <Base>
@@ -53,6 +62,9 @@ const statuses = Object.entries(STATUS_LABELS).map(([id, label]) => ({ id, label
         </li>
       ))}
     </ul>
+
+    <!-- Геоданные инкапсулированы в страницу: клиент читает их из DOM, без fetch. -->
+    <script type="application/json" id="map-data" set:html={mapData} is:inline />
   </section>
 </Base>
 
@@ -184,6 +196,64 @@ const statuses = Object.entries(STATUS_LABELS).map(([id, label]) => ({ id, label
     fill-opacity: 0.45;
     stroke: none;
   }
+
+  /* Маркеры объектов: цвет задаётся статусом и текущей палитрой (CSS-токены). */
+  .map .object-marker {
+    fill: var(--marker-concept);
+    stroke: var(--bg-surface);
+    stroke-width: 1.5;
+    cursor: pointer;
+  }
+  .map .object-marker--okn-regional { fill: var(--marker-okn-regional); }
+  .map .object-marker--okn-federal { fill: var(--marker-okn-federal); }
+
+  /* Попап объекта */
+  .map .leaflet-popup-content-wrapper {
+    background: var(--bg-elevated);
+    color: var(--text-primary);
+    border-radius: var(--radius-m);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+  }
+  .map .leaflet-popup-tip { background: var(--bg-elevated); }
+  .map .leaflet-popup-content {
+    margin: 14px 16px;
+    font-size: 0.85rem;
+  }
+  .popup__title {
+    margin: 0 0 4px;
+    font-size: 0.95rem;
+  }
+  .popup__meta {
+    margin: 0 0 8px;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+  .popup__text { margin: 0 0 8px; }
+  .popup__value {
+    margin: 0 0 8px;
+    padding-left: 10px;
+    border-left: 2px solid var(--accent-action);
+    color: var(--text-muted);
+  }
+  .popup__cta {
+    margin: 0;
+    font-weight: 600;
+    color: var(--accent-action);
+  }
+
+  .map-error {
+    position: absolute;
+    inset: 12px 12px auto;
+    z-index: 500;
+    margin: 0;
+    padding: 10px 14px;
+    border-radius: var(--radius-s);
+    border: 1px solid var(--accent-action);
+    background: var(--bg-elevated);
+    color: var(--text-primary);
+    font-size: 0.85rem;
+  }
+
   .map .leaflet-control-attribution {
     background: color-mix(in srgb, var(--bg-surface) 82%, transparent);
     color: var(--text-muted);
@@ -191,17 +261,105 @@ const statuses = Object.entries(STATUS_LABELS).map(([id, label]) => ({ id, label
   }
 </style>
 
-
 <script>
   import L from 'leaflet';
+  import { STATUS_LABELS } from '../data/palettes.mjs';
+  import { pointInMultiPolygon } from '../lib/geo.mjs';
 
   const MODES = ['geojson', 'cloud', 'tunnel'];
   const CLOUD_DOTS = 900;
 
-  const frame = document.querySelector('.map-frame');
-  const mapEl = document.getElementById('map');
+  /** Облако точек: rejection sampling внутри контура, без внешних зависимостей. */
+  function buildCloud(multi, bounds, layer) {
+    const west = bounds.getWest();
+    const south = bounds.getSouth();
+    const spanX = bounds.getEast() - west;
+    const spanY = bounds.getNorth() - south;
+    const maxAttempts = CLOUD_DOTS * 40;
+    let placed = 0;
 
-  if (frame && mapEl) {
+    for (let attempt = 0; attempt < maxAttempts && placed < CLOUD_DOTS; attempt++) {
+      const px = west + Math.random() * spanX;
+      const py = south + Math.random() * spanY;
+      if (!pointInMultiPolygon(px, py, multi)) continue;
+      L.circleMarker([py, px], {
+        radius: 1.4,
+        className: 'cloud-dot',
+        interactive: false,
+      }).addTo(layer);
+      placed++;
+    }
+    return placed;
+  }
+
+  /** Попап объекта: DOM собирается через textContent, данные не парсятся как HTML. */
+  function buildPopup(object, statusLabel) {
+    const root = document.createElement('article');
+    root.className = 'popup';
+
+    const title = document.createElement('h3');
+    title.className = 'popup__title';
+    title.textContent = object.name;
+    root.append(title);
+
+    const meta = document.createElement('p');
+    meta.className = 'popup__meta';
+    meta.textContent = [object.location, object.year, statusLabel].filter(Boolean).join(' · ');
+    root.append(meta);
+
+    const paragraphs = [
+      [object.description, 'popup__text'],
+      [object.businessValue, 'popup__value'],
+      [object.ctaText, 'popup__cta'],
+    ];
+    for (const [text, className] of paragraphs) {
+      if (!text) continue;
+      const p = document.createElement('p');
+      p.className = className;
+      p.textContent = text;
+      root.append(p);
+    }
+    return root;
+  }
+
+  /** Маркеры объектов: цвета — из CSS-токенов статуса, поэтому палитра их перекрашивает. */
+  function buildObjectMarkers(objects, statusLabels) {
+    const layer = L.layerGroup();
+    for (const object of objects) {
+      L.circleMarker([object.lat, object.lon], {
+        radius: 6,
+        weight: 2,
+        className: `object-marker object-marker--${object.status}`,
+      })
+        .bindPopup(buildPopup(object, statusLabels[object.status]))
+        .addTo(layer);
+    }
+    return layer;
+  }
+
+  /** Сообщение об ошибке поверх карты (без innerHTML с данными). */
+  function showError(mapEl, message) {
+    const p = document.createElement('p');
+    p.className = 'map-error';
+    p.textContent = message;
+    mapEl.append(p);
+  }
+
+  function boot() {
+    const frame = document.querySelector('.map-frame');
+    const mapEl = document.getElementById('map');
+    const dataEl = document.getElementById('map-data');
+    if (!frame || !mapEl || !dataEl) return;
+
+    let data;
+    try {
+      data = JSON.parse(dataEl.textContent || '');
+    } catch (error) {
+      console.error('[map] не удалось прочитать map-data:', error);
+      showError(mapEl, 'Не удалось прочитать геоданные страницы.');
+      return;
+    }
+
     const map = L.map(mapEl, {
       zoomControl: true,
       scrollWheelZoom: false,
@@ -213,102 +371,37 @@ const statuses = Object.entries(STATUS_LABELS).map(([id, label]) => ({ id, label
     map.attributionControl.addAttribution('Границы: Natural Earth (public domain)');
 
     const cloudLayer = L.layerGroup();
+    const multi = data.country?.geometry?.coordinates ?? null;
     let countryLayer = null;
-    let multiPolygon = null;
     let cloudBuilt = false;
 
-    /** Точка внутри кольца — ray casting, координаты [lon, lat]. */
-    function pointInRing(px, py, ring) {
-      let inside = false;
-      for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
-        const xi = ring[i][0];
-        const yi = ring[i][1];
-        const xj = ring[j][0];
-        const yj = ring[j][1];
-        const crosses = yi > py !== yj > py && px < ((xj - xi) * (py - yi)) / (yj - yi) + xi;
-        if (crosses) inside = !inside;
-      }
-      return inside;
-    }
-
-    /** Точка внутри MultiPolygon с учётом «дыр». */
-    function pointInMultiPolygon(px, py, multi) {
-      return multi.some(
-        (poly) =>
-          pointInRing(px, py, poly[0]) && !poly.slice(1).some((hole) => pointInRing(px, py, hole))
-      );
-    }
-
-    /** Облако точек: rejection sampling внутри контура, без внешних зависимостей. */
-    function buildCloud(bounds) {
-      const west = bounds.getWest();
-      const east = bounds.getEast();
-      const south = bounds.getSouth();
-      const north = bounds.getNorth();
-      const spanX = east - west;
-      const spanY = north - south;
-      const maxAttempts = CLOUD_DOTS * 40;
-      let placed = 0;
-
-      for (let attempt = 0; attempt < maxAttempts && placed < CLOUD_DOTS; attempt++) {
-        const px = west + Math.random() * spanX;
-        const py = south + Math.random() * spanY;
-        if (!pointInMultiPolygon(px, py, multiPolygon)) continue;
-        L.circleMarker([py, px], {
-          radius: 1.4,
-          className: 'cloud-dot',
-          interactive: false,
-        }).addTo(cloudLayer);
-        placed++;
-      }
-      cloudBuilt = placed > 0;
-      if (!cloudBuilt) console.warn('[map] облако точек не построено: контур пуст');
-    }
-
-    /** Переключение механики визуализации (ось X матрицы). */
     function setMode(mode) {
       if (!MODES.includes(mode)) return;
-      frame.dataset.mode = mode; // CSS-состояние переключаем сразу, даже до загрузки GeoJSON
+      frame.dataset.mode = mode; // CSS-состояние переключаем сразу
       if (!countryLayer) return;
 
       if (mode === 'cloud') {
-        if (!multiPolygon) return;
-        if (!cloudBuilt) buildCloud(countryLayer.getBounds());
+        if (!multi) return;
+        if (!cloudBuilt) cloudBuilt = buildCloud(multi, countryLayer.getBounds(), cloudLayer) > 0;
         cloudLayer.addTo(map);
       } else {
         map.removeLayer(cloudLayer);
       }
     }
 
-    // BASE_URL в Astro приходит без завершающего слэша (base: '/lab_landing'),
-    // поэтому нормализуем его, иначе получится '/lab_landingdata/...'.
-    const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+    try {
+      countryLayer = L.geoJSON(data.country, { className: 'country-shape' }).addTo(map);
+      buildObjectMarkers(data.objects ?? [], STATUS_LABELS).addTo(map);
+      map.fitBounds(countryLayer.getBounds(), { padding: [16, 16] });
+      setMode(frame.dataset.mode || 'geojson');
+    } catch (error) {
+      console.error('[map] не удалось отрисовать карту:', error);
+      showError(mapEl, 'Не удалось отобразить карту. Подробности — в консоли.');
+    }
 
-    fetch(`${base}data/russia-simplified.geojson`)
-      .then((response) => {
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
-        return response.json();
-      })
-      .then((geojson) => {
-        countryLayer = L.geoJSON(geojson, { className: 'country-shape' }).addTo(map);
-        const geometry = geojson.features?.[0]?.geometry;
-        multiPolygon = geometry?.type === 'MultiPolygon' ? geometry.coordinates : null;
-        if (!multiPolygon) console.warn('[map] ожидался MultiPolygon — режим cloud недоступен');
-
-        map.fitBounds(countryLayer.getBounds(), { padding: [16, 16] });
-        setMode(frame.dataset.mode || 'geojson');
-      })
-      .catch((error) => {
-        console.error('[map] не удалось загрузить GeoJSON:', error);
-        mapEl.insertAdjacentHTML(
-          'beforeend',
-          '<p style="padding:16px">Не удалось загрузить geojson. Подробности — в консоли.</p>'
-        );
-      });
-
-    window.addEventListener('nh:mode', (event) => {
-      setMode(String(event.detail));
-    });
+    window.addEventListener('nh:mode', (event) => setMode(String(event.detail)));
   }
+
+  boot();
 </script>
 

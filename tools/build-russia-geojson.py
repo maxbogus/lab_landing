@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """
-Генератор /public/data/russia-simplified.geojson  (low-poly контур России).
+Генератор src/data/russia.geojson (low-poly контур России + набор объектов).
 
 Источник: Natural Earth 110m Admin 0 Countries (public domain).
 Обработка: Ramer–Douglas–Peucker (eps = 0.12°) + отсечение мелких островов
 (площадь < 0.05 deg²) + округление координат до 2 знаков.
 
-Результат: один Feature (MultiPolygon) + массив `objects` (HeritageObject),
-которые карта читает из того же файла — никаких внешних HTTP-запросов.
+Результат: один Feature (MultiPolygon) + массив `objects` (HeritageObject).
+Файл лежит в src/, а не в public/: данные бандлятся в страницу, отдельных
+HTTP-запросов нет.
 
 Запуск:  python3 tools/build-russia-geojson.py
 Если исходник не найден локально, скачивается Natural Earth 110m.
@@ -21,7 +22,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC_LOCAL = "/tmp/ne_110m_admin_0_countries.geojson"
 SRC_URL = ("https://raw.githubusercontent.com/nvkelso/natural-earth-vector/"
            "master/geojson/ne_110m_admin_0_countries.geojson")
-OUT = os.path.join(ROOT, "public", "data", "russia-simplified.geojson")
+OUT = os.path.join(ROOT, "src", "data", "russia.geojson")
 
 EPS = 0.12          # упрощение, градусы
 MIN_AREA = 0.05     # отсекать острова меньше, deg²
@@ -189,7 +190,11 @@ def main():
         simplified = rdp(outer, EPS)
         if simplified[0] != simplified[-1]:
             simplified.append(simplified[0])
-        coords.append([[round(x, PRECISION), round(y, PRECISION)] for x, y in simplified])
+        ring = [[round(x, PRECISION), round(y, PRECISION)] for x, y in simplified]
+        # MultiPolygon = [полигон, …], полигон = [внешнее кольцо, …],
+        # кольцо = [[lon, lat], …]. Без обёртки до глубины 4 Leaflet падает
+        # с «Invalid LatLng object: (undefined, undefined)».
+        coords.append([ring])
 
     out = {
         "type": "FeatureCollection",
@@ -211,7 +216,7 @@ def main():
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as fh:
         fh.write(js)
-    npts = sum(len(r) for r in coords)
+    npts = sum(len(ring) for polygon in coords for ring in polygon)
     print(f"[geojson] polygons={len(coords)} vertices={npts} bytes={len(js.encode())} -> {OUT}")
 
 
