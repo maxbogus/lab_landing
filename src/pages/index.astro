@@ -1,0 +1,314 @@
+---
+/**
+ * Главная страница прототипа: карта присутствия ПСК «Наследие».
+ * Данные карты — public/data/russia-simplified.geojson (Natural Earth 110m).
+ * Палитры переключаются атрибутом data-palette на <html> (см. tokens.css),
+ * поэтому цвета карты заданы CSS-переменными и не требуют перерисовки в JS.
+ */
+import Base from '../layouts/Base.astro';
+import MatrixControls from '../components/MatrixControls.astro';
+import { STATUS_LABELS } from '../data/palettes.mjs';
+import '../styles/leaflet-subset.css';
+
+const statuses = Object.entries(STATUS_LABELS).map(([id, label]) => ({ id, label }));
+---
+
+<Base>
+  <section class="hero wrap">
+    <p class="eyebrow">Интерактивный прототип · v0.1</p>
+    <h1>Карта присутствия ПСК «Наследие»</h1>
+    <p class="lead">
+      География объектов культурного наследия в работе: обследование, концепции, ПСД и проекты
+      ДОМ.РФ. Переключайте палитру и механику визуализации — карта реагирует без перезагрузки.
+    </p>
+  </section>
+
+  <section class="wrap panel" aria-labelledby="map-title">
+    <h2 id="map-title" class="sr-only">Карта объектов и технологий</h2>
+
+    <MatrixControls />
+    <p id="mode-caption" class="mode-caption" aria-live="polite">Режим: Строгий GeoJSON</p>
+
+    <div class="map-frame" data-mode="geojson">
+      <div id="map" class="map" role="application" aria-label="Карта Российской Федерации"></div>
+
+      <ol class="stages" aria-label="Стадии проекта">
+        <li class="stage">Обследование</li>
+        <li class="stage">Концепция / ЗКЗ</li>
+        <li class="stage">ПСД</li>
+        <li class="stage">Реализация</li>
+      </ol>
+    </div>
+
+    <p class="map-note">
+      Контур РФ — Natural Earth 110m (public domain), упрощение low-poly. Точки объектов появятся
+      после загрузки набора — сейчас карта показывает только базовую географию.
+    </p>
+
+    <ul class="legend">
+      {statuses.map((s) => (
+        <li class="legend__item">
+          <span class={`legend__dot legend__dot--${s.id}`} aria-hidden="true" />
+          {s.label}
+        </li>
+      ))}
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    padding-block: 40px 24px;
+    max-width: 760px;
+  }
+  .eyebrow {
+    margin: 0 0 8px;
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .hero h1 {
+    margin: 0 0 14px;
+    font-size: clamp(1.75rem, 4vw, 2.75rem);
+  }
+  .lead {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: clamp(1rem, 1.6vw, 1.125rem);
+    max-width: 62ch;
+  }
+
+  .panel { padding-block: 8px 0; }
+  .mode-caption {
+    margin: 0 0 10px;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  .map-frame {
+    position: relative;
+    border: 1px solid var(--geo-stroke);
+    border-radius: var(--radius-m);
+    background: var(--bg-surface);
+    overflow: hidden;
+  }
+  .map {
+    height: clamp(320px, 58vh, 560px);
+    width: 100%;
+  }
+
+  .stages {
+    display: none;
+    margin: 0;
+    padding: 12px 14px;
+    list-style: none;
+    gap: 8px;
+    border-top: 1px solid var(--geo-stroke);
+    background: var(--bg-elevated);
+    counter-reset: stage;
+  }
+  .map-frame[data-mode='tunnel'] .stages { display: flex; flex-wrap: wrap; }
+  .stage {
+    flex: 1 1 140px;
+    padding: 8px 12px;
+    border-radius: var(--radius-s);
+    border: 1px solid var(--geo-stroke);
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    counter-increment: stage;
+  }
+  .stage::before {
+    content: counter(stage) '. ';
+    color: var(--accent-action);
+    font-weight: 700;
+  }
+
+  .map-note {
+    margin: 10px 0 0;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    margin: 16px 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+  .legend__item { display: inline-flex; align-items: center; gap: 8px; }
+  .legend__dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--marker-concept);
+  }
+  .legend__dot--okn-regional { background: var(--marker-okn-regional); }
+  .legend__dot--okn-federal { background: var(--marker-okn-federal); }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+</style>
+
+<style is:global>
+  /* Стили для разметки, которую создаёт сам Leaflet (Astro их не скоупит). */
+  .map.leaflet-container {
+    background-color: var(--bg-base);
+    background-image: radial-gradient(var(--map-grid) 1px, transparent 1px);
+    background-size: 24px 24px;
+    font: inherit;
+  }
+  .map .country-shape {
+    fill: var(--geo-fill);
+    fill-opacity: 0.9;
+    stroke: var(--geo-stroke);
+    stroke-width: 1;
+    transition: fill 0.2s var(--ease), fill-opacity 0.2s var(--ease);
+  }
+  .map-frame[data-mode='cloud'] .country-shape { fill-opacity: 0.35; }
+  .map .cloud-dot {
+    fill: var(--accent-action);
+    fill-opacity: 0.45;
+    stroke: none;
+  }
+  .map .leaflet-control-attribution {
+    background: color-mix(in srgb, var(--bg-surface) 82%, transparent);
+    color: var(--text-muted);
+    font-size: 0.68rem;
+  }
+</style>
+
+
+<script>
+  import L from 'leaflet';
+
+  const MODES = ['geojson', 'cloud', 'tunnel'];
+  const CLOUD_DOTS = 900;
+
+  const frame = document.querySelector('.map-frame');
+  const mapEl = document.getElementById('map');
+
+  if (frame && mapEl) {
+    const map = L.map(mapEl, {
+      zoomControl: true,
+      scrollWheelZoom: false,
+      minZoom: 1,
+      maxZoom: 7,
+      zoomSnap: 0.5,
+    });
+    map.attributionControl.setPrefix(false);
+    map.attributionControl.addAttribution('Границы: Natural Earth (public domain)');
+
+    const cloudLayer = L.layerGroup();
+    let countryLayer = null;
+    let multiPolygon = null;
+    let cloudBuilt = false;
+
+    /** Точка внутри кольца — ray casting, координаты [lon, lat]. */
+    function pointInRing(px, py, ring) {
+      let inside = false;
+      for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+        const xi = ring[i][0];
+        const yi = ring[i][1];
+        const xj = ring[j][0];
+        const yj = ring[j][1];
+        const crosses = yi > py !== yj > py && px < ((xj - xi) * (py - yi)) / (yj - yi) + xi;
+        if (crosses) inside = !inside;
+      }
+      return inside;
+    }
+
+    /** Точка внутри MultiPolygon с учётом «дыр». */
+    function pointInMultiPolygon(px, py, multi) {
+      return multi.some(
+        (poly) =>
+          pointInRing(px, py, poly[0]) && !poly.slice(1).some((hole) => pointInRing(px, py, hole))
+      );
+    }
+
+    /** Облако точек: rejection sampling внутри контура, без внешних зависимостей. */
+    function buildCloud(bounds) {
+      const west = bounds.getWest();
+      const east = bounds.getEast();
+      const south = bounds.getSouth();
+      const north = bounds.getNorth();
+      const spanX = east - west;
+      const spanY = north - south;
+      const maxAttempts = CLOUD_DOTS * 40;
+      let placed = 0;
+
+      for (let attempt = 0; attempt < maxAttempts && placed < CLOUD_DOTS; attempt++) {
+        const px = west + Math.random() * spanX;
+        const py = south + Math.random() * spanY;
+        if (!pointInMultiPolygon(px, py, multiPolygon)) continue;
+        L.circleMarker([py, px], {
+          radius: 1.4,
+          className: 'cloud-dot',
+          interactive: false,
+        }).addTo(cloudLayer);
+        placed++;
+      }
+      cloudBuilt = placed > 0;
+      if (!cloudBuilt) console.warn('[map] облако точек не построено: контур пуст');
+    }
+
+    /** Переключение механики визуализации (ось X матрицы). */
+    function setMode(mode) {
+      if (!MODES.includes(mode)) return;
+      frame.dataset.mode = mode; // CSS-состояние переключаем сразу, даже до загрузки GeoJSON
+      if (!countryLayer) return;
+
+      if (mode === 'cloud') {
+        if (!multiPolygon) return;
+        if (!cloudBuilt) buildCloud(countryLayer.getBounds());
+        cloudLayer.addTo(map);
+      } else {
+        map.removeLayer(cloudLayer);
+      }
+    }
+
+    // BASE_URL в Astro приходит без завершающего слэша (base: '/lab_landing'),
+    // поэтому нормализуем его, иначе получится '/lab_landingdata/...'.
+    const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+
+    fetch(`${base}data/russia-simplified.geojson`)
+      .then((response) => {
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        return response.json();
+      })
+      .then((geojson) => {
+        countryLayer = L.geoJSON(geojson, { className: 'country-shape' }).addTo(map);
+        const geometry = geojson.features?.[0]?.geometry;
+        multiPolygon = geometry?.type === 'MultiPolygon' ? geometry.coordinates : null;
+        if (!multiPolygon) console.warn('[map] ожидался MultiPolygon — режим cloud недоступен');
+
+        map.fitBounds(countryLayer.getBounds(), { padding: [16, 16] });
+        setMode(frame.dataset.mode || 'geojson');
+      })
+      .catch((error) => {
+        console.error('[map] не удалось загрузить GeoJSON:', error);
+        mapEl.insertAdjacentHTML(
+          'beforeend',
+          '<p style="padding:16px">Не удалось загрузить geojson. Подробности — в консоли.</p>'
+        );
+      });
+
+    window.addEventListener('nh:mode', (event) => {
+      setMode(String(event.detail));
+    });
+  }
+</script>
+
