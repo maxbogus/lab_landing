@@ -5,6 +5,7 @@
  * матрица визуализаций живёт отдельно — на /lab.
  */
 import Base from '../layouts/Base.astro';
+import HeroBackdrop from '../components/HeroBackdrop.astro';
 import Hero from '../components/Hero.astro';
 import Services from '../components/Services.astro';
 import Geography from '../components/Geography.astro';
@@ -41,7 +42,8 @@ const description = `Обследование, концепция и ПСД по
   title="Приспособление ОКН под ключ — «Лаборатория Наследие» | лицензия МКРФ 21688"
   description={description}
 >
-  <Hero stats={stats} silhouette={silhouette} />
+  <HeroBackdrop silhouette={silhouette} flowInto="#geography" />
+  <Hero stats={stats} />
   <Services />
   <Geography geo={geo} />
   <Proof done={groups.done.length} total={geo.objects.length} />

@@ -1,0 +1,147 @@
+---
+/**
+ * HeroBackdrop — подложка первого экрана: силуэт РФ из тех же геоданных,
+ * что и карта (единый источник — russia.geojson).
+ *
+ * С JS слой фиксируется во вьюпорте: контент прокручивается над силуэтом,
+ * а при подходе к секции карты (flowInto) силуэт растворяется — «вливается»
+ * в карту, где тот же контур рисует Leaflet.
+ *
+ * Без JS и при prefers-reduced-motion — статичная подложка первого экрана.
+ */
+interface Silhouette {
+  viewBox: string;
+  path: string;
+  markers: { x: number; y: number }[];
+}
+
+interface Props {
+  silhouette: Silhouette;
+  /** Селектор секции, в которую вливается силуэт. */
+  flowInto?: string;
+}
+
+const { silhouette, flowInto = '#geography' } = Astro.props;
+---
+
+<div class="hero-backdrop" data-hero-backdrop data-flow-into={flowInto} aria-hidden="true">
+  <svg viewBox={silhouette.viewBox} preserveAspectRatio="xMidYMid meet" focusable="false">
+    <path d={silhouette.path} class="hero-backdrop__country" />
+    {silhouette.markers.map((marker) => (
+      <circle cx={marker.x} cy={marker.y} r="3.2" class="hero-backdrop__marker" />
+    ))}
+  </svg>
+</div>
+
+<script>
+  import { veilMotion } from '../lib/scroll.mjs';
+
+  const veil = document.querySelector('[data-hero-backdrop]');
+  const hero = document.getElementById('hero');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const flowInto =
+    veil instanceof HTMLElement && veil.dataset.flowInto
+      ? document.querySelector(veil.dataset.flowInto)
+      : null;
+
+  // «Живой» режим включаем только из JS: без него слой остаётся статичной
+  // подложкой первого экрана (CSS по умолчанию — position: absolute).
+  if (veil instanceof HTMLElement) veil.classList.add('is-live');
+
+  /** @type {number | null} */
+  let frame = null;
+
+  /** Пересчитывает CSS-переменные подложки из текущей позиции скролла. */
+  function render() {
+    frame = null;
+    if (!(veil instanceof HTMLElement) || !hero) return;
+
+    if (reducedMotion.matches) {
+      veil.style.removeProperty('--veil-alpha');
+      veil.style.removeProperty('--veil-scale');
+      veil.style.removeProperty('--veil-shift');
+      return;
+    }
+
+    // Один layout-замер на кадр: чтения подряд, записи — после.
+    const heroRect = hero.getBoundingClientRect();
+    const targetRect = flowInto?.getBoundingClientRect() ?? null;
+    const motion = veilMotion({
+      heroTop: heroRect.top,
+      heroHeight: heroRect.height,
+      viewportH: window.innerHeight,
+      targetTop: targetRect ? targetRect.top : null,
+    });
+
+    veil.style.setProperty('--veil-alpha', motion.alpha.toFixed(3));
+    veil.style.setProperty('--veil-scale', motion.scale.toFixed(4));
+    veil.style.setProperty('--veil-shift', `${motion.shift.toFixed(1)}px`);
+  }
+
+  /** Склеивает серию событий скролла в один кадр. */
+  function schedule() {
+    if (frame === null) frame = requestAnimationFrame(render);
+  }
+
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', schedule);
+  reducedMotion.addEventListener('change', schedule);
+  schedule();
+</script>
+
+<style>
+  .hero-backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    display: grid;
+    place-items: center;
+    overflow: clip;
+    pointer-events: none;
+    /* Мягкие края: силуэт растворяется к границам, а не обрезается по ним. */
+    -webkit-mask-image: radial-gradient(120% 105% at 50% 48%, #000 58%, transparent 100%);
+    mask-image: radial-gradient(120% 105% at 50% 48%, #000 58%, transparent 100%);
+  }
+
+  /* С JS слой липнет ко вьюпорту — вся страница едет над ним. */
+  .hero-backdrop.is-live {
+    position: fixed;
+  }
+
+  .hero-backdrop svg {
+    width: min(1400px, 150vh, 128%);
+    height: auto;
+    opacity: calc(var(--veil-alpha, 1) * 0.55);
+    transform: translate3d(0, var(--veil-shift, 0px), 0) scale(var(--veil-scale, 1));
+    transform-origin: 50% 50%;
+    will-change: transform, opacity;
+  }
+
+  .hero-backdrop__country {
+    fill: color-mix(in srgb, var(--geo-fill) 68%, transparent);
+    stroke: var(--geo-stroke);
+    stroke-width: 0.6;
+  }
+
+  .hero-backdrop__marker {
+    fill: var(--accent-action);
+    opacity: 0.55;
+  }
+
+  @media (max-width: 640px) {
+    .hero-backdrop {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    /* Без анимации силуэт остаётся подложкой только первого экрана. */
+    .hero-backdrop.is-live {
+      position: absolute;
+    }
+
+    .hero-backdrop svg {
+      will-change: auto;
+    }
+  }
+</style>
