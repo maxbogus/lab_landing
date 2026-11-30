@@ -7,6 +7,9 @@
  * Кластеры считаются на сборке (clusterObjects): три московских объекта
  * превращаются в один маркер «Москва · 3 объекта».
  *
+ * Кадр — по объектам портфеля, а не по контуру страны: контур разорван
+ * по антимеридиану, и его сырые границы покрывают весь мир.
+ *
  * variant="lab" включает режимы визуализации и полосу стадий;
  * variant="sales" всегда рисует строгий GeoJSON.
  */
@@ -53,7 +56,7 @@ const mapData = JSON.stringify({
 </div>
 
 <script>
-  import { pointInMultiPolygon } from '../lib/geo.mjs';
+  import { mainlandBox, pointInMultiPolygon } from '../lib/geo.mjs';
 
   const frame = /** @type {HTMLElement | null} */ (document.querySelector('[data-map-frame]'));
   const mapEl = /** @type {HTMLElement | null} */ (frame?.querySelector('#map') ?? null);
@@ -186,7 +189,8 @@ const mapData = JSON.stringify({
     map.attributionControl.addAttribution('Границы: Natural Earth (public domain)');
 
     const countryLayer = L.geoJSON(data.country, { className: 'country-shape' }).addTo(map);
-    const markers = L.layerGroup();
+    // featureGroup, а не layerGroup: только у него есть getBounds() — нужен для кадра.
+    const markers = L.featureGroup();
 
     for (const cluster of data.clusters ?? []) {
       if (cluster.objects.length > 1) {
@@ -217,7 +221,20 @@ const mapData = JSON.stringify({
         .addTo(markers);
     }
     markers.addTo(map);
-    map.fitBounds(countryLayer.getBounds(), { padding: [16, 16] });
+
+    // Кадр — по объектам портфеля: страна целиком в панели тонет в пустом поле.
+    // Фолбэк — материковая часть контура: сырой getBounds() растянут на 360°
+    // из-за выноса Чукотки за антимеридиан (mainlandBox).
+    const box = mainlandBox(data.country?.geometry?.coordinates);
+    const countryFit = box
+      ? L.latLngBounds([box.south, box.west], [box.north, box.east])
+      : countryLayer.getBounds();
+    const objectBounds = markers.getBounds();
+
+    map.fitBounds(objectBounds.isValid() ? objectBounds : countryFit, {
+      padding: [16, 16],
+      maxZoom: 6,
+    });
 
     if (variant === 'lab' && frame) {
       const multi = data.country?.geometry?.coordinates ?? null;
@@ -229,7 +246,9 @@ const mapData = JSON.stringify({
         frame.dataset.mode = mode;
         if (mode === 'cloud') {
           if (!multi) return;
-          if (!cloudBuilt) cloudBuilt = buildCloud(L, multi, countryLayer.getBounds(), cloudLayer) > 0;
+          // Облако точек — по видимому кадру: после зума по объектам страна целиком
+          // уже не влезает, и точки за кадром были бы потерей.
+          if (!cloudBuilt) cloudBuilt = buildCloud(L, multi, map.getBounds(), cloudLayer) > 0;
           cloudLayer.addTo(map);
         } else {
           map.removeLayer(cloudLayer);
@@ -291,7 +310,7 @@ const mapData = JSON.stringify({
 
   .map {
     width: 100%;
-    height: clamp(320px, 58vh, 560px);
+    height: clamp(420px, 64vh, 640px);
   }
 
   .stages {
@@ -327,17 +346,28 @@ const mapData = JSON.stringify({
   }
 
   .map.leaflet-container {
+    /* Сетка-подложка: мелкие точки 24px + линии 120px — пустое поле читается
+       как чертёж, а не как «карта не загрузилась». */
+    --map-grid-dot: color-mix(in srgb, var(--map-grid) 75%, var(--text-muted));
+    --map-grid-line: color-mix(in srgb, var(--map-grid) 92%, var(--text-muted));
     background-color: var(--bg-base);
-    background-image: radial-gradient(var(--map-grid) 1px, transparent 1px);
-    background-size: 24px 24px;
+    background-image:
+      radial-gradient(var(--map-grid-dot) 1.1px, transparent 1.3px),
+      linear-gradient(to right, var(--map-grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--map-grid-line) 1px, transparent 1px);
+    background-size: 24px 24px, 120px 120px, 120px 120px;
+    background-position: 0 0, -1px -1px, -1px -1px;
     font: inherit;
   }
 
   .map .country-shape {
     fill: var(--geo-fill);
-    fill-opacity: 0.9;
-    stroke: var(--geo-stroke);
-    stroke-width: 1;
+    fill-opacity: 0.88;
+    /* Контур подмешиваем к текстовому цвету: на светлой палитре он темнеет,
+       на тёмной — светлеет, но остаётся читаемым. */
+    stroke: color-mix(in srgb, var(--geo-stroke) 45%, var(--text-primary));
+    stroke-width: 1.3;
+    stroke-linejoin: round;
     transition: fill 0.2s var(--ease), fill-opacity 0.2s var(--ease);
   }
 

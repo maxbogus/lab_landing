@@ -85,6 +85,41 @@ export function assertRings(coordinates, label) {
 }
 
 /**
+ * Габариты «основной части» контура.
+ *
+ * Контур РФ разорван по антимеридиану: часть Чукотки лежит за 180° и записана
+ * как −180…−169, поэтому сырые границы покрывают 360° и Leaflet зумит карту
+ * на весь мир («письмо в конверте»). Функция отбрасывает долготы левее
+ * `wrapFrom` и возвращает габариты материковой части — фолбэк для кадрирования.
+ *
+ * @param {number[][][][]} multi координаты MultiPolygon
+ * @param {number} [wrapFrom] долгота, ниже которой точка считается выносом за антимеридиан
+ * @returns {{ west: number, east: number, south: number, north: number } | null}
+ */
+export function mainlandBox(multi, wrapFrom = -30) {
+  let west = Infinity;
+  let east = -Infinity;
+  let south = Infinity;
+  let north = -Infinity;
+
+  for (const polygon of multi ?? []) {
+    for (const ring of polygon ?? []) {
+      for (const point of ring ?? []) {
+        const [lon, lat] = point;
+        if (!(lon > wrapFrom)) continue;
+        if (lon < west) west = lon;
+        if (lon > east) east = lon;
+        if (lat < south) south = lat;
+        if (lat > north) north = lat;
+      }
+    }
+  }
+
+  if (!Number.isFinite(west) || !Number.isFinite(south)) return null;
+  return { west, east, south, north };
+}
+
+/**
  * Нормализует и проверяет точки объектов (HeritageObject).
  * @param {unknown} raw массив из поля `objects`
  * @returns {object[]} объекты с гарантированно числовыми lat/lon и известным статусом

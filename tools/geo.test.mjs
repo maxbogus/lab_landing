@@ -14,6 +14,7 @@ import { fileURLToPath } from 'node:url';
 import {
   clusterObjects,
   groupByStage,
+  mainlandBox,
   parseObjects,
   parseRussiaGeo,
   silhouetteToSvg,
@@ -76,7 +77,47 @@ test('clusterObjects склеивает близкие точки и не тро
   assert.deepEqual(clusterObjects(objects, 0.25), clusters);
 });
 
+test('mainlandBox отбрасывает вынос за антимеридиан', () => {
+  const multi = [
+    [
+      [
+        [30, 40],
+        [30, 50],
+        [100, 50],
+        [100, 40],
+        [30, 40],
+      ],
+    ],
+    [
+      [
+        [-179, 65],
+        [-179, 70],
+        [-170, 70],
+        [-170, 65],
+        [-179, 65],
+      ],
+    ],
+  ];
+
+  assert.deepEqual(mainlandBox(multi), { west: 30, east: 100, south: 40, north: 50 });
+  assert.equal(mainlandBox([]), null);
+});
+
+test('боевые данные: контур разорван антимеридианом, кадр — по основной части', () => {
+  const geo = parseRussiaGeo(readFileSync(join(root, 'src/data/russia.geojson'), 'utf8'));
+  const box = mainlandBox(geo.country.geometry.coordinates);
+
+  assert.ok(box, 'габариты основной части должны посчитаться');
+  assert.ok(Math.abs(box.west - 19.66) < 0.5, `западная граница: ${box.west}`);
+  assert.equal(box.east, 180);
+  assert.ok(Math.abs(box.south - 41.15) < 0.5, `юг: ${box.south}`);
+  assert.ok(Math.abs(box.north - 81.25) < 0.5, `север: ${box.north}`);
+  // Ключевое: без фильтра ширина была бы 360° (весь мир) — отсюда «письмо в конверте».
+  assert.ok(box.east - box.west < 200, `ширина основной части: ${box.east - box.west}`);
+});
+
 test('silhouetteToSvg строит путь и маркеры внутри viewBox', () => {
+
   const multi = [
     [
       [
