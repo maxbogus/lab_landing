@@ -20,16 +20,14 @@ src/pages/index.astro        композиция секций главной
 src/pages/lab.astro          внутренний стенд (матрица + режимы)
 src/pages/privacy.astro      политика ПД (152-ФЗ)
 src/layouts/Base.astro       SEO/OG/JSON-LD, шапка, футер, reveal, палитра
-src/components/              Navigation, HeroBackdrop, Hero, Services, HeritageMap, Geography,
+src/components/              Navigation, Hero, Services, HeritageMap, Geography,
                              Proof, People, Credentials, LeadForm, Contacts, MatrixControls
 src/lib/geo.mjs              parse/validate, stage, clusterObjects, silhouetteToSvg
-src/lib/scroll.mjs           veilMotion/clamp — скролл-математика подложки героя
 src/lib/site.mjs             SITE (бренд/юрлицо/лицензия/контакты) + withBase()
 src/data/russia.geojson      контур РФ + 12 объектов со stage
 src/data/palettes.mjs        палитры, механики, STATUS_LABELS, STAGE_LABELS
 src/styles/                  tokens.css (палитры), base.css (раскладка), leaflet-subset.css
-tools/                       build-russia-geojson.py, check-geojson.mjs, geo.test.mjs,
-                             scroll.test.mjs, leaflet-subset.mjs
+tools/                       build-russia-geojson.py, check-geojson.mjs, geo.test.mjs
 ```
 
 ## Команды
@@ -61,17 +59,12 @@ python3 tools/build-russia-geojson.py   # пересборка контура (�
 - Палитра и `localStorage` — только на `/lab`; главная всегда `material`.
 - Попапы карты собираются через `textContent`, без `innerHTML` с данными.
 - Reveal-анимации включаются классом `.js`; без JS контент виден.
-- Подложка-силуэт (`HeroBackdrop`) в «живом» режиме — `position: fixed` за контентом,
-  гаснет у `#geography`; математика — `src/lib/scroll.mjs` (покрыта тестами).
 - Новые зависимости не добавляем без необходимости.
 
 ## Подводные камни
 
 - `base` на CI = `/lab_landing`; локально — `/`. Проверять сборку `GITHUB_ACTIONS=true yarn build`.
 - Leaflet не должен быть LCP: инициализация по `IntersectionObserver`.
-- Astro-скоупинг вешает атрибут на **последний** селектор: `.js .foo` в `<style>`
-  компилируется в `.js[data-astro-cid] .foo[data-astro-cid]` и не сработает.
-  Включать режимы классом на самом элементе (как `is-live`) или через `:global()`.
 - `src/data/russia.geojson` — однострочный; править скриптом, не вручную.
 - Повторный запуск генератора затирает ручные правки geojson (но не `stage`, он в генераторе).
 - Лицензия/СРО/КОНТАКТЫ — демо-значения. Перед публикацией сверить с реестрами и заказчиком.

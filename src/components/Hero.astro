@@ -1,19 +1,29 @@
 ---
 /**
  * Hero — оффер первого экрана.
- * Справа — карточка ГИП+ГАП (фото добавляется вместо фолбэка с инициалами).
- * Фон-силуэт живёт отдельным слоем: компонент HeroBackdrop.
+ * Справа — карточка ГИП+ГАП (фото добавляется вместо фолбэка с инициалами),
+ * фоном — силуэт РФ, спроецированный из тех же геоданных на сборке.
  */
 import { SITE } from '../lib/site.mjs';
 
 interface Props {
   stats: { value: string; label: string }[];
+  silhouette: { viewBox: string; path: string; markers: { x: number; y: number }[] };
 }
 
-const { stats } = Astro.props;
+const { stats, silhouette } = Astro.props;
 ---
 
 <section class="hero" id="hero">
+  <div class="hero__backdrop" aria-hidden="true">
+    <svg viewBox={silhouette.viewBox} preserveAspectRatio="xMidYMid meet" focusable="false">
+      <path d={silhouette.path} class="hero__country" />
+      {silhouette.markers.map((marker) => (
+        <circle cx={marker.x} cy={marker.y} r="3.2" class="hero__marker" />
+      ))}
+    </svg>
+  </div>
+
   <div class="wrap hero__inner">
     <div class="hero__text">
       <span class="hero__badge">
@@ -65,7 +75,35 @@ const { stats } = Astro.props;
 <style>
   .hero {
     position: relative;
+    overflow: clip;
     padding-block: clamp(36px, 5vw, 64px) clamp(48px, 7vw, 88px);
+  }
+
+  .hero__backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    pointer-events: none;
+  }
+
+  .hero__backdrop svg {
+    width: min(74%, 880px);
+    height: auto;
+    opacity: 0.55;
+  }
+
+  .hero__country {
+    fill: color-mix(in srgb, var(--geo-fill) 68%, transparent);
+    stroke: var(--geo-stroke);
+    stroke-width: 0.6;
+  }
+
+  .hero__marker {
+    fill: var(--accent-action);
+    opacity: 0.55;
   }
 
   .hero__inner {
@@ -208,12 +246,22 @@ const { stats } = Astro.props;
     .hero__inner {
       grid-template-columns: 1fr;
     }
+    .hero__backdrop {
+      justify-content: center;
+      opacity: 0.4;
+    }
+    .hero__backdrop svg {
+      width: 100%;
+    }
     .hero__card {
       max-width: 520px;
     }
   }
 
   @media (max-width: 640px) {
+    .hero__backdrop {
+      display: none;
+    }
     .hero__title {
       max-width: none;
     }
