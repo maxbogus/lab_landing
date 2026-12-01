@@ -28,6 +28,11 @@ export const SITE = {
     city: 'Москва',
     responseTime: '≤ 24 ч в рабочие дни',
   },
+  /** Разработчик сайта — кредит в правом нижнем углу футера. */
+  developedBy: {
+    name: 'ООО «Альфа-Функция»',
+    url: 'https://alpha-function.ru',
+  },
   /** PDF чек-листа; пока null — форма работает через почтовый клиент. */
   checklist: null,
 };
