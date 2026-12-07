@@ -118,8 +118,8 @@ export const SITE = {
   contacts: {
     phone: '+7 (915) 344-94-15',
     email: 'heritage.lab@yandex.ru',
-    telegram: 'https://t.me/business_v_nasledii',
-    telegramLabel: '@business_v_nasledii',
+    telegram: 'https://t.me/A_Boguslavskaia',
+    telegramLabel: '@A_Boguslavskaia',
     city: 'Москва',
     responseTime: '≤ 24 ч в рабочие дни',
   },

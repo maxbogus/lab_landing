@@ -80,6 +80,12 @@ test('контакты: реальные, без демо-заглушек', () 
   assert.ok(SITE.contacts.telegram.startsWith('https://t.me/'));
 });
 
+test('телеграм: подпись совпадает со ссылкой', () => {
+  // Иначе в карточке контактов видно один аккаунт, а открывается другой.
+  const handle = SITE.contacts.telegram.replace(/^https:\/\/t\.me\//, '');
+  assert.equal(`@${handle}`, SITE.contacts.telegramLabel);
+});
+
 test('банковские реквизиты внутренне согласованы', () => {
   assert.match(SITE.bank.account, /^\d{20}$/);
   assert.match(SITE.bank.corrAccount, /^\d{20}$/);
