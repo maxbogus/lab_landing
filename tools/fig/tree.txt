@@ -1,0 +1,1455 @@
+DOCUMENT «Document»
+  CANVAS «⭐️ Cover »
+    FRAME «Cover» 1920×2098
+      FRAME «Figma logo» 58.72×92.28
+        FRAME «Group 2» 58.72×92.28
+      TEXT «UI Style Guide» 696×117
+      FRAME «Frame 756» 161×68
+        TEXT «Style» 89×44
+      FRAME «Frame 757» 277×68
+        TEXT «Component» 205×44
+      FRAME «Frame 758» 197×68
+        TEXT «Variant» 125×44
+      FRAME «Frame 759» 283×68
+        TEXT «Auto Layout» 211×44
+      ROUNDED_RECTANGLE «image 1» 696.41×1006.9
+      ROUNDED_RECTANGLE «image 4» 315.7×98.93
+    ROUNDED_RECTANGLE «image 2» 696.41×1207.14
+  CANVAS «Internal Only Canvas» [hidden]
+    ROUNDED_RECTANGLE «Shadow» 100×100
+    ROUNDED_RECTANGLE «Shadow» 100×100
+    ROUNDED_RECTANGLE «Shadow» 100×100
+    FRAME «4x4» 100×100
+    ROUNDED_RECTANGLE «Neutral/Black» 100×100
+    ROUNDED_RECTANGLE «Neutral/D_Grey» 100×100
+    ROUNDED_RECTANGLE «Neutral/Grey» 100×100
+    ROUNDED_RECTANGLE «Neutral/L_Grey» 100×100
+    ROUNDED_RECTANGLE «Neutral/Grey-blue» 100×100
+    ROUNDED_RECTANGLE «Neutral/Silver» 100×100
+    ROUNDED_RECTANGLE «Neutral/White» 100×100
+    ROUNDED_RECTANGLE «Primary/D_Blue» 100×100
+    ROUNDED_RECTANGLE «Primary/Navy» 100×100
+    ROUNDED_RECTANGLE «Primary/M_Blue» 100×100
+    ROUNDED_RECTANGLE «Primary/Azure» 100×100
+    ROUNDED_RECTANGLE «Primary/Sky» 100×100
+    ROUNDED_RECTANGLE «Primary/L_Blue» 100×100
+    ROUNDED_RECTANGLE «Success/D_Green» 100×100
+    ROUNDED_RECTANGLE «Success/Forest» 100×100
+    ROUNDED_RECTANGLE «Success/M_Green» 100×100
+    ROUNDED_RECTANGLE «Success/Herbal» 100×100
+    ROUNDED_RECTANGLE «Success/Mint» 100×100
+    ROUNDED_RECTANGLE «Success/L_Green» 100×100
+    ROUNDED_RECTANGLE «Warning/D_Yellow» 100×100
+    ROUNDED_RECTANGLE «Warning/Lemon» 100×100
+    ROUNDED_RECTANGLE «Warning/M_Yellow» 100×100
+    ROUNDED_RECTANGLE «Warning/Straw» 100×100
+    ROUNDED_RECTANGLE «Warning/Sand» 100×100
+    ROUNDED_RECTANGLE «Warning/L_Yellow» 100×100
+    ROUNDED_RECTANGLE «Danger\D_Red» 100×100
+    ROUNDED_RECTANGLE «Danger/D_Red» 100×100
+    ROUNDED_RECTANGLE «Danger/Scarlet» 100×100
+    ROUNDED_RECTANGLE «Danger/M_Red» 100×100
+    ROUNDED_RECTANGLE «Danger/Raspberry» 100×100
+    ROUNDED_RECTANGLE «Danger/Rubicund» 100×100
+    ROUNDED_RECTANGLE «Danger/L_Red» 100×100
+    TEXT «Desktop/Headline/1_SB_64» 109×76
+    TEXT «Desktop/Headline/2_SB_36» 139×44
+    TEXT «Desktop/Headline/3_SB_28» 108×36
+    TEXT «Desktop/Headline/4_SB_20» 78×28
+    TEXT «Desktop/Body/1_R_18» 69×28
+    TEXT «Desktop/Body/2_R_16» 61×24
+    TEXT «Desktop/Body/3_R_14» 54×20
+    TEXT «Mobile/Headline/1_SB_28» 108×36
+    TEXT «Mobile/Headline/2_SB_20» 78×28
+    TEXT «Mobile/Headline/3_SB_18» 70×24
+    TEXT «Mobile/Headline/4_SB_16» 62×20
+    TEXT «Mobile/Body/1_R_16» 24×24
+    TEXT «Mobile/Body/2_R_14» 54×20
+    TEXT «Mobile/Body/3_R_12» 46×16
+    TEXT «Button_Link/Normal» 69×24
+    TEXT «Button_Link/Medium» 61×20
+    TEXT «Button_Link/Small» 54×16
+    ROUNDED_RECTANGLE «Dark Blue» 100×100 [hidden]
+    TEXT «Fields/Text 1» 61×24
+    TEXT «Fields/Text 2» 18×16
+    ROUNDED_RECTANGLE «Shadow/2px» 100×100
+    ROUNDED_RECTANGLE «Shadow/4px» 100×100
+    ROUNDED_RECTANGLE «Shadow/6px» 100×100
+    ROUNDED_RECTANGLE «Shadow/8px» 100×100
+    FRAME «Modul» 100×100
+    FRAME «Desktop grid» 100×100
+    FRAME «Mobile grid» 100×100
+    FRAME «Потом удалить» 100×100
+    ROUNDED_RECTANGLE «Foundation/Warm grey/grey-50» 100×100
+    ROUNDED_RECTANGLE «Foundation/Warm grey/grey-100» 100×100
+    ROUNDED_RECTANGLE «Foundation/Warm grey/grey-200» 100×100
+    ROUNDED_RECTANGLE «Foundation/Warm grey/grey-300» 100×100
+    ROUNDED_RECTANGLE «Foundation/Warm grey/grey-400» 100×100
+    ROUNDED_RECTANGLE «Foundation/Warm grey/grey-500» 100×100
+    ROUNDED_RECTANGLE «Foundation/Warm grey/grey-600» 100×100
+    ROUNDED_RECTANGLE «Foundation/Warm grey/grey-700» 100×100
+    ROUNDED_RECTANGLE «Foundation/Warm grey/grey-800» 100×100
+    ROUNDED_RECTANGLE «Foundation/Warm grey/grey-900» 100×100
+    ROUNDED_RECTANGLE «Foundation /Green/green-50» 100×100
+    ROUNDED_RECTANGLE «Foundation /Green/green-100» 100×100
+    ROUNDED_RECTANGLE «Foundation /Green/green-200» 100×100
+    ROUNDED_RECTANGLE «Foundation /Green/green-300» 100×100
+    ROUNDED_RECTANGLE «Foundation /Green/green-400» 100×100
+    ROUNDED_RECTANGLE «Foundation /Green/green-500» 100×100
+    ROUNDED_RECTANGLE «Foundation /Green/green-600» 100×100
+    ROUNDED_RECTANGLE «Foundation /Green/green-700» 100×100
+    ROUNDED_RECTANGLE «Foundation /Green/green-800» 100×100
+    ROUNDED_RECTANGLE «Foundation /Green/green-900» 100×100
+    ROUNDED_RECTANGLE «Foundation /Blue/blue-50» 100×100
+    ROUNDED_RECTANGLE «Foundation /Blue/blue-100» 100×100
+    ROUNDED_RECTANGLE «Foundation /Blue/blue-200» 100×100
+    ROUNDED_RECTANGLE «Foundation /Blue/blue-300» 100×100
+    ROUNDED_RECTANGLE «Foundation /Blue/blue-400» 100×100
+    ROUNDED_RECTANGLE «Foundation /Blue/blue-500» 100×100
+    ROUNDED_RECTANGLE «Foundation/Blue/blue-600» 100×100
+    ROUNDED_RECTANGLE «Foundation /Blue/blue-700» 100×100
+    ROUNDED_RECTANGLE «Foundation /Blue/blue-800» 100×100
+    ROUNDED_RECTANGLE «Foundation /Blue/blue-900» 100×100
+    VARIABLE_SET «Typography Primitives» [hidden]
+    VARIABLE «Weight Bold» [hidden]
+    TEXT «1_R_18/Text desktop» 24×24
+    ROUNDED_RECTANGLE «System gray» 100×100
+    ROUNDED_RECTANGLE «Foundation/Grey» 100×100
+    VARIABLE_SET «Variable collection»
+    VARIABLE «warm grey»
+    ROUNDED_RECTANGLE «#D9D9D9» 100×100
+    ROUNDED_RECTANGLE «Foundation/Neutral grey» 100×100
+    ROUNDED_RECTANGLE «Foundation/Neutral grey» 100×100
+    ROUNDED_RECTANGLE «Foundation/Neutral grey» 100×100
+    ROUNDED_RECTANGLE «Neutral» 100×100
+    ROUNDED_RECTANGLE «Neutral/A» 100×100
+    ROUNDED_RECTANGLE «Neutral/B» 100×100
+    ROUNDED_RECTANGLE «Neutral/c» 100×100
+    BRUSH «Heist» 256×16
+    BRUSH «Blockbuster» 256×16
+    BRUSH «Grindhouse» 256×16
+    BRUSH «Biopic» 256×16
+    BRUSH «Spaghetti Western» 256.11×13.41
+    BRUSH «Slasher» 256×16
+    BRUSH «Hardboiled» 256×16
+    BRUSH «Vérité» 256×16
+    BRUSH «Epic» 256×16
+    BRUSH «Screwball» 256×16
+    BRUSH «Rom-com» 256×16
+    BRUSH «Noir» 256×16
+    BRUSH «Propaganda» 256×16.03
+    BRUSH «Melodrama» 256×16
+    BRUSH «New Wave» 256×16
+    BRUSH «Bubblegum» 358×348
+    BRUSH «Witch house» 340.4×387.67
+    BRUSH «Shoegaze» 191.93×202
+    BRUSH «Honky-tonk» 272.22×308.73
+    BRUSH «Screamo» 321×357
+    BRUSH «Drone» 326.54×334.79
+    BRUSH «Doo-wop» 365×365
+    BRUSH «Spoken word» 338.27×361.98
+    BRUSH «Vaporwave» 256.87×276.95
+    BRUSH «Oi!» 346.79×313.54
+  CANVAS «✔️ Design System»
+    FRAME «Grid and Indention» 1440×2496
+      TEXT «Комбинация квадратной модульной и колоночной сетки. Модульная сетка равна 4×4 px, гибкая и способна закрыть многие потребности. Колоночная сетка из 12 столбцов применяется ко всему интерфейсу на версии для десктопа, в мобильной версии используется сетка из 6 столбцов.» 424×196
+      TEXT «Spacing system» 218×36
+      FRAME «Icon» 212×212
+        ROUNDED_RECTANGLE «Rectangle 747» 201.9×201.9
+        VECTOR «Vector 13» 0×201.9
+        VECTOR «Vector 14» 0×201.9
+        VECTOR «Vector 15» 0×201.9
+        VECTOR «Vector 16» 0×201.9
+        VECTOR «Vector 17» 0×201.9
+        VECTOR «Vector 18» 0×201.9
+        VECTOR «Vector 19» 0×201.9
+        VECTOR «Vector 20» 0×201.9
+        ROUNDED_RECTANGLE «Rectangle 748» 40.38×40.38
+        TEXT «4х4» 30.29×24.23
+        ROUNDED_RECTANGLE «Rectangle 749» 201.9×201.9
+      VECTOR «Vector 2» 1320×0
+      TEXT «Grid» 58×36
+      TEXT «Indention» 129×36
+      TEXT «Desktop» 112×28
+      TEXT «Semi Bold, 20/28» 131×24
+      FRAME «Group 338» 760×368
+        VECTOR «Vector 3» 760×0
+        TEXT «1224 px» 60×24.07
+        ROUNDED_RECTANGLE «Rectangle 216» 49.67×368
+        ROUNDED_RECTANGLE «Rectangle 217» 49.67×368
+        ROUNDED_RECTANGLE «Rectangle 218» 49.67×368
+        ROUNDED_RECTANGLE «Rectangle 219» 49.67×368
+        ROUNDED_RECTANGLE «Rectangle 220» 49.67×368
+        ROUNDED_RECTANGLE «Rectangle 221» 49.67×368
+        ROUNDED_RECTANGLE «Rectangle 222» 49.67×368
+        ROUNDED_RECTANGLE «Rectangle 223» 49.67×368
+        ROUNDED_RECTANGLE «Rectangle 224» 49.67×368
+        ROUNDED_RECTANGLE «Rectangle 225» 49.67×368
+        ROUNDED_RECTANGLE «Rectangle 226» 49.67×368
+        ROUNDED_RECTANGLE «Rectangle 227» 49.67×368
+        TEXT «Center» 52×24.07
+        VECTOR «Vector 4» 49.67×0
+        VECTOR «Vector 5» 14.9×0
+        TEXT «80 px» 43×24.07
+        TEXT «24 px» 43×24.07
+        ROUNDED_RECTANGLE «Rectangle 750» 15×15.04
+        TEXT «4 px» 34×24.07
+      TEXT «Mobile» 112×28
+      VECTOR «Vector 3» 1320×0
+      VECTOR «Vector 4» 312×0
+      TEXT «272 px» 60×24.07
+      TEXT «Stretch» 56×24
+      FRAME «Group 339» 312×480
+        ROUNDED_RECTANGLE «Rectangle 206» 37×480
+        ROUNDED_RECTANGLE «Rectangle 207» 37×480
+        ROUNDED_RECTANGLE «Rectangle 208» 37×480
+        ROUNDED_RECTANGLE «Rectangle 209» 37×480
+        ROUNDED_RECTANGLE «Rectangle 210» 37×480
+        ROUNDED_RECTANGLE «Rectangle 211» 37×480
+        TEXT «4 px» 34×24.07
+        ROUNDED_RECTANGLE «Rectangle 750» 15×15.04
+        VECTOR «Vector 4» 36×0
+        TEXT «32 px» 43×24.07
+        VECTOR «Vector 5» 18×0
+        TEXT «16 px» 43×24.07
+      FRAME «indentations» 760×48
+        TEXT «48 px» 43×24
+      FRAME «indentations» 760×40
+        TEXT «40 px» 43×24
+      FRAME «indentations» 760×80
+        TEXT «80 px» 53×28
+      FRAME «indentations» 760×24
+        TEXT «24 px» 37×24
+      FRAME «indentations» 760×64
+        TEXT «64 px» 49×28
+      FRAME «indentations» 760×16
+        TEXT «16 px» 30×16
+      FRAME «indentations» 760×120
+        TEXT «120 px» 63×28
+      FRAME «indentations» 760×32
+        TEXT «32 px» 38×24
+      FRAME «indentations» 760×56
+        TEXT «56 px» 48×28
+      FRAME «indentations» 763×8
+        TEXT «8 px» 21×16
+      FRAME «indentations» 763×4
+        TEXT «4 px» 21×16
+      FRAME «Headline» 1439×108
+        TEXT «Grid and indention» 321×44
+        TEXT «01» 42×44
+    FRAME «Buttons» 3736×2264
+      FRAME «Button» 3413×704
+        SYMBOL «Type=Primary, Size=Normal, State=Default, Icon=No» 111×56
+        SYMBOL «Type=Primary, Size=Normal, State=Hover, Icon=No» 111×56
+        SYMBOL «Type=Primary, Size=Normal, State=Focus, Icon=No» 111×56
+        SYMBOL «Type=Primary, Size=Normal, State=Click, Icon=No» 111×56
+        SYMBOL «Type=Primary, Size=Normal, State=Loading, Icon=No» 143×56
+        SYMBOL «Type=Primary, Size=Normal, State=Disabled, Icon=No» 111×56
+        SYMBOL «Type=Primary, Size=Normal, State=Default, Icon=Right» 143×56
+        SYMBOL «Type=Primary, Size=Normal, State=Hover, Icon=Right» 143×56
+        SYMBOL «Type=Primary, Size=Normal, State=Focus, Icon=Right» 143×56
+        SYMBOL «Type=Primary, Size=Normal, State=Click, Icon=Right» 143×56
+        SYMBOL «Type=Primary, Size=Normal, State=Loading, Icon=Right» 143×56
+        SYMBOL «Type=Primary, Size=Normal, State=Disabled, Icon=Right» 143×56
+        SYMBOL «Type=Primary, Size=Normal, State=Default, Icon=Left» 143×56
+        SYMBOL «Type=Primary, Size=Normal, State=Hover, Icon=Left» 143×56
+        SYMBOL «Type=Primary, Size=Normal, State=Focus, Icon=Left» 143×56
+        SYMBOL «Type=Primary, Size=Normal, State=Click, Icon=Left» 143×56
+        SYMBOL «Type=Primary, Size=Normal, State=Loading, Icon=Left» 143×56
+        SYMBOL «Type=Primary, Size=Normal, State=Disabled, Icon=Left» 143×56
+        SYMBOL «Type=Primary, Size=Medium, State=Default, Icon=No» 106×48
+        SYMBOL «Type=Primary, Size=Medium, State=Hover, Icon=No» 106×48
+        SYMBOL «Type=Primary, Size=Medium, State=Focus, Icon=No» 106×48
+        SYMBOL «Type=Primary, Size=Medium, State=Click, Icon=No» 106×48
+        SYMBOL «Type=Primary, Size=Medium, State=Loading, Icon=No» 130×48
+        SYMBOL «Type=Primary, Size=Medium, State=Disabled, Icon=No» 106×48
+        SYMBOL «Type=Primary, Size=Medium, State=Default, Icon=Right» 130×48
+        SYMBOL «Type=Primary, Size=Medium, State=Hover, Icon=Right» 130×48
+        SYMBOL «Type=Primary, Size=Medium, State=Focus, Icon=Right» 130×48
+        SYMBOL «Type=Primary, Size=Medium, State=Click, Icon=Right» 130×48
+        SYMBOL «Type=Primary, Size=Medium, State=Loading, Icon=Right» 130×48
+        SYMBOL «Type=Primary, Size=Medium, State=Disabled, Icon=Right» 130×48
+        SYMBOL «Type=Primary, Size=Medium, State=Default, Icon=Left» 130×48
+        SYMBOL «Type=Primary, Size=Medium, State=Hover, Icon=Left» 130×48
+        SYMBOL «Type=Primary, Size=Medium, State=Focus, Icon=Left» 130×48
+        SYMBOL «Type=Primary, Size=Medium, State=Click, Icon=Left» 130×48
+        SYMBOL «Type=Primary, Size=Medium, State=Loading, Icon=Left» 130×48
+        SYMBOL «Type=Primary, Size=Medium, State=Disabled, Icon=Left» 130×48
+        SYMBOL «Type=Primary, Size=Small, State=Default, Icon=No» 84×32
+        SYMBOL «Type=Primary, Size=Small, State=Hover, Icon=No» 84×32
+        SYMBOL «Type=Primary, Size=Small, State=Focus, Icon=No» 84×32
+        SYMBOL «Type=Primary, Size=Small, State=Click, Icon=No» 84×32
+        SYMBOL «Type=Primary, Size=Small, State=Loading, Icon=No» 108×32
+        SYMBOL «Type=Primary, Size=Small, State=Disabled, Icon=No» 84×32
+        SYMBOL «Type=Primary, Size=Small, State=Default, Icon=Right» 108×32
+        SYMBOL «Type=Primary, Size=Small, State=Hover, Icon=Right» 108×32
+        SYMBOL «Type=Primary, Size=Small, State=Focus, Icon=Right» 108×32
+        SYMBOL «Type=Primary, Size=Small, State=Click, Icon=Right» 108×32
+        SYMBOL «Type=Primary, Size=Small, State=Loading, Icon=Right» 108×32
+        SYMBOL «Type=Primary, Size=Small, State=Disabled, Icon=Right» 108×32
+        SYMBOL «Type=Primary, Size=Small, State=Default, Icon=Left» 108×32
+        SYMBOL «Type=Primary, Size=Small, State=Hover, Icon=Left» 108×32
+        SYMBOL «Type=Primary, Size=Small, State=Focus, Icon=Left» 108×32
+        SYMBOL «Type=Primary, Size=Small, State=Click, Icon=Left» 108×32
+        SYMBOL «Type=Primary, Size=Small, State=Loading, Icon=Left» 108×32
+        SYMBOL «Type=Primary, Size=Small, State=Disabled, Icon=Left» 108×32
+        SYMBOL «Type=Secondary, Size=Normal, State=Default, Icon=No» 111×56
+        SYMBOL «Type=Secondary, Size=Medium, State=Default, Icon=No» 106×48
+        SYMBOL «Type=Secondary, Size=Medium, State=Default, Icon=Right» 130×48
+        SYMBOL «Type=Secondary, Size=Medium, State=Default, Icon=Left» 130×48
+        SYMBOL «Type=Secondary, Size=Small, State=Default, Icon=No» 84×32
+        SYMBOL «Type=Secondary, Size=Small, State=Default, Icon=Right» 108×32
+        SYMBOL «Type=Secondary, Size=Small, State=Default, Icon=Left» 108×32
+        SYMBOL «Type=Secondary, Size=Small, State=Hover, Icon=Left» 108×32
+        SYMBOL «Type=Secondary, Size=Small, State=Click, Icon=Left» 108×32
+        SYMBOL «Type=Secondary, Size=Small, State=Disabled, Icon=Left» 108×32
+        SYMBOL «Type=Secondary, Size=Small, State=Focus, Icon=Left» 108×32
+        SYMBOL «Type=Secondary, Size=Small, State=Hover, Icon=Right» 108×32
+        SYMBOL «Type=Secondary, Size=Small, State=Click, Icon=Right» 108×32
+        SYMBOL «Type=Secondary, Size=Small, State=Disabled, Icon=Right» 108×32
+        SYMBOL «Type=Secondary, Size=Small, State=Focus, Icon=Right» 108×32
+        SYMBOL «Type=Secondary, Size=Small, State=Disabled, Icon=No» 84×32
+        SYMBOL «Type=Secondary, Size=Small, State=Hover, Icon=No» 84×32
+        SYMBOL «Type=Secondary, Size=Small, State=Click, Icon=No» 84×32
+        SYMBOL «Type=Secondary, Size=Small, State=Focus, Icon=No» 84×32
+        SYMBOL «Type=Secondary, Size=Medium, State=Disabled, Icon=Left» 130×48
+        SYMBOL «Type=Secondary, Size=Medium, State=Hover, Icon=Left» 130×48
+        SYMBOL «Type=Secondary, Size=Medium, State=Click, Icon=Left» 130×48
+        SYMBOL «Type=Secondary, Size=Medium, State=Focus, Icon=Left» 130×48
+        SYMBOL «Type=Secondary, Size=Medium, State=Disabled, Icon=Right» 130×48
+        SYMBOL «Type=Secondary, Size=Medium, State=Hover, Icon=Right» 130×48
+        SYMBOL «Type=Secondary, Size=Medium, State=Focus, Icon=Right» 130×48
+        SYMBOL «Type=Secondary, Size=Medium, State=Click, Icon=Right» 130×48
+        SYMBOL «Type=Secondary, Size=Medium, State=Loading, Icon=Right» 130×48
+        SYMBOL «Type=Secondary, Size=Medium, State=Loading, Icon=Left» 130×48
+        SYMBOL «Type=Secondary, Size=Small, State=Loading, Icon=No» 108×32
+        SYMBOL «Type=Secondary, Size=Small, State=Loading, Icon=Right» 108×32
+        SYMBOL «Type=Secondary, Size=Small, State=Loading, Icon=Left» 108×32
+        SYMBOL «Type=Secondary, Size=Medium, State=Loading, Icon=No» 130×48
+        SYMBOL «Type=Secondary, Size=Medium, State=Disabled, Icon=No» 106×48
+        SYMBOL «Type=Secondary, Size=Medium, State=Hover, Icon=No» 106×48
+        SYMBOL «Type=Secondary, Size=Medium, State=Click, Icon=No» 106×48
+        SYMBOL «Type=Secondary, Size=Medium, State=Focus, Icon=No» 106×48
+        SYMBOL «Type=Secondary, Size=Normal, State=Default, Icon=Right» 143×56
+        SYMBOL «Type=Secondary, Size=Normal, State=Default, Icon=Left» 143×56
+        SYMBOL «Type=Secondary, Size=Normal, State=Disabled, Icon=Left» 143×56
+        SYMBOL «Type=Secondary, Size=Normal, State=Hover, Icon=Left» 143×56
+        SYMBOL «Type=Secondary, Size=Normal, State=Click, Icon=Left» 143×56
+        SYMBOL «Type=Secondary, Size=Normal, State=Focus, Icon=Left» 143×56
+        SYMBOL «Type=Secondary, Size=Normal, State=Disabled, Icon=Right» 143×56
+        SYMBOL «Type=Secondary, Size=Normal, State=Hover, Icon=Right» 143×56
+        SYMBOL «Type=Secondary, Size=Normal, State=Click, Icon=Right» 143×56
+        SYMBOL «Type=Secondary, Size=Normal, State=Focus, Icon=Right» 143×56
+        SYMBOL «Type=Secondary, Size=Normal, State=Hover, Icon=No» 111×56
+        SYMBOL «Type=Secondary, Size=Normal, State=Focus, Icon=No» 111×56
+        SYMBOL «Type=Secondary, Size=Normal, State=Click, Icon=No» 111×56
+        SYMBOL «Type=Secondary, Size=Normal, State=Loading, Icon=No» 143×56
+        SYMBOL «Type=Secondary, Size=Normal, State=Loading, Icon=Right» 143×56
+        SYMBOL «Type=Secondary, Size=Normal, State=Loading, Icon=Left» 143×56
+        SYMBOL «Type=Secondary, Size=Normal, State=Disabled, Icon=No» 111×56
+        SYMBOL «Type=Tertiary, Size=Normal, State=Default, Icon=No» 111×56
+        SYMBOL «Type=Tertiary, Size=Medium, State=Default, Icon=No» 106×48
+        SYMBOL «Type=Tertiary, Size=Medium, State=Default, Icon=Right» 130×48
+        SYMBOL «Type=Tertiary, Size=Medium, State=Default, Icon=Left» 130×48
+        SYMBOL «Type=Tertiary, Size=Small, State=Default, Icon=No» 84×32
+        SYMBOL «Type=Tertiary, Size=Small, State=Default, Icon=Right» 108×32
+        SYMBOL «Type=Tertiary, Size=Small, State=Default, Icon=Left» 108×32
+        SYMBOL «Type=Tertiary, Size=Small, State=Hover, Icon=Left» 108×32
+        SYMBOL «Type=Tertiary, Size=Small, State=Click, Icon=Left» 108×32
+        SYMBOL «Type=Tertiary, Size=Small, State=Disabled, Icon=Left» 108×32
+        SYMBOL «Type=Tertiary, Size=Small, State=Focus, Icon=Left» 108×32
+        SYMBOL «Type=Tertiary, Size=Small, State=Hover, Icon=Right» 108×32
+        SYMBOL «Type=Tertiary, Size=Small, State=Click, Icon=Right» 108×32
+        SYMBOL «Type=Tertiary, Size=Small, State=Disabled, Icon=Right» 108×32
+        SYMBOL «Type=Tertiary, Size=Small, State=Focus, Icon=Right» 108×32
+        SYMBOL «Type=Tertiary, Size=Small, State=Disabled, Icon=No» 84×32
+        SYMBOL «Type=Tertiary, Size=Small, State=Hover, Icon=No» 84×32
+        SYMBOL «Type=Tertiary, Size=Small, State=Click, Icon=No» 84×32
+        SYMBOL «Type=Tertiary, Size=Small, State=Focus, Icon=No» 84×32
+        SYMBOL «Type=Tertiary, Size=Medium, State=Disabled, Icon=Left» 130×48
+        SYMBOL «Type=Tertiary, Size=Medium, State=Hover, Icon=Left» 130×48
+        SYMBOL «Type=Tertiary, Size=Medium, State=Click, Icon=Left» 130×48
+        SYMBOL «Type=Tertiary, Size=Medium, State=Focus, Icon=Left» 130×48
+        SYMBOL «Type=Tertiary, Size=Medium, State=Disabled, Icon=Right» 130×48
+        SYMBOL «Type=Tertiary, Size=Medium, State=Hover, Icon=Right» 130×48
+        SYMBOL «Type=Tertiary, Size=Medium, State=Focus, Icon=Right» 130×48
+        SYMBOL «Type=Tertiary, Size=Medium, State=Click, Icon=Right» 130×48
+        SYMBOL «Type=Tertiary, Size=Medium, State=Loading, Icon=Right» 130×48
+        SYMBOL «Type=Tertiary, Size=Medium, State=Loading, Icon=Left» 130×48
+        SYMBOL «Type=Tertiary, Size=Small, State=Loading, Icon=No» 108×32
+        SYMBOL «Type=Tertiary, Size=Small, State=Loading, Icon=Right» 108×32
+        SYMBOL «Type=Tertiary, Size=Small, State=Loading, Icon=Left» 108×32
+        SYMBOL «Type=Tertiary, Size=Medium, State=Loading, Icon=No» 130×48
+        SYMBOL «Type=Tertiary, Size=Medium, State=Disabled, Icon=No» 106×48
+        SYMBOL «Type=Tertiary, Size=Medium, State=Hover, Icon=No» 106×48
+        SYMBOL «Type=Tertiary, Size=Medium, State=Click, Icon=No» 106×48
+        SYMBOL «Type=Tertiary, Size=Medium, State=Focus, Icon=No» 106×48
+        SYMBOL «Type=Tertiary, Size=Normal, State=Default, Icon=Right» 143×56
+        SYMBOL «Type=Tertiary, Size=Normal, State=Default, Icon=Left» 143×56
+        SYMBOL «Type=Tertiary, Size=Normal, State=Disabled, Icon=Left» 143×56
+        SYMBOL «Type=Tertiary, Size=Normal, State=Hover, Icon=Left» 143×56
+        SYMBOL «Type=Tertiary, Size=Normal, State=Click, Icon=Left» 143×56
+        SYMBOL «Type=Tertiary, Size=Normal, State=Focus, Icon=Left» 143×56
+        SYMBOL «Type=Tertiary, Size=Normal, State=Disabled, Icon=Right» 143×56
+        SYMBOL «Type=Tertiary, Size=Normal, State=Hover, Icon=Right» 143×56
+        SYMBOL «Type=Tertiary, Size=Normal, State=Click, Icon=Right» 143×56
+        SYMBOL «Type=Tertiary, Size=Normal, State=Focus, Icon=Right» 143×56
+        SYMBOL «Type=Tertiary, Size=Normal, State=Hover, Icon=No» 111×56
+        SYMBOL «Type=Tertiary, Size=Normal, State=Focus, Icon=No» 111×56
+        SYMBOL «Type=Tertiary, Size=Normal, State=Click, Icon=No» 111×56
+        SYMBOL «Type=Tertiary, Size=Normal, State=Loading, Icon=No» 143×56
+        SYMBOL «Type=Tertiary, Size=Normal, State=Loading, Icon=Right» 143×56
+        SYMBOL «Type=Tertiary, Size=Normal, State=Loading, Icon=Left» 143×56
+        SYMBOL «Type=Tertiary, Size=Normal, State=Disabled, Icon=No» 111×56
+      TEXT «Standard buttons» 238×36
+      TEXT «Primary» 76×28
+      TEXT «Normal» 71×28
+      TEXT «Medium» 79×28
+      TEXT «Small» 54×28
+      TEXT «No icon» 65×28
+      TEXT «No icon» 65×28
+      TEXT «No icon» 65×28
+      TEXT «Default» 62×28
+      TEXT «Hover» 51×28
+      TEXT «Focus» 51×28
+      TEXT «Click» 42×28
+      TEXT «Loading» 68×28
+      TEXT «Disabled» 74×28
+      TEXT «Icon right» 81×28
+      TEXT «Icon right» 81×28
+      TEXT «Icon right» 81×28
+      TEXT «Icon left» 69×28
+      TEXT «Icon left» 69×28
+      TEXT «Icon left» 69×28
+      TEXT «Secondary» 106×28
+      TEXT «Default» 62×28
+      TEXT «Hover» 51×28
+      TEXT «Focus» 51×28
+      TEXT «Click» 42×28
+      TEXT «Loading» 68×28
+      TEXT «Disabled» 74×28
+      TEXT «Tertiary» 77×28
+      TEXT «Default» 62×28
+      TEXT «Hover» 51×28
+      TEXT «Focus» 51×28
+      TEXT «Click» 42×28
+      TEXT «Loading» 68×28
+      TEXT «Disabled» 74×28
+      TEXT «Icon buttons» 172×36
+      TEXT «Normal» 71×28
+      TEXT «Medium» 79×28
+      TEXT «Small» 54×28
+      TEXT «Primary» 76×28
+      TEXT «Default» 62×28
+      TEXT «Hover» 51×28
+      TEXT «Focus» 51×28
+      TEXT «Click» 42×28
+      TEXT «Loading» 68×28
+      TEXT «Disabled» 74×28
+      FRAME «Icon button» 2240×296
+        SYMBOL «Type=Primary, Size=Normal, State=Default» 64×64
+        SYMBOL «Type=Primary, Size=Normal, State=Hover» 64×64
+        SYMBOL «Type=Primary, Size=Normal, State=Focus» 64×64
+        SYMBOL «Type=Primary, Size=Normal, State=Click» 64×64
+        SYMBOL «Type=Primary, Size=Normal, State=Loading» 64×64
+        SYMBOL «Type=Primary, Size=Normal, State=Disabled» 64×64
+        SYMBOL «Type=Primary, Size=Medium, State=Default» 48×48
+        SYMBOL «Type=Primary, Size=Medium, State=Hover» 48×48
+        SYMBOL «Type=Primary, Size=Medium, State=Focus» 48×48
+        SYMBOL «Type=Primary, Size=Medium, State=Click» 48×48
+        SYMBOL «Type=Primary, Size=Medium, State=Loading» 48×48
+        SYMBOL «Type=Primary, Size=Medium, State=Disabled» 48×48
+        SYMBOL «Type=Primary, Size=Small, State=Default» 32×32
+        SYMBOL «Type=Primary, Size=Small, State=Hover» 32×32
+        SYMBOL «Type=Primary, Size=Small, State=Focus» 32×32
+        SYMBOL «Type=Primary, Size=Small, State=Click» 32×32
+        SYMBOL «Type=Primary, Size=Small, State=Loading» 32×32
+        SYMBOL «Type=Primary, Size=Small, State=Disabled» 32×32
+        SYMBOL «Type=Secondary, Size=Normal, State=Default» 64×64
+        SYMBOL «Type=Secondary, Size=Medium, State=Default» 48×48
+        SYMBOL «Type=Secondary, Size=Small, State=Default» 32×32
+        SYMBOL «Type=Secondary, Size=Small, State=Hover» 32×32
+        SYMBOL «Type=Secondary, Size=Small, State=Click» 32×32
+        SYMBOL «Type=Secondary, Size=Small, State=Disabled» 32×32
+        SYMBOL «Type=Secondary, Size=Small, State=Loading» 32×32
+        SYMBOL «Type=Secondary, Size=Small, State=Focus» 32×32
+        SYMBOL «Type=Secondary, Size=Medium, State=Disabled» 48×48
+        SYMBOL «Type=Secondary, Size=Medium, State=Loading» 48×48
+        SYMBOL «Type=Secondary, Size=Medium, State=Hover» 48×48
+        SYMBOL «Type=Secondary, Size=Medium, State=Click» 48×48
+        SYMBOL «Type=Secondary, Size=Medium, State=Focus» 48×48
+        SYMBOL «Type=Secondary, Size=Normal, State=Loading» 64×64
+        SYMBOL «Type=Secondary, Size=Normal, State=Hover» 64×64
+        SYMBOL «Type=Secondary, Size=Normal, State=Focus» 64×64
+        SYMBOL «Type=Secondary, Size=Normal, State=Click» 64×64
+        SYMBOL «Type=Secondary, Size=Normal, State=Disabled» 64×64
+      TEXT «Secondary» 106×28
+      TEXT «Default» 62×28
+      TEXT «Hover» 51×28
+      TEXT «Focus» 51×28
+      TEXT «Click» 42×28
+      TEXT «Loading» 68×28
+      TEXT «Disabled» 74×28
+      FRAME «Headline» 3736×108
+        TEXT «Buttons» 137×44
+        TEXT «06» 48×44
+      TEXT «Link» 57×36
+      TEXT «Default» 62×28
+      TEXT «Hover» 51×28
+      TEXT «Focus» 51×28
+      TEXT «Click» 42×28
+      TEXT «Disabled» 74×28
+      TEXT «Normal» 71×28
+      TEXT «Medium» 79×28
+      TEXT «Small» 54×28
+      FRAME «Link» 643×196
+        SYMBOL «Size=Small, State=Default» 36×16
+        SYMBOL «Size=Medium, State=Default» 42×20
+        SYMBOL «Size=Normal, State=Default» 47×24
+        SYMBOL «Size=Normal, State=Hover» 47×24
+        SYMBOL «Size=Medium, State=Hover» 42×20
+        SYMBOL «Size=Small, State=Hover» 36×16
+        SYMBOL «Size=Normal, State=Focus» 47×24
+        SYMBOL «Size=Medium, State=Focus» 42×20
+        SYMBOL «Size=Small, State=Focus» 36×16
+        SYMBOL «Size=Normal, State=Click» 47×24
+        SYMBOL «Size=Medium, State=Click» 42×20
+        SYMBOL «Size=Small, State=Click» 36×16
+        SYMBOL «Size=Normal, State=Disabled» 47×24
+        SYMBOL «Size=Medium, State=Disabled» 42×20
+        SYMBOL «Size=Small, State=Disabled» 36×16
+    FRAME «Fields» 3736×1448
+      TEXT «Input» 51×28
+      TEXT «Search» 69×28
+      TEXT «Dropdown» 101×28
+      TEXT «Password» 96×28
+      TEXT «Text area» 91×28
+      TEXT «Default» 62×28
+      TEXT «Hover» 54×28
+      TEXT «Disabled» 74×28
+      TEXT «Warning» 70×28
+      TEXT «Error» 45×28
+      TEXT «Loading» 72×28
+      TEXT «Success» 72×28
+      TEXT «Focused» 51×28
+      TEXT «Atoms» 63×28
+      FRAME «Atom» 248×160
+        SYMBOL «Text atoms=Text_1» 45×24
+        SYMBOL «Text atoms=Text_2» 36×16
+        SYMBOL «Text atoms=Description» 65×16
+        SYMBOL «Text atoms=Description_Icon» 200×16
+      FRAME «Fields» 3413×744
+        SYMBOL «Type=Input, State=Default, Icon=No» 300×56
+        SYMBOL «Type=Input, State=Default, Icon=Yes» 300×56
+        SYMBOL «Type=Input, State=Typing, Icon=No» 300×56
+        SYMBOL «Type=Input, State=Typing, Icon=Yes» 300×56
+        SYMBOL «Type=Search, State=Default, Icon=Yes» 300×56
+        SYMBOL «Type=Dropdown, State=Default, Icon=Yes» 300×56
+        SYMBOL «Type=Password, State=Typing, Icon=Yes» 300×80
+        SYMBOL «Type=Password, State=Default, Icon=Yes» 300×80
+        SYMBOL «Type=Text area, State=Default, Icon=No» 300×144
+        SYMBOL «Type=Text area, State=Typing, Icon=No» 300×144
+        SYMBOL «Type=Search, State=Typing, Icon=Yes» 300×56
+        SYMBOL «Type=Dropdown, State=Typing, Icon=Yes» 300×56
+        SYMBOL «Type=Input, State=Hover, Icon=No» 300×56
+        SYMBOL «Type=Input, State=Hover, Icon=Yes» 300×56
+        SYMBOL «Type=Dropdown, State=Hover, Icon=Yes» 300×56
+        SYMBOL «Type=Search, State=Hover, Icon=Yes» 300×56
+        SYMBOL «Type=Password, State=Hover, Icon=Yes» 300×80
+        SYMBOL «Type=Text area, State=Hover, Icon=No» 300×144
+        SYMBOL «Type=Input, State=Disabled, Icon=No» 300×56
+        SYMBOL «Type=Input, State=Disabled, Icon=Yes» 300×56
+        SYMBOL «Type=Dropdown, State=Disabled, Icon=Yes» 300×56
+        SYMBOL «Type=Search, State=Disabled, Icon=Yes» 300×56
+        SYMBOL «Type=Password, State=Disabled, Icon=Yes» 300×80
+        SYMBOL «Type=Text area, State=Disabled, Icon=No» 300×144
+        SYMBOL «Type=Input, State=Warning, Icon=No» 300×80
+        SYMBOL «Type=Input, State=Warning, Icon=Yes» 300×80
+        SYMBOL «Type=Search, State=Warning, Icon=Yes» 300×56
+        SYMBOL «Type=Dropdown, State=Warning, Icon=Yes» 300×80
+        SYMBOL «Type=Password, State=Warning, Icon=Yes» 300×80
+        SYMBOL «Type=Text area, State=Warning, Icon=No» 300×144
+        SYMBOL «Type=Search, State=Error, Icon=Yes» 300×56
+        SYMBOL «Type=Input, State=Error, Icon=No» 300×80
+        SYMBOL «Type=Input, State=Error, Icon=Yes» 300×80
+        SYMBOL «Type=Dropdown, State=Error, Icon=Yes» 300×80
+        SYMBOL «Type=Password, State=Error, Icon=Yes» 300×80
+        SYMBOL «Type=Text area, State=Error, Icon=No» 300×144
+        SYMBOL «Type=Input, State=Focus, Icon=No» 300×56
+        SYMBOL «Type=Input, State=Focus, Icon=Yes» 300×56
+        SYMBOL «Type=Dropdown, State=Focus, Icon=Yes» 300×56
+        SYMBOL «Type=Search, State=Focus, Icon=Yes» 300×56
+        SYMBOL «Type=Password, State=Focus, Icon=Yes» 300×80
+        SYMBOL «Type=Text area, State=Focus, Icon=No» 300×144
+        SYMBOL «Type=Search, State=Loading, Icon=Yes» 300×56
+        SYMBOL «Type=Input, State=Loading, Icon=No» 300×80
+        SYMBOL «Type=Input, State=Loading, Icon=Yes» 300×80
+        SYMBOL «Type=Dropdown, State=Loading, Icon=Yes» 300×80
+        SYMBOL «Type=Password, State=Loading, Icon=Yes» 300×80
+        SYMBOL «Type=Text area, State=Loading, Icon=No» 300×144
+        SYMBOL «Type=Search, State=Success, Icon=Yes» 300×56
+        SYMBOL «Type=Input, State=Success, Icon=No» 300×80
+        SYMBOL «Type=Input, State=Success, Icon=Yes» 300×80
+        SYMBOL «Type=Dropdown, State=Success, Icon=Yes» 300×80
+        SYMBOL «Type=Password, State=Success, Icon=Yes» 300×80
+        SYMBOL «Type=Text area, State=Success, Icon=No» 300×144
+      TEXT «No icon» 65×28
+      TEXT «Icon right» 81×28
+      TEXT «Typing» 72×28
+      TEXT «Main» 67×36
+      FRAME «Headline» 3736×108
+        TEXT «Fields» 104×44
+        TEXT «07» 45×44
+    FRAME «Icons» 1440×1040
+      SYMBOL «24/Arrows & Directions/Down square» 24×24
+        FRAME «Down» 20×20
+      SYMBOL «24/Arrows & Directions/Up square» 24×24
+        FRAME «Up» 20×20
+      SYMBOL «24/Arrows & Directions/Right square» 24×24
+        FRAME «Right» 20×20
+      SYMBOL «24/Arrows & Directions/Left square» 24×24
+        FRAME «Left» 20×20
+      SYMBOL «24/Arrows & Directions/Down square 2» 24×24
+        FRAME «Down» 20×20
+      SYMBOL «24/Arrows & Directions/Up square 2» 24×24
+        FRAME «Up» 20×20
+      SYMBOL «24/Arrows & Directions/Right square 2» 24×24
+        FRAME «Right» 20×20
+      SYMBOL «24/Arrows & Directions/Left square 2» 24×24
+        FRAME «Left» 20×20
+      SYMBOL «24/Arrows & Directions/Down circle» 24×24
+        FRAME «Down» 20×20
+      SYMBOL «24/Arrows & Directions/Up circle» 24×24
+        FRAME «Up» 20×20
+      SYMBOL «24/Arrows & Directions/Right circle» 24×24
+        FRAME «Right» 20×20
+      SYMBOL «24/Arrows & Directions/Left circle» 24×24
+        FRAME «Left» 20×20
+      SYMBOL «24/Arrows & Directions/Down circle» 24×24
+        FRAME «Down» 20×20
+      SYMBOL «24/Arrows & Directions/Up circle» 24×24
+        FRAME «Up» 20×20
+      SYMBOL «24/Arrows & Directions/Up right circle» 24×24
+        FRAME «Up» 20×20
+      SYMBOL «24/Arrows & Directions/Up left circle» 24×24
+        FRAME «Up» 20×20
+      SYMBOL «24/Arrows & Directions/Down right circle» 24×24
+        FRAME «Up» 20×20
+      SYMBOL «24/Arrows & Directions/Down left circle» 24×24
+        FRAME «Up» 20×20
+      SYMBOL «24/Arrows & Directions/Down» 24×24
+        FRAME «Down» 14.59×8
+      SYMBOL «24/Arrows & Directions/Up» 24×24
+        FRAME «Up» 14.59×8
+      SYMBOL «24/Arrows & Directions/Right» 24×24
+        FRAME «Right» 14.59×8
+      SYMBOL «24/Arrows & Directions/Left» 24×24
+        FRAME «Left» 14.59×8
+      SYMBOL «24/Arrows & Directions/Up Left» 24×24
+        FRAME «Up Left» 15×15
+      SYMBOL «24/Arrows & Directions/Down Left» 24×24
+        FRAME «Down Left» 15×15
+      SYMBOL «24/Arrows & Directions/Up Right» 24×24
+        FRAME «Up Right» 15×15
+      SYMBOL «24/Arrows & Directions/Down Right» 24×24
+        FRAME «Down Right» 15×15
+      SYMBOL «24/Arrows & Directions/Up 2» 24×24
+        FRAME «Up» 6×14
+      SYMBOL «24/Arrows & Directions/Down 2» 24×24
+        FRAME «Down» 6×14
+      SYMBOL «24/Arrows & Directions/Right 2» 24×24
+        FRAME «Right» 6×14
+      SYMBOL «24/Arrows & Directions/Left 2» 24×24
+        FRAME «Left» 6×14
+      SYMBOL «24/Arrows & Directions/Swap» 24×24
+        FRAME «Swap» 15×14.17
+      SYMBOL «24/Arrows & Directions/Swap 2» 24×24
+        FRAME «Swap» 15×14.17
+      SYMBOL «24/Arrows & Directions/Swap 3» 24×24
+        FRAME «Swap 3» 23.19×22.62
+      SYMBOL «24/Arrows & Directions/Expand» 24×24
+        FRAME «Expand» 15.38×15.38
+      SYMBOL «24/Arrows & Directions/Collapse» 24×24
+        FRAME «Collapse» 20×20
+      SYMBOL «24/Arrows & Directions/Right circle» 24×24
+        FRAME «Right» 20×20
+      SYMBOL «24/Arrows & Directions/Left circle» 24×24
+        FRAME «Left» 20×20
+      TEXT «Arrows & Directions» 270×36
+      TEXT «24» 26×28
+      TEXT «16» 112×28
+      SYMBOL «16/Arrows & Directions/Down» 16×16
+        FRAME «Down» 11.44×6
+      SYMBOL «16/Arrows & Directions/Up» 16×16
+        FRAME «Down» 11.44×6
+      SYMBOL «16/Arrows & Directions/Right» 16×16
+        FRAME «Down» 11.44×6
+      SYMBOL «16/Arrows & Directions/Left» 16×16
+        FRAME «Down» 11.44×6
+      SYMBOL «16/Arrows & Directions/Up Left» 16×16
+        FRAME «Down» 11.44×6
+      SYMBOL «16/Arrows & Directions/Up Right» 16×16
+        FRAME «Down» 11.44×6
+      SYMBOL «16/Arrows & Directions/Down Left» 16×16
+        FRAME «Down» 11.44×6
+      SYMBOL «16/Arrows & Directions/Down Right» 16×16
+        FRAME «Down» 11.44×6
+      SYMBOL «16/Arrows & Directions/Up» 16×16
+        FRAME «Up» 4.3×10.03
+      SYMBOL «16/Arrows & Directions/Right» 16×16
+        FRAME «Up» 4.3×10.03
+      SYMBOL «16/Arrows & Directions/Left» 16×16
+        FRAME «Up» 4.3×10.03
+      SYMBOL «16/Arrows & Directions/Swap» 16×16
+        FRAME «Swap» 10.58×10
+      SYMBOL «16/Arrows & Directions/Swap» 16×16
+        FRAME «Swap» 10.58×10
+      SYMBOL «16/Arrows & Directions/Swap» 16×16
+        FRAME «Swap 3» 12.3×12
+      SYMBOL «16/Arrows & Directions/Expand» 16×16
+        FRAME «Expand» 10.5×10.5
+      SYMBOL «16/Arrows & Directions/Expand» 16×16
+        FRAME «Expand» 10.31×10.5
+      TEXT «User Interface» 195×36
+      VECTOR «Vector 2» 1320×0
+      TEXT «24» 26×28
+      SYMBOL «24/User Interface/Search» 24×24
+        FRAME «Search» 18.5×18.96
+      SYMBOL «24/User Interface/Document» 24×24
+        FRAME «Document» 16×20
+      SYMBOL «24/User Interface/Document 2» 24×24
+        FRAME «Document 2» 16×20
+      SYMBOL «24/User Interface/Document add» 24×24
+        FRAME «Document add» 19×20
+      SYMBOL «24/User Interface/Document delite» 24×24
+        FRAME «Document delite» 19×20
+      SYMBOL «24/User Interface/Copy» 24×24
+        FRAME «Copy» 14×18
+      SYMBOL «24/User Interface/Layers» 24×24
+        VECTOR «Vector» 18×20
+      SYMBOL «24/User Interface/Paperclip» 24×24
+        FRAME «Paperclip» 19.8×19.8
+      SYMBOL «24/User Interface/Calendar» 24×24
+        FRAME «Calendar» 18×19.5
+      SYMBOL «24/User Interface/Lock» 24×24
+        FRAME «Lock» 16×18
+      SYMBOL «24/User Interface/Lock open» 24×24
+        FRAME «Lock open» 16×18
+      SYMBOL «24/User Interface/Lock check» 24×24
+        FRAME «Lock check» 16×18
+      SYMBOL «24/User Interface/Lock x» 24×24
+        FRAME «Lock x» 16×18
+      SYMBOL «24/User Interface/Filter» 24×24
+        FRAME «Filter» 20×20
+      SYMBOL «24/User Interface/Camera» 24×24
+        FRAME «Camera» 20×17.5
+      SYMBOL «24/User Interface/Info square» 24×24
+        FRAME «Info square» 20×20
+      SYMBOL «24/User Interface/X» 24×24
+        FRAME «Close» 20×20
+      SYMBOL «24/User Interface/Check square» 24×24
+        FRAME «Check» 20×20
+      SYMBOL «24/User Interface/More square» 24×24
+        FRAME «More square» 20×20
+        FRAME «Group 217» 12.5×2.5
+      SYMBOL «24/User Interface/More circle» 24×24
+        FRAME «More circle» 20×20
+      SYMBOL «24/User Interface/Category» 24×24
+        FRAME «Category» 17×17
+      SYMBOL «24/User Interface/Mail» 24×24
+        FRAME «Mail» 20×16
+      SYMBOL «24/User Interface/Home» 24×24
+        FRAME «Home» 19×20
+      SYMBOL «24/User Interface/Bell» 24×24
+        FRAME «Bell» 15.65×20
+      SYMBOL «24/User Interface/Send» 24×24
+        FRAME «Send» 20×20
+      SYMBOL «24/User Interface/Scanner» 24×24
+        FRAME «Scanner» 20×18
+      SYMBOL «24/User Interface/Location» 24×24
+        FRAME «Location» 16×19
+      SYMBOL «24/User Interface/Image» 24×24
+        FRAME «Image» 20×20
+      SYMBOL «24/User Interface/Trash» 24×24
+        FRAME «Trash can» 18×19
+      SYMBOL «24/User Interface/Filter» 24×24
+        FRAME «Filter» 18×14
+      SYMBOL «24/User Interface/Settings» 24×24
+        FRAME «Settings» 18.96×20
+      SYMBOL «24/User Interface/Login» 24×24
+        FRAME «Login» 18×20
+      SYMBOL «24/User Interface/Logout» 24×24
+        FRAME «Logout» 19×20
+      SYMBOL «24/User Interface/Download 2» 24×24
+        FRAME «Download 2» 18×20
+      SYMBOL «24/User Interface/Logout» 24×24
+        FRAME «Upload 2» 19×20
+      SYMBOL «24/User Interface/Eye» 24×24
+        FRAME «Eye» 18×12
+      SYMBOL «24/User Interface/Hide» 24×24
+        FRAME «Hide» 18×15
+      SYMBOL «24/User Interface/Save» 24×24
+        FRAME «Image» 20×20
+      SYMBOL «24/User Interface/Burger» 24×24
+        FRAME «Burger» 16×12
+      SYMBOL «24/User Interface/User» 24×24
+        FRAME «User» 14×17.5
+      SYMBOL «24/User Interface/Users» 24×24
+        FRAME «Users» 20×14.89
+      SYMBOL «24/User Interface/Add user» 24×24
+        FRAME «Add user» 18×17.5
+      SYMBOL «24/User Interface/Edit 1» 24×24
+        BOOLEAN_OPERATION «Union» 18.26×17.77
+      SYMBOL «24/User Interface/Edit 2» 24×24
+        FRAME «Edit 2» 20×20
+      SYMBOL «24/User Interface/Share» 24×24
+        FRAME «Share» 17×20
+      SYMBOL «24/User Interface/Link» 24×24
+        FRAME «Link» 10×20
+      SYMBOL «24/User Interface/Link 2» 24×24
+        FRAME «Link 2» 19.09×19.09
+      SYMBOL «24/User Interface/Loading» 24×24
+        FRAME «Loading» 20×20
+      SYMBOL «24/User Interface/Check» 24×24
+        VECTOR «Vector» 16×11
+      SYMBOL «24/User Interface/Close» 24×24
+        VECTOR «Vector» 12×12
+        VECTOR «Vector» 12×12
+      TEXT «16» 23×28
+      SYMBOL «24/User Interface/ -» 24×24
+        VECTOR «Vector» 14×0
+      SYMBOL «24/User Interface/ +» 24×24
+        VECTOR «Vector» 0×14
+        VECTOR «Vector» 14×0
+      SYMBOL «16/User Interface/ -» 16×16
+        VECTOR «Vector» 9.33×0
+      SYMBOL «16/User Interface/ +» 16×16
+        VECTOR «Vector» 0×9.33
+        VECTOR «Vector» 9.33×0
+      SYMBOL «16/User Interface/Check» 16×16
+        VECTOR «Vector» 10.67×7.33
+      SYMBOL «16/User Interface/ X» 16×16
+        VECTOR «Vector» 8×8
+        VECTOR «Vector» 8×8
+      SYMBOL «16/User Interface/Loading» 16×16
+        FRAME «Loading» 13.33×13.33
+      SYMBOL «16/User Interface/Search» 16×16
+        FRAME «Search» 12×12.3
+      SYMBOL «24/User Interface/Danger» 24×24
+        FRAME «Danger» 20×18.5
+      SYMBOL «16/User Interface/Danger» 16×16
+        FRAME «Danger» 12×11
+      SYMBOL «24/Arrows & Directions/Strech» 24×24
+        VECTOR «Vector» 13.17×13.17
+      FRAME «Headline» 1439×108
+        TEXT «Icons» 95×44
+        TEXT «05» 47×44
+    FRAME «Select controls» 1440×1340
+      TEXT «Checkbox» 138×36
+      TEXT «Radiobutton» 168×36
+      TEXT «Toggle» 93×36
+      TEXT «Default» 62×28
+      TEXT «Hover» 54×28
+      TEXT «Disabled» 74×28
+      TEXT «Error» 45×28
+      TEXT «Focused» 51×28
+      TEXT «On» 28×28
+      TEXT «Off» 31×28
+      FRAME «Checkbox» 546×136
+        SYMBOL «State=Hover, On/Off=On» 24×24
+        SYMBOL «State=Default, On/Off=On» 24×24
+        SYMBOL «State=Focus, On/Off=On» 24×24
+        SYMBOL «State=Focus, On/Off=Off» 24×24
+        SYMBOL «State=Error, On/Off=Off» 24×24
+        SYMBOL «State=Disabled, On/Off=On» 24×24
+        SYMBOL «State=Disabled, On/Off=Off» 24×24
+        SYMBOL «State=Hover, On/Off=Off» 24×24
+        SYMBOL «State=Error, On/Off=On» 24×24
+        SYMBOL «State=Default, On/Off=Off» 24×24
+      TEXT «Default» 62×28
+      TEXT «Hover» 54×28
+      TEXT «Disabled» 74×28
+      TEXT «Error» 45×28
+      TEXT «Focused» 51×28
+      TEXT «On» 28×28
+      TEXT «Off» 31×28
+      FRAME «Radiobutton» 546×136
+        SYMBOL «State=Default, On/Off=On» 24×24
+        SYMBOL «State=Hover, On/Off=On» 24×24
+        SYMBOL «State=Focus, On/Off=On» 24×24
+        SYMBOL «State=Error, On/Off=On» 24×24
+        SYMBOL «State=Desabled, On/Off=On» 24×24
+        SYMBOL «State=Focus, On/Off=Off» 24×24
+        SYMBOL «State=Error, On/Off=Off» 24×24
+        SYMBOL «State=Hover, On/Off=Off» 24×24
+        SYMBOL «State=Desabled, On/Off=Off» 24×24
+        SYMBOL «State=Default, On/Off=Off» 24×24
+      TEXT «Default» 62×28
+      TEXT «Hover» 54×28
+      TEXT «Disabled» 74×28
+      TEXT «Focused» 51×28
+      TEXT «On» 28×28
+      TEXT «Off» 31×28
+      FRAME «Toggle» 434×136
+        SYMBOL «State=Default, On/Off=Off» 48×24
+        SYMBOL «State=Hover, On/Off=Off» 48×24
+        SYMBOL «State=Focus, On/Off=Off» 48×24
+        SYMBOL «State=Disabled, On/Off=Off» 48×24
+        SYMBOL «State=Default, On/Off=On» 48×24
+        SYMBOL «State=Hover, On/Off=On» 48×24
+        SYMBOL «State=Focus, On/Off=On» 48×24
+        SYMBOL «State=Disabled, On/Off=On» 48×24
+      TEXT «Controls» 117×36
+      FRAME «Controls + Text» 424×136
+        SYMBOL «Control=Toggle, Text=Right» 102×24
+        SYMBOL «Control=Radiobutton, Text=Right» 78×24
+        SYMBOL «Control=Checkbox, Text=Right» 78×24
+        SYMBOL «Control=Checkbox, Text=Left» 78×24
+        SYMBOL «Control=Radiobutton, Text=Left» 78×24
+        SYMBOL «Control=Toggle, Text=Left» 102×24
+      TEXT «Checkbox» 86×28
+      TEXT «Text» 43×28
+      TEXT «Radiobutton» 104×28
+      TEXT «Toggle» 58×28
+      TEXT «Left» 34×28
+      TEXT «Right» 44×28
+      FRAME «Headline» 1439×108
+        TEXT «Select contols» 248×44
+        TEXT «08» 48×44
+    FRAME «Navigations» 1440×1164
+      FRAME «Headline» 1439×108
+        TEXT «Navigations» 207×44
+        TEXT «11» 35×44
+      TEXT «Breadcrumb» 168×36
+      TEXT «Tab» 51×36
+      TEXT «Pagination» 145×36
+      TEXT «Default» 62×28
+      TEXT «Hover» 51×28
+      TEXT «Disabled» 74×28
+      TEXT «Focus» 51×28
+      TEXT «Focused» 54×28
+      FRAME «Breadcrumbs elements» 648×60
+        SYMBOL «Breadcrumb state=Disabled» 56×20
+        SYMBOL «Breadcrumb state=Active» 56×20
+        SYMBOL «Breadcrumb state=Focus» 56×20
+        SYMBOL «Breadcrumb state=Hover» 56×20
+        SYMBOL «Breadcrumb state=Default» 56×20
+      SYMBOL «Breadcrumbs» 332×20
+        INSTANCE «Breadcrumbs elements» 42×20
+        INSTANCE «Breadcrumbs elements» 56×20
+        INSTANCE «Breadcrumbs elements» 56×20
+        INSTANCE «Breadcrumbs elements» 56×20
+        INSTANCE «Breadcrumbs elements» 56×20
+        INSTANCE «Breadcrumbs elements» 56×20
+      TEXT «Default» 62×28
+      TEXT «Hover» 51×28
+      TEXT «Disabled» 74×28
+      TEXT «Focus» 51×28
+      TEXT «Focused» 54×28
+      FRAME «Tab elements» 648×68
+        SYMBOL «Tab state=Focus» 79×28
+        SYMBOL «Tab state=Disabled» 79×28
+        SYMBOL «Tab state=Hover» 79×28
+        SYMBOL «Tab state=Active» 79×28
+        SYMBOL «Tab state=Default» 79×28
+      TEXT «Default» 62×28
+      TEXT «Hover» 51×28
+      TEXT «More» 44×28
+      TEXT «Focus» 51×28
+      TEXT «Focused» 54×28
+      FRAME «Pagination elements» 604×72
+        SYMBOL «Pagination state=Focus» 32×32
+        SYMBOL «Pagination state=Active» 32×32
+        SYMBOL «Pagination state=Hover» 32×32
+        SYMBOL «Pagination state=More» 32×32
+        SYMBOL «Pagination state=Default» 32×32
+      SYMBOL «Tabs» 395×28
+        INSTANCE «Tab elements» 79×28
+        INSTANCE «Tab elements» 79×28
+        INSTANCE «Tab elements» 79×28
+        INSTANCE «Tab elements» 79×28
+        INSTANCE «Tab elements» 79×28
+      SYMBOL «Pagination» 348×32
+        INSTANCE «Icon button» 32×32
+        INSTANCE «Icon button» 32×32
+        FRAME «Page» 260×32
+    FRAME «Typography» 1440×2084
+      TEXT «Desktop» 112×28
+      TEXT «Headlines» 136×36
+      TEXT «Mobile» 112×28
+      VECTOR «Vector 2» 1320×0
+      VECTOR «Vector 3» 1320×0
+      FRAME «Font style» 424×104
+        TEXT «Headline 1» 408×76
+        TEXT «Semi Bold, 64/76» 131×24
+      FRAME «Font style» 424×72
+        TEXT «Headline 2» 185×44
+        TEXT «Semi Bold, 36/44» 133×24
+      FRAME «Font style» 424×56
+        TEXT «Headline 4» 104×28
+        TEXT «Semi Bold, 20/28» 131×24
+      FRAME «Font style» 424×64
+        TEXT «Headline 3» 145×36
+        TEXT «Semi Bold, 28/36» 132×24
+      FRAME «Font style» 424×64
+        TEXT «Headline 1» 140×36
+        TEXT «Semi Bold, 28/36» 132×24
+      FRAME «Font style» 424×56
+        TEXT «Headline 2» 103×28
+        TEXT «Semi Bold, 20/28» 131×24
+      FRAME «Font style» 424×52
+        TEXT «Headline 3» 93×24
+        TEXT «Semi Bold, 18/24» 129×24
+      FRAME «Font style» 424×48
+        TEXT «Headline 4» 83×20
+        TEXT «Semi Bold, 16/20» 129×24
+      TEXT «Font» 61×36
+      VECTOR «Vector 4» 1320×0
+      TEXT «Body» 70×36
+      TEXT «Desktop» 112×28
+      TEXT «Mobile» 112×28
+      FRAME «Frame 82» 424×56
+        TEXT «Body 1» 225×28
+        TEXT «Regular, 18/28» 110×24
+      FRAME «Font style» 424×52
+        TEXT «Body 2» 225×24
+        TEXT «Regular, 16/24» 110×24
+      FRAME «Font style» 424×48
+        TEXT «Body 3» 225×20
+        TEXT «Regular, 14/20» 110×24
+      FRAME «Font style» 424×52
+        TEXT «Body 1» 225×24
+        TEXT «Regular, 16/24» 110×24
+      FRAME «Font style» 424×48
+        TEXT «Body 2» 225×20
+        TEXT «Regular, 14/20» 110×24
+      FRAME «Font style» 424×44
+        TEXT «Body 3» 225×16
+        TEXT «Regular, 12/16» 107×24
+      TEXT «Button / Link» 173×36
+      TEXT «Desktop» 112×28
+      TEXT «Mobile» 112×28
+      FRAME «Font style» 424×52
+        TEXT «Normal» 225×24
+        TEXT «Regular, 18/24» 110×24
+      FRAME «Font style» 424×48
+        TEXT «Medium» 225×20
+        TEXT «Regular, 16/20» 110×24
+      FRAME «Font style» 424×44
+        TEXT «Small» 225×16
+        TEXT «Regular, 14/16» 108×24
+      FRAME «Font style» 424×52
+        TEXT «Normal» 225×24
+        TEXT «Regular, 18/24» 110×24
+      FRAME «Font style» 424×48
+        TEXT «Medium» 225×20
+        TEXT «Regular, 16/20» 110×24
+      FRAME «Font style» 424×44
+        TEXT «Small» 225×16
+        TEXT «Regular, 14/16» 108×24
+      VECTOR «Vector 5» 1320×0
+      TEXT «Fields» 82×36
+      TEXT «Desktop» 112×28
+      TEXT «Mobile» 112×28
+      FRAME «Font style» 424×52
+        TEXT «Text 1» 225×24
+        TEXT «Regular, 18/24» 110×24
+      FRAME «Font style» 424×44
+        TEXT «Text 2» 225×16
+        TEXT «Regular, 14/16» 108×24
+      FRAME «Font style» 424×52
+        TEXT «Text 1» 225×24
+        TEXT «Regular, 16/24» 110×24
+      FRAME «Font style» 424×44
+        TEXT «Text 2» 225×16
+        TEXT «Regular, 12/16» 107×24
+      FRAME «Headline» 1439×108
+        TEXT «Typography» 209×44
+        TEXT «02» 47×44
+      TEXT «Лаборатория “Наследие”» 1089×106
+      TEXT «Аа» 138×88
+    FRAME «Colors» 1440×1573
+      TEXT «Color system» 181×36
+      TEXT «Primary» 106×36
+      TEXT «Success» 116×36
+      TEXT «Warning» 114×36
+      TEXT «Danger» 100×36
+      TEXT «Grey» 65×36
+      FRAME «P/Color» 88×140
+        ROUNDED_RECTANGLE «Rectangle 715» 88×88
+        TEXT «D_Blue, #0053AD» 88×48
+      FRAME «S/Color» 88×140
+        ROUNDED_RECTANGLE «Rectangle 715» 88×88
+        TEXT «D_Green, #115B43» 88×48
+      FRAME «W/Color» 88×140
+        ROUNDED_RECTANGLE «Rectangle 715» 88×88
+        TEXT «D_Yellow, #E48900» 88×48
+      FRAME «D/Color» 88×140
+        ROUNDED_RECTANGLE «Rectangle 715» 88×88
+        TEXT «D_Red, #C33025» 88×48
+      FRAME «P/Color» 88×140
+        ROUNDED_RECTANGLE «Rectangle 716» 88×88
+        TEXT «Navy, #0663C7» 88×48
+      FRAME «S/Color» 88×140
+        ROUNDED_RECTANGLE «Rectangle 716» 88×88
+        TEXT «Forest, #1B6E53» 69×48
+      FRAME «W/Color» 88×140
+        ROUNDED_RECTANGLE «Rectangle 716» 88×88
+        TEXT «Lemon, #FFA826» 69×48
+      FRAME «D/Color» 88×140
+        ROUNDED_RECTANGLE «Rectangle 716» 88×88
+        TEXT «Scarlet, #E01507» 67×48
+      FRAME «N/Color» 88×140
+        ROUNDED_RECTANGLE «Rectangle 716» 88×88
+        TEXT «D_Grey, #4D4D4D» 88×48
+      FRAME «P/Color» 88×140
+        ROUNDED_RECTANGLE «Rectangle 717» 88×88
+        TEXT «M_Blue, #0671E0» 88×48
+      FRAME «S/Color» 88×140
+        ROUNDED_RECTANGLE «Rectangle 717» 88×88
+        TEXT «M_Green, #009262» 88×48
+      FRAME «W/Color» 88×140
+        ROUNDED_RECTANGLE «Rectangle 717» 88×88
+        TEXT «M_Yellow, #FFB240» 75×48
+      FRAME «D/Color» 88×140
+        ROUNDED_RECTANGLE «Rectangle 717» 88×88
+        TEXT «M_Red, #E02B1D» 88×48
+      FRAME «N/Color» 88×140
+        ROUNDED_RECTANGLE «Rectangle 717» 88×88
+        TEXT «Grey, #717171» 61×48
+      FRAME «P/Color» 88×140
+        ROUNDED_RECTANGLE «Rectangle 718» 88×88
+        TEXT «Azure, #4196F0» 88×48
+      FRAME «S/Color» 88×140
+        ROUNDED_RECTANGLE «Rectangle 718» 88×88
+        TEXT «Herbal, #32C997» 88×48
+      FRAME «W/Color» 88×140
+        ROUNDED_RECTANGLE «Rectangle 718» 88×88
+        TEXT «Straw, #FFC670» 88×48
+      FRAME «D/Color» 88×140
+        ROUNDED_RECTANGLE «Rectangle 718» 88×88
+        TEXT «Raspberry, #FF5A4F» 88×48
+      FRAME «N/Color» 88×140
+        ROUNDED_RECTANGLE «Rectangle 718» 88×88
+        TEXT «L_Grey, #89939E» 71×48
+      FRAME «P/Color» 88×140
+        ROUNDED_RECTANGLE «Rectangle 719» 88×88
+        TEXT «Sky, #DBEDFF» 88×48
+      FRAME «S/Color» 88×140
+        ROUNDED_RECTANGLE «Rectangle 719» 88×88
+        TEXT «Mint, #84DFC1» 71×48
+      FRAME «W/Color» 88×140
+        ROUNDED_RECTANGLE «Rectangle 719» 88×88
+        TEXT «Sand, #FFD596» 71×48
+      FRAME «D/Color» 88×140
+        ROUNDED_RECTANGLE «Rectangle 719» 88×88
+        TEXT «Rubicund, #F0857D» 77×48
+      FRAME «N/Color» 88×140
+        ROUNDED_RECTANGLE «Rectangle 719» 88×88
+        TEXT «Grey-blue, #ABBED1» 88×48
+      FRAME «P/Color» 88×140
+        ROUNDED_RECTANGLE «Rectangle 720» 88×88
+        TEXT «L_Blue, #EEF5FC» 88×48
+      FRAME «S/Color» 88×140
+        ROUNDED_RECTANGLE «Rectangle 720» 88×88
+        TEXT «L_Green, #F1FBF8» 88×48
+      FRAME «W/Color» 88×140
+        ROUNDED_RECTANGLE «Rectangle 720» 88×88
+        TEXT «L_Yellow, #FFF8EC» 88×48
+      FRAME «D/Color» 88×140
+        ROUNDED_RECTANGLE «Rectangle 720» 88×88
+        TEXT «L_Red, #FFF1F0» 88×48
+      FRAME «N/Color» 88×140
+        ROUNDED_RECTANGLE «Rectangle 720» 88×88
+        TEXT «Silver, #F5F7FA» 88×48
+      FRAME «N/Color» 88×140
+        ROUNDED_RECTANGLE «Rectangle 720» 88×88
+        TEXT «White, #FFFFFF» 88×48
+      VECTOR «Vector 2» 1320×0
+      VECTOR «Vector 3» 1320×0
+      VECTOR «Vector 4» 1320×0
+      VECTOR «Vector 5» 1320×0
+      VECTOR «Vector 6» 1320×0
+      FRAME «Headline» 1439×108
+        TEXT «Color» 95×44
+        TEXT «03» 48×44
+      FRAME «P/Color» 88×140
+        ROUNDED_RECTANGLE «Rectangle 720» 88×88
+        TEXT «L_Blue, #EEF5FC» 88×48
+      FRAME «P/Color» 88×140
+        ROUNDED_RECTANGLE «Rectangle 720» 88×88
+        TEXT «L_Blue, #EEF5FC» 88×48
+      FRAME «P/Color» 88×140
+        ROUNDED_RECTANGLE «Rectangle 720» 88×88
+        TEXT «L_Blue, #EEF5FC» 88×48
+      TEXT «Green» 83×36
+      FRAME «S/Color» 88×140
+        ROUNDED_RECTANGLE «Rectangle 715» 88×88
+        TEXT «D_Green, #115B43» 88×48
+      FRAME «S/Color» 88×140
+        ROUNDED_RECTANGLE «Rectangle 716» 88×88
+        TEXT «Forest, #1B6E53» 69×48
+      FRAME «S/Color» 88×140
+        ROUNDED_RECTANGLE «Rectangle 717» 88×88
+        TEXT «M_Green, #009262» 88×48
+      FRAME «S/Color» 88×140
+        ROUNDED_RECTANGLE «Rectangle 718» 88×88
+        TEXT «Herbal, #32C997» 88×48
+      FRAME «S/Color» 88×140
+        ROUNDED_RECTANGLE «Rectangle 719» 88×88
+        TEXT «Mint, #84DFC1» 71×48
+      FRAME «S/Color» 88×140
+        ROUNDED_RECTANGLE «Rectangle 720» 88×88
+        TEXT «L_Green, #F1FBF8» 88×48
+      FRAME «S/Color» 88×140
+        ROUNDED_RECTANGLE «Rectangle 720» 88×88
+        TEXT «L_Green, #F1FBF8» 88×48
+      FRAME «S/Color» 88×140
+        ROUNDED_RECTANGLE «Rectangle 720» 88×88
+        TEXT «L_Green, #F1FBF8» 88×48
+      FRAME «S/Color» 88×140
+        ROUNDED_RECTANGLE «Rectangle 720» 88×88
+        TEXT «L_Green, #F1FBF8» 88×48
+      FRAME «S/Color» 88×140
+        ROUNDED_RECTANGLE «Rectangle 720» 88×88
+        TEXT «L_Green, #F1FBF8» 88×48
+      VECTOR «Vector 7» 1320×0
+      TEXT «Warm grey» 147×36
+      FRAME «S/Color» 88×140
+        ROUNDED_RECTANGLE «Rectangle 715» 88×88
+        TEXT «D_Green, #115B43» 88×48
+      FRAME «S/Color» 88×140
+        ROUNDED_RECTANGLE «Rectangle 716» 88×88
+        TEXT «Forest, #1B6E53» 69×48
+      FRAME «S/Color» 88×140
+        ROUNDED_RECTANGLE «Rectangle 717» 88×88
+        TEXT «M_Green, #009262» 88×48
+      FRAME «S/Color» 88×140
+        ROUNDED_RECTANGLE «Rectangle 718» 88×88
+        TEXT «Herbal, #32C997» 88×48
+      FRAME «S/Color» 88×140
+        ROUNDED_RECTANGLE «Rectangle 719» 88×88
+        TEXT «Mint, #84DFC1» 71×48
+      FRAME «S/Color» 88×140
+        ROUNDED_RECTANGLE «Rectangle 720» 88×88
+        TEXT «L_Green, #F1FBF8» 88×48
+      FRAME «S/Color» 88×140
+        ROUNDED_RECTANGLE «Rectangle 720» 88×88
+        TEXT «L_Green, #F1FBF8» 88×48
+      FRAME «S/Color» 88×140
+        ROUNDED_RECTANGLE «Rectangle 720» 88×88
+        TEXT «L_Green, #F1FBF8» 88×48
+      VECTOR «Vector 8» 1320×0
+      FRAME «S/Color» 88×140
+        ROUNDED_RECTANGLE «Rectangle 720» 88×88
+        TEXT «L_Green, #F1FBF8» 88×48
+      FRAME «S/Color» 88×140
+        ROUNDED_RECTANGLE «Rectangle 720» 88×88
+        TEXT «L_Green, #F1FBF8» 88×48
+      FRAME «N/Color» 88×140
+        ROUNDED_RECTANGLE «Rectangle 720» 88×88
+        TEXT «White, #FFFFFF» 88×48
+      FRAME «N/Color» 88×140
+        ROUNDED_RECTANGLE «Rectangle 720» 88×88
+        TEXT «White, #FFFFFF» 88×48
+      FRAME «N/Color» 88×140
+        ROUNDED_RECTANGLE «Rectangle 720» 88×88
+        TEXT «White, #FFFFFF» 88×48
+      FRAME «N/Color» 88×140
+        ROUNDED_RECTANGLE «Rectangle 716» 88×88
+        TEXT «D_Grey, #4D4D4D» 88×48
+      FRAME «P/Color» 88×140
+        ROUNDED_RECTANGLE «Rectangle 715» 88×88
+        TEXT «D_Blue, #0053AD» 88×48
+    FRAME «Effects» 1440×584
+      TEXT «Shadows» 126×36
+      FRAME «Headline» 1439×108
+        TEXT «Effects» 124×44
+        TEXT «04» 48×44
+      FRAME «Shadow» 200×256
+        ROUNDED_RECTANGLE «Rectangle 715» 200×200
+        TEXT «2px, #ABBED1 (60%)» 200×48
+      FRAME «Shadow» 200×256
+        ROUNDED_RECTANGLE «Rectangle 716» 200×200
+        TEXT «4px, #ABBED1 (40%)» 200×48
+      FRAME «Shadow» 200×256
+        ROUNDED_RECTANGLE «Rectangle 717» 200×200
+        TEXT «6px, #ABBED1 (30%)» 200×48
+      FRAME «Shadow» 200×256
+        ROUNDED_RECTANGLE «Rectangle 718» 200×200
+        TEXT «8px, #ABBED1 (40%)» 200×48
+    FRAME «Dropdown» 1440×1212
+      FRAME «Headline» 1439×108
+        TEXT «Dropdown» 181×44
+        TEXT «09» 48×44
+      TEXT «List Value» 96×28
+      TEXT «MultiSelect» 111×28
+      TEXT «Search» 69×28
+      TEXT «Default» 62×28
+      TEXT «List Value» 83×28
+      TEXT «MultiSelect» 95×28
+      TEXT «Search» 60×28
+      TEXT «Hover» 51×28
+      TEXT «Disabled» 74×28
+      TEXT «Focused» 54×28
+      TEXT «Dropdown» 141×36
+      FRAME «Dropdown select elements» 1117×318
+        SYMBOL «State=Default, Type=List Value» 216×48
+        SYMBOL «State=Hover, Type=List Value» 216×48
+        SYMBOL «State=Active, Type=List Value» 216×48
+        SYMBOL «State=Disabled, Type=List Value» 216×48
+        SYMBOL «State=Default, Type=MultiSelect» 216×48
+        SYMBOL «State=Hover, Type=MultiSelect» 216×48
+        SYMBOL «State=Active, Type=MultiSelect» 216×48
+        SYMBOL «State=Disabled, Type=MultiSelect» 216×48
+        SYMBOL «State=Default, Type=Search» 216×48
+        SYMBOL «State=Hover, Type=Search» 216×48
+        SYMBOL «State=Active, Type=Search» 216×48
+        SYMBOL «State=Disabled, Type=Search» 216×48
+      FRAME «Dropdown select list» 1120×356
+        SYMBOL «Type=MultiSelect» 300×308
+        SYMBOL «Type=Search» 300×308
+        SYMBOL «Type=List Value» 300×308
+    FRAME «Calendar» 1440×1164
+      FRAME «Headline» 1439×108
+        TEXT «Calendar» 158×44
+        TEXT «10» 42×44
+      TEXT «Day» 38×28
+      TEXT «Default» 62×28
+      TEXT «Hover» 51×28
+      TEXT «Disabled» 74×28
+      TEXT «Focused» 42×28
+      TEXT «Calendar» 124×36
+      TEXT «Focus» 51×28
+      TEXT «Range» 54×28
+      FRAME «Day» 872×72
+        SYMBOL «State=Click» 32×32
+        SYMBOL «State=Focus» 32×32
+        SYMBOL «State=Hover» 32×32
+        SYMBOL «State=Default» 32×32
+        SYMBOL «State=Range» 32×32
+        SYMBOL «State=Disabled» 32×32
+      TEXT «Week» 55×28
+      FRAME «Week» 632×72
+        SYMBOL «State=Default» 272×32
+        SYMBOL «State=Range» 224×32
+      TEXT «Default» 62×28
+      TEXT «Range» 54×28
+      SYMBOL «Calendar» 350×364
+        FRAME «Month» 350×40
+        FRAME «Week» 350×40
+        FRAME «Week 1» 350×40
+        FRAME «Week 2» 350×40
+        FRAME «Week 3» 350×40
+        FRAME «Week 4» 350×40
+        FRAME «Week 5» 350×40
+    ROUNDED_RECTANGLE «Rectangle 765» 207×821
+    ROUNDED_RECTANGLE «Rectangle 766» 449×174
+    FRAME «Frame 83» 141×106
+    FRAME «Frame 84» 134×134
+    FRAME «Frame 85» 134×134
+    FRAME «Frame 86» 134×134
+    FRAME «Frame 87» 134×134
+    FRAME «Frame 88» 134×134
+    FRAME «Frame 89» 134×134
+    FRAME «Blue» 364×816
+      TEXT «Blue» 51×40
+      FRAME «Swatches» 300×704
+        FRAME «Swatch» 300×56
+        FRAME «Swatch» 300×56
+        FRAME «Swatch» 300×56
+        FRAME «Swatch» 300×56
+        FRAME «Swatch» 300×56
+        FRAME «Swatch» 300×56
+        FRAME «Swatch» 300×56
+        FRAME «Swatch» 300×56
+        FRAME «Swatch» 300×56
+        FRAME «Swatch» 300×56
+    FRAME «Grey» 364×816
+      TEXT «Grey» 55×40
+      FRAME «Swatches» 300×704
+        FRAME «Swatch» 300×56
+        FRAME «Swatch» 300×56
+        FRAME «Swatch» 300×56
+        FRAME «Swatch» 300×56
+        FRAME «Swatch» 300×56
+        FRAME «Swatch» 300×56
+        FRAME «Swatch» 300×56
+        FRAME «Swatch» 300×56
+        FRAME «Swatch» 300×56
+        FRAME «Swatch» 300×56
+    FRAME «Green» 364×816
+      TEXT «Green» 70×40
+      FRAME «Swatches» 300×704
+        FRAME «Swatch» 300×56
+        FRAME «Swatch» 300×56
+        FRAME «Swatch» 300×56
+        FRAME «Swatch» 300×56
+        FRAME «Swatch» 300×56
+        FRAME «Swatch» 300×56
+        FRAME «Swatch» 300×56
+        FRAME «Swatch» 300×56
+        FRAME «Swatch» 300×56
+        FRAME «Swatch» 300×56
+    FRAME «Frame 90» 134×134
+    FRAME «Frame 91» 201×157
+      ROUNDED_RECTANGLE «image 1» 201×157
+      TEXT «из хиггса» 122×93
+    FRAME «Frame 92» 201×157
+      ROUNDED_RECTANGLE «image 1» 201×157
+      TEXT «из хиггса» 108×82
+    FRAME «Warm gray» 364×816
+      TEXT «Green» 70×40
+      FRAME «Swatches» 300×704
+        FRAME «Swatch» 300×56
+        FRAME «Swatch» 300×56
+        FRAME «Swatch» 300×56
+        FRAME «Swatch» 300×56
+        FRAME «Swatch» 300×56
+        FRAME «Swatch» 300×56
+        FRAME «Swatch» 300×56
+        FRAME «Swatch» 300×56
+        FRAME «Swatch» 300×56
+        FRAME «Swatch» 300×56
+    FRAME «Grey» 364×816
+      TEXT «Grey» 55×40
+      FRAME «Swatches» 300×704
+        FRAME «Swatch» 300×56
+        FRAME «Swatch» 300×56
+        FRAME «Swatch» 300×56
+        FRAME «Swatch» 300×56
+        FRAME «Swatch» 300×56
+        FRAME «Swatch» 300×56
+        FRAME «Swatch» 300×56
+        FRAME «Swatch» 300×56
+        FRAME «Swatch» 300×56
+        FRAME «Swatch» 300×56
+    FRAME «Frame 93» 302×273
+    FRAME «Frame 94» 303×273
+    FRAME «Blue» 364×816
+      TEXT «Blue» 51×40
+      FRAME «Swatches» 300×704
+        FRAME «Swatch» 300×56
+        FRAME «Swatch» 300×56
+        FRAME «Swatch» 300×56
+        FRAME «Swatch» 300×56
+        FRAME «Swatch» 300×56
+        FRAME «Swatch» 300×56
+        FRAME «Swatch» 300×56
+        FRAME «Swatch» 300×56
+        FRAME «Swatch» 300×56
+        FRAME «Swatch» 300×56
+    FRAME «Blue» 364×816
+      TEXT «Blue» 51×40
+      FRAME «Swatches» 300×704
+        FRAME «Swatch» 300×56
+        FRAME «Swatch» 300×56
+        FRAME «Swatch» 300×56
+        FRAME «Swatch» 300×56
+        FRAME «Swatch» 300×56
+        FRAME «Swatch» 300×56
+        FRAME «Swatch» 300×56
+        FRAME «Swatch» 300×56
+        FRAME «Swatch» 300×56
+        FRAME «Swatch» 300×56
+    ROUNDED_RECTANGLE «Rectangle 767» 6381×4033

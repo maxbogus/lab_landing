@@ -1,0 +1,3079 @@
+{
+  "source": {
+    "file": "import/наследие сайт (1).fig",
+    "fileName": "наследие сайт",
+    "exportedAt": "2026-12-06T10:06:32.551Z",
+    "kiwiVersion": 106,
+    "schemaDefinitions": 675,
+    "nodes": 3285,
+    "blobs": 740
+  },
+  "pages": [
+    {
+      "name": "⭐️ Cover ",
+      "children": 2
+    },
+    {
+      "name": "Internal Only Canvas",
+      "children": 134
+    },
+    {
+      "name": "✔️ Design System",
+      "children": 33
+    }
+  ],
+  "nodeTypes": {
+    "BOOLEAN_OPERATION": 3,
+    "BRUSH": 25,
+    "CANVAS": 3,
+    "DOCUMENT": 1,
+    "ELLIPSE": 51,
+    "FRAME": 856,
+    "INSTANCE": 395,
+    "ROUNDED_RECTANGLE": 207,
+    "SYMBOL": 461,
+    "TEXT": 1021,
+    "VARIABLE": 2,
+    "VARIABLE_SET": 2,
+    "VECTOR": 258
+  },
+  "colors": {
+    "Danger": {
+      "D_Red": "#c33025",
+      "L_Red": "#fff1f0",
+      "M_Red": "#e02b1d",
+      "Raspberry": "#ff5a4f",
+      "Rubicund": "#f0857d",
+      "Scarlet": "#e01507"
+    },
+    "Foundation": {
+      "Grey": "#d9d9d9",
+      "Neutral grey": [
+        "#4e4e4e",
+        "#656564",
+        "#868685",
+        "#a8a8a7",
+        "#b3b3b2",
+        "#cacac8",
+        "#e0e0de",
+        "#f5f5f5",
+        "#fafafa",
+        "#fcfcfc"
+      ]
+    },
+    "Foundation/Blue": {
+      "blue-100": "#dde2ee",
+      "blue-200": "#cdd4e6",
+      "blue-300": "#b6c1db",
+      "blue-400": "#a8b5d4",
+      "blue-50": "#f4f6fa",
+      "blue-500": "#92a2c9",
+      "blue-600": "#8593b7",
+      "blue-700": "#68738f",
+      "blue-800": "#50596f",
+      "blue-900": "#3d4454"
+    },
+    "Foundation/Green": {
+      "green-100": "#e1e2da",
+      "green-200": "#d2d4c8",
+      "green-300": "#bec1af",
+      "green-400": "#b1b5a0",
+      "green-50": "#f5f6f3",
+      "green-500": "#9ea288",
+      "green-600": "#90937c",
+      "green-700": "#707361",
+      "green-800": "#57594b",
+      "green-900": "#424439"
+    },
+    "Foundation/Warm grey": {
+      "grey-100": "#f7f6f5",
+      "grey-200": "#efede9",
+      "grey-300": "#d6d3cb",
+      "grey-400": "#c0bcb3",
+      "grey-50": "#faf9f8",
+      "grey-500": "#a39f97",
+      "grey-600": "#93918c",
+      "grey-700": "#79766f",
+      "grey-800": "#5b5953",
+      "grey-900": "#474541"
+    },
+    "Neutral": {
+      "A": "#f5f5f5",
+      "B": "#fafafa",
+      "Black": "#212121",
+      "c": "#fcfcfc",
+      "D_Grey": "#656564",
+      "Grey": "#868685",
+      "Grey-blue": "#b3b3b2",
+      "L_Grey": "#a8a8a7",
+      "Silver": "#cacac8",
+      "White": "#e0e0de"
+    },
+    "Primary": {
+      "Azure": "#4196f0",
+      "D_Blue": "#0053ad",
+      "L_Blue": "#eef5fc",
+      "M_Blue": "#0671e0",
+      "Navy": "#0663c7",
+      "Sky": "#dbedff"
+    },
+    "Success": {
+      "D_Green": "#115b43",
+      "Forest": "#1b6e53",
+      "Herbal": "#32c997",
+      "L_Green": "#f1fbf8",
+      "M_Green": "#009262",
+      "Mint": "#84dfc1"
+    },
+    "Warning": {
+      "D_Yellow": "#e48900",
+      "L_Yellow": "#fff8ec",
+      "Lemon": "#ffa826",
+      "M_Yellow": "#ffb240",
+      "Sand": "#ffd596",
+      "Straw": "#ffc670"
+    }
+  },
+  "typography": [
+    {
+      "name": "UI Style Guide",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 96,
+      "lineHeight": 100,
+      "lineHeightUnits": "PERCENT",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "Desktop/Headline/1_SB_64",
+      "family": "Unbounded",
+      "style": "Regular",
+      "size": 64,
+      "lineHeight": 76,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 5,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "Headline 1",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 64,
+      "lineHeight": 76,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "Аа",
+      "family": "Unbounded",
+      "style": "Regular",
+      "size": 64,
+      "lineHeight": 76,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 5,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "Auto Layout",
+      "family": "Inter",
+      "style": "Medium",
+      "size": 40,
+      "lineHeight": 100,
+      "lineHeightUnits": "PERCENT",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "Component",
+      "family": "Inter",
+      "style": "Medium",
+      "size": 40,
+      "lineHeight": 100,
+      "lineHeightUnits": "PERCENT",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "Style",
+      "family": "Inter",
+      "style": "Medium",
+      "size": 40,
+      "lineHeight": 100,
+      "lineHeightUnits": "PERCENT",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "Variant",
+      "family": "Inter",
+      "style": "Medium",
+      "size": 40,
+      "lineHeight": 100,
+      "lineHeightUnits": "PERCENT",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "01",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 36,
+      "lineHeight": 44,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "02",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 36,
+      "lineHeight": 44,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "03",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 36,
+      "lineHeight": 44,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "04",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 36,
+      "lineHeight": 44,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "05",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 36,
+      "lineHeight": 44,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "06",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 36,
+      "lineHeight": 44,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "07",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 36,
+      "lineHeight": 44,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "08",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 36,
+      "lineHeight": 44,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "09",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 36,
+      "lineHeight": 44,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "10",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 36,
+      "lineHeight": 44,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "11",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 36,
+      "lineHeight": 44,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "Buttons",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 36,
+      "lineHeight": 44,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "Calendar",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 36,
+      "lineHeight": 44,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "Color",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 36,
+      "lineHeight": 44,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "Desktop/Headline/2_SB_36",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 36,
+      "lineHeight": 44,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "Dropdown",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 36,
+      "lineHeight": 44,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "Effects",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 36,
+      "lineHeight": 44,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "Fields",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 36,
+      "lineHeight": 44,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "Grid and indention",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 36,
+      "lineHeight": 44,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "Headline 2",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 36,
+      "lineHeight": 44,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "Icons",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 36,
+      "lineHeight": 44,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "Navigations",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 36,
+      "lineHeight": 44,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "Select contols",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 36,
+      "lineHeight": 44,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "Typography",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 36,
+      "lineHeight": 44,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "Arrows & Directions",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 28,
+      "lineHeight": 36,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "Body",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 28,
+      "lineHeight": 36,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "Breadcrumb",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 28,
+      "lineHeight": 36,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "Button / Link",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 28,
+      "lineHeight": 36,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "Calendar",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 28,
+      "lineHeight": 36,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "Checkbox",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 28,
+      "lineHeight": 36,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "Color system",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 28,
+      "lineHeight": 36,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "Controls",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 28,
+      "lineHeight": 36,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "Danger",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 28,
+      "lineHeight": 36,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "Desktop/Headline/3_SB_28",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 28,
+      "lineHeight": 36,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "Dropdown",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 28,
+      "lineHeight": 36,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "Fields",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 28,
+      "lineHeight": 36,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "Font",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 28,
+      "lineHeight": 36,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "Green",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 28,
+      "lineHeight": 36,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "Grey",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 28,
+      "lineHeight": 36,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "Grid",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 28,
+      "lineHeight": 36,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "Headline 1",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 28,
+      "lineHeight": 36,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "Headline 3",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 28,
+      "lineHeight": 36,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "Headlines",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 28,
+      "lineHeight": 36,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "Icon buttons",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 28,
+      "lineHeight": 36,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "Indention",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 28,
+      "lineHeight": 36,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "Link",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 28,
+      "lineHeight": 36,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "Main",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 28,
+      "lineHeight": 36,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "Mobile/Headline/1_SB_28",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 28,
+      "lineHeight": 36,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "Pagination",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 28,
+      "lineHeight": 36,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "Primary",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 28,
+      "lineHeight": 36,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "Radiobutton",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 28,
+      "lineHeight": 36,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "Shadows",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 28,
+      "lineHeight": 36,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "Spacing system",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 28,
+      "lineHeight": 36,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "Standard buttons",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 28,
+      "lineHeight": 36,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "Success",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 28,
+      "lineHeight": 36,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "Tab",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 28,
+      "lineHeight": 36,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "Toggle",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 28,
+      "lineHeight": 36,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "User Interface",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 28,
+      "lineHeight": 36,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "Warm grey",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 28,
+      "lineHeight": 36,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "Warning",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 28,
+      "lineHeight": 36,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "Blue",
+      "family": "Inter",
+      "style": "Medium",
+      "size": 24,
+      "lineHeight": 40,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "Green",
+      "family": "Inter",
+      "style": "Medium",
+      "size": 24,
+      "lineHeight": 40,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "Grey",
+      "family": "Inter",
+      "style": "Medium",
+      "size": 24,
+      "lineHeight": 40,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "120 px",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 20,
+      "lineHeight": 28,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "16",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 20,
+      "lineHeight": 28,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "24",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 20,
+      "lineHeight": 28,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "80 px",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 20,
+      "lineHeight": 28,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "Atoms",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 20,
+      "lineHeight": 28,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "Day",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 20,
+      "lineHeight": 28,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "Desktop",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 20,
+      "lineHeight": 28,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "Desktop/Headline/4_SB_20",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 20,
+      "lineHeight": 28,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "Dropdown",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 20,
+      "lineHeight": 28,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "Headline 2",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 20,
+      "lineHeight": 28,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "Headline 4",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 20,
+      "lineHeight": 28,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "Input",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 20,
+      "lineHeight": 28,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "Label",
+      "family": "Nunito Sans",
+      "style": "Regular",
+      "size": 20,
+      "lineHeight": 24,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "Label",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 20,
+      "lineHeight": 24,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "List Value",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 20,
+      "lineHeight": 28,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "Medium",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 20,
+      "lineHeight": 28,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "Mobile",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 20,
+      "lineHeight": 28,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "Mobile/Headline/2_SB_20",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 20,
+      "lineHeight": 28,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "MultiSelect",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 20,
+      "lineHeight": 28,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "Normal",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 20,
+      "lineHeight": 24,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "Normal",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 20,
+      "lineHeight": 28,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "Off",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 20,
+      "lineHeight": 28,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "On",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 20,
+      "lineHeight": 28,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "Password",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 20,
+      "lineHeight": 28,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "Primary",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 20,
+      "lineHeight": 28,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "Search",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 20,
+      "lineHeight": 28,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "Secondary",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 20,
+      "lineHeight": 28,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "Small",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 20,
+      "lineHeight": 28,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "Tertiary",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 20,
+      "lineHeight": 28,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "Text",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 20,
+      "lineHeight": 28,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "Text area",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 20,
+      "lineHeight": 28,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "Week",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 20,
+      "lineHeight": 28,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "1_R_18/Text desktop",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 18,
+      "lineHeight": 24,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "56 px",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 18,
+      "lineHeight": 28,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "64 px",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 18,
+      "lineHeight": 28,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "Body 1",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 18,
+      "lineHeight": 28,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "Button_Link/Normal",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 18,
+      "lineHeight": 24,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "Checkbox",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 18,
+      "lineHeight": 28,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "Click",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 18,
+      "lineHeight": 28,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "Default",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 18,
+      "lineHeight": 28,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "Default",
+      "family": "Nunito Sans",
+      "style": "SemiBold",
+      "size": 18,
+      "lineHeight": 1.3,
+      "lineHeightUnits": "RAW",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "Desktop/Body/1_R_18",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 18,
+      "lineHeight": 28,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "Disabled",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 18,
+      "lineHeight": 28,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "Disabled",
+      "family": "Nunito Sans",
+      "style": "SemiBold",
+      "size": 18,
+      "lineHeight": 1.3,
+      "lineHeightUnits": "RAW",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "Error",
+      "family": "Nunito Sans",
+      "style": "SemiBold",
+      "size": 18,
+      "lineHeight": 1.3,
+      "lineHeightUnits": "RAW",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "Error",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 18,
+      "lineHeight": 28,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "Focus",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 18,
+      "lineHeight": 28,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "Focused",
+      "family": "Nunito Sans",
+      "style": "SemiBold",
+      "size": 18,
+      "lineHeight": 1.3,
+      "lineHeightUnits": "RAW",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "Focused",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 18,
+      "lineHeight": 28,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "Headline 3",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 18,
+      "lineHeight": 24,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "Hover",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 18,
+      "lineHeight": 28,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "Hover",
+      "family": "Nunito Sans",
+      "style": "SemiBold",
+      "size": 18,
+      "lineHeight": 1.3,
+      "lineHeightUnits": "RAW",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "Icon left",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 18,
+      "lineHeight": 28,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "Icon right",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 18,
+      "lineHeight": 28,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "Label",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 18,
+      "lineHeight": 24,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "Left",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 18,
+      "lineHeight": 28,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "List Value",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 18,
+      "lineHeight": 28,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "Loading",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 18,
+      "lineHeight": 28,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "Loading",
+      "family": "Nunito Sans",
+      "style": "SemiBold",
+      "size": 18,
+      "lineHeight": 1.3,
+      "lineHeightUnits": "RAW",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "Mobile/Body/1_R_16",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 18,
+      "lineHeight": 24,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "Mobile/Headline/3_SB_18",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 18,
+      "lineHeight": 24,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "More",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 18,
+      "lineHeight": 28,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "MultiSelect",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 18,
+      "lineHeight": 28,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "No icon",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 18,
+      "lineHeight": 28,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "Radiobutton",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 18,
+      "lineHeight": 28,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "Range",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 18,
+      "lineHeight": 28,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "Right",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 18,
+      "lineHeight": 28,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "Search",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 18,
+      "lineHeight": 28,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "Success",
+      "family": "Nunito Sans",
+      "style": "SemiBold",
+      "size": 18,
+      "lineHeight": 1.3,
+      "lineHeightUnits": "RAW",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "Text 1",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 18,
+      "lineHeight": 28,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "Toggle",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 18,
+      "lineHeight": 28,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "Typing",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 18,
+      "lineHeight": 28,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "Warning",
+      "family": "Nunito Sans",
+      "style": "SemiBold",
+      "size": 18,
+      "lineHeight": 1.3,
+      "lineHeightUnits": "RAW",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "Комбинация квадратной модульной и колоночной сетки. Модульная сетка равна 4×4 px, гибкая и способна закрыть многие потребности. Колоночная сетка из 12 столбцов применяется ко всему интерфейсу на версии для десктопа, в мобильной версии используется сетка из 6 столбцов.",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 18,
+      "lineHeight": 28,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "Лаборатория “Наследие”",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 18,
+      "lineHeight": 28,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "...",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 16,
+      "lineHeight": 20,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "01",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 16,
+      "lineHeight": 20,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "1",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 16,
+      "lineHeight": 20,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "1224 px",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 16,
+      "lineHeight": 24,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "16 px",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 16,
+      "lineHeight": 24,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "24 px",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 16,
+      "lineHeight": 24,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "272 px",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 16,
+      "lineHeight": 24,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "2px, #ABBED1 (60%)",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 16,
+      "lineHeight": 24,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "32 px",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 16,
+      "lineHeight": 24,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "4 px",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 16,
+      "lineHeight": 24,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "40 px",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 16,
+      "lineHeight": 24,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "48 px",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 16,
+      "lineHeight": 24,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "4px, #ABBED1 (40%)",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 16,
+      "lineHeight": 24,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "4х4",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 16,
+      "lineHeight": 24,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "6px, #ABBED1 (30%)",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 16,
+      "lineHeight": 24,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "80 px",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 16,
+      "lineHeight": 24,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "8px, #ABBED1 (40%)",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 16,
+      "lineHeight": 24,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "Atom/Text_1",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 16,
+      "lineHeight": 24,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "Atom/Text_2",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 16,
+      "lineHeight": 24,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "Azure, #4196F0",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 16,
+      "lineHeight": 24,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "Body 1",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 16,
+      "lineHeight": 24,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "Body 2",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 16,
+      "lineHeight": 24,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "Button_Link/Medium",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 16,
+      "lineHeight": 20,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "Center",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 16,
+      "lineHeight": 24,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "D_Blue, #0053AD",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 16,
+      "lineHeight": 24,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "D_Green, #115B43",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 16,
+      "lineHeight": 24,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "D_Grey, #4D4D4D",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 16,
+      "lineHeight": 24,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "D_Red, #C33025",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 16,
+      "lineHeight": 24,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "D_Yellow, #E48900",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 16,
+      "lineHeight": 24,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "Desktop/Body/2_R_16",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 16,
+      "lineHeight": 24,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "Fields/Text 1",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 16,
+      "lineHeight": 24,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "Forest, #1B6E53",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 16,
+      "lineHeight": 24,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "Grey-blue, #ABBED1",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 16,
+      "lineHeight": 24,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "Grey, #717171",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 16,
+      "lineHeight": 24,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "Headline 4",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 16,
+      "lineHeight": 20,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "Herbal, #32C997",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 16,
+      "lineHeight": 24,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "L_Blue, #EEF5FC",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 16,
+      "lineHeight": 24,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "L_Green, #F1FBF8",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 16,
+      "lineHeight": 24,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "L_Grey, #89939E",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 16,
+      "lineHeight": 24,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "L_Red, #FFF1F0",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 16,
+      "lineHeight": 24,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "L_Yellow, #FFF8EC",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 16,
+      "lineHeight": 24,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "Label",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 16,
+      "lineHeight": 20,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "Label",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 16,
+      "lineHeight": 24,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "Lemon, #FFA826",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 16,
+      "lineHeight": 24,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "M_Blue, #0671E0",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 16,
+      "lineHeight": 24,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "M_Green, #009262",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 16,
+      "lineHeight": 24,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "M_Red, #E02B1D",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 16,
+      "lineHeight": 24,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "M_Yellow, #FFB240",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 16,
+      "lineHeight": 24,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "Medium",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 16,
+      "lineHeight": 20,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "Mint, #84DFC1",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 16,
+      "lineHeight": 24,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "Mobile/Headline/4_SB_16",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 16,
+      "lineHeight": 20,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "Navy, #0663C7",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 16,
+      "lineHeight": 24,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "Raspberry, #FF5A4F",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 16,
+      "lineHeight": 24,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "Regular, 12/16",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 16,
+      "lineHeight": 24,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "Regular, 14/16",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 16,
+      "lineHeight": 24,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "Regular, 14/20",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 16,
+      "lineHeight": 24,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "Regular, 16/20",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 16,
+      "lineHeight": 24,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "Regular, 16/24",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 16,
+      "lineHeight": 24,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "Regular, 18/24",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 16,
+      "lineHeight": 24,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "Regular, 18/28",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 16,
+      "lineHeight": 24,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "Rubicund, #F0857D",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 16,
+      "lineHeight": 24,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "Sand, #FFD596",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 16,
+      "lineHeight": 24,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "Scarlet, #E01507",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 16,
+      "lineHeight": 24,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "Semi Bold, 16/20",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 16,
+      "lineHeight": 24,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "Semi Bold, 18/24",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 16,
+      "lineHeight": 24,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "Semi Bold, 20/28",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 16,
+      "lineHeight": 24,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "Semi Bold, 28/36",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 16,
+      "lineHeight": 24,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "Semi Bold, 36/44",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 16,
+      "lineHeight": 24,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "Semi Bold, 64/76",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 16,
+      "lineHeight": 24,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "Silver, #F5F7FA",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 16,
+      "lineHeight": 24,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "Sky, #DBEDFF",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 16,
+      "lineHeight": 24,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "Straw, #FFC670",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 16,
+      "lineHeight": 24,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "Stretch",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 16,
+      "lineHeight": 24,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "Text 1",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 16,
+      "lineHeight": 24,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "White, #FFFFFF",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 16,
+      "lineHeight": 24,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0.1,
+      "letterSpacingUnits": "PIXELS"
+    },
+    {
+      "name": "Апрель 2022",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 16,
+      "lineHeight": 20,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "из хиггса",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 16,
+      "lineHeight": 24,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "01",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 14,
+      "lineHeight": 16,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "24 px",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 14,
+      "lineHeight": 24,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "32 px",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 14,
+      "lineHeight": 24,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "Body 2",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 14,
+      "lineHeight": 20,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "Body 3",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 14,
+      "lineHeight": 20,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "Button_Link/Small",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 14,
+      "lineHeight": 16,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "Desktop/Body/3_R_14",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 14,
+      "lineHeight": 20,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "Fields/Text 2",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 14,
+      "lineHeight": 16,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "Label",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 14,
+      "lineHeight": 16,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "Mobile/Body/2_R_14",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 14,
+      "lineHeight": 20,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "Name",
+      "family": "Inter",
+      "style": "Medium",
+      "size": 14,
+      "lineHeight": 20,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "Small",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 14,
+      "lineHeight": 16,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "ВС",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 14,
+      "lineHeight": 16,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "ВТ",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 14,
+      "lineHeight": 16,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "ПН",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 14,
+      "lineHeight": 16,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "ПТ",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 14,
+      "lineHeight": 16,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "СБ",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 14,
+      "lineHeight": 16,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "СР",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 14,
+      "lineHeight": 16,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "ЧТ",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 14,
+      "lineHeight": 16,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "16 px",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 12,
+      "lineHeight": 16,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "Atom/Description",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 12,
+      "lineHeight": 16,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "Atom/Text_2",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 12,
+      "lineHeight": 16,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "Body 3",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 12,
+      "lineHeight": 16,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "Description",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 12,
+      "lineHeight": 16,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "Mobile/Body/3_R_12",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 12,
+      "lineHeight": 16,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "Text 2",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 12,
+      "lineHeight": 16,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "4 px",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 10,
+      "lineHeight": 16,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "8 px",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 10,
+      "lineHeight": 16,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "Hex",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 10,
+      "lineHeight": 16,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "Rgb",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 10,
+      "lineHeight": 16,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "Large Text",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 8,
+      "lineHeight": 10,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    },
+    {
+      "name": "Small Text",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 6,
+      "lineHeight": 10,
+      "lineHeightUnits": "PIXELS",
+      "letterSpacing": 0,
+      "letterSpacingUnits": "PERCENT"
+    }
+  ],
+  "shadows": [
+    {
+      "node": "Shadow",
+      "cornerRadius": null,
+      "effects": [
+        {
+          "type": "DROP_SHADOW",
+          "radius": 27,
+          "spread": 0,
+          "offset": {
+            "x": 2,
+            "y": 6
+          },
+          "color": {
+            "hex": "#0663c7",
+            "alpha": 0.11
+          },
+          "visible": true
+        }
+      ]
+    },
+    {
+      "node": "Shadow",
+      "cornerRadius": null,
+      "effects": [
+        {
+          "type": "DROP_SHADOW",
+          "radius": 16,
+          "spread": 0,
+          "offset": {
+            "x": 0,
+            "y": 8
+          },
+          "color": {
+            "hex": "#0663c7",
+            "alpha": 0.06
+          },
+          "visible": true
+        }
+      ]
+    },
+    {
+      "node": "Shadow",
+      "cornerRadius": null,
+      "effects": [
+        {
+          "type": "DROP_SHADOW",
+          "radius": 20,
+          "spread": 0,
+          "offset": {
+            "x": 0,
+            "y": 1
+          },
+          "color": {
+            "hex": "#0663c7",
+            "alpha": 0.08
+          },
+          "visible": true
+        }
+      ]
+    },
+    {
+      "node": "Shadow/2px",
+      "cornerRadius": null,
+      "effects": [
+        {
+          "type": "DROP_SHADOW",
+          "radius": 4,
+          "spread": 0,
+          "offset": {
+            "x": 0,
+            "y": 2
+          },
+          "color": {
+            "hex": "#abbed1",
+            "alpha": 0.6
+          },
+          "visible": true
+        }
+      ]
+    },
+    {
+      "node": "Shadow/4px",
+      "cornerRadius": null,
+      "effects": [
+        {
+          "type": "DROP_SHADOW",
+          "radius": 8,
+          "spread": 0,
+          "offset": {
+            "x": 0,
+            "y": 4
+          },
+          "color": {
+            "hex": "#abbed1",
+            "alpha": 0.4
+          },
+          "visible": true
+        }
+      ]
+    },
+    {
+      "node": "Shadow/6px",
+      "cornerRadius": null,
+      "effects": [
+        {
+          "type": "DROP_SHADOW",
+          "radius": 12,
+          "spread": 0,
+          "offset": {
+            "x": 0,
+            "y": 6
+          },
+          "color": {
+            "hex": "#abbed1",
+            "alpha": 0.3
+          },
+          "visible": true
+        }
+      ]
+    },
+    {
+      "node": "Shadow/8px",
+      "cornerRadius": null,
+      "effects": [
+        {
+          "type": "DROP_SHADOW",
+          "radius": 16,
+          "spread": 0,
+          "offset": {
+            "x": 0,
+            "y": 8
+          },
+          "color": {
+            "hex": "#abbed1",
+            "alpha": 0.4
+          },
+          "visible": true
+        }
+      ]
+    },
+    {
+      "node": "Dropdown",
+      "cornerRadius": 4,
+      "effects": [
+        {
+          "type": "DROP_SHADOW",
+          "radius": 4,
+          "spread": 0,
+          "offset": {
+            "x": 0,
+            "y": 2
+          },
+          "color": {
+            "hex": "#abbed1",
+            "alpha": 0.6
+          },
+          "visible": true
+        }
+      ]
+    },
+    {
+      "node": "Dropdown",
+      "cornerRadius": 4,
+      "effects": [
+        {
+          "type": "DROP_SHADOW",
+          "radius": 4,
+          "spread": 0,
+          "offset": {
+            "x": 0,
+            "y": 2
+          },
+          "color": {
+            "hex": "#abbed1",
+            "alpha": 0.6
+          },
+          "visible": true
+        }
+      ]
+    },
+    {
+      "node": "Dropdown",
+      "cornerRadius": 4,
+      "effects": [
+        {
+          "type": "DROP_SHADOW",
+          "radius": 4,
+          "spread": 0,
+          "offset": {
+            "x": 0,
+            "y": 2
+          },
+          "color": {
+            "hex": "#abbed1",
+            "alpha": 0.6
+          },
+          "visible": true
+        }
+      ]
+    },
+    {
+      "node": "Calendar",
+      "cornerRadius": 4,
+      "effects": [
+        {
+          "type": "DROP_SHADOW",
+          "radius": 12,
+          "spread": 0,
+          "offset": {
+            "x": 0,
+            "y": 6
+          },
+          "color": {
+            "hex": "#abbed1",
+            "alpha": 0.3
+          },
+          "visible": true
+        }
+      ]
+    },
+    {
+      "node": "Figma logo",
+      "cornerRadius": null,
+      "effects": [
+        {
+          "type": "DROP_SHADOW",
+          "radius": 41.65,
+          "spread": 0,
+          "offset": {
+            "x": 0,
+            "y": 31.24
+          },
+          "color": {
+            "hex": "#0053ad",
+            "alpha": 0.15
+          },
+          "visible": false
+        },
+        {
+          "type": "DROP_SHADOW",
+          "radius": 20.83,
+          "spread": 0,
+          "offset": {
+            "x": 0,
+            "y": 20.83
+          },
+          "color": {
+            "hex": "#4196f0",
+            "alpha": 0.2
+          },
+          "visible": false
+        }
+      ]
+    }
+  ],
+  "radii": [
+    {
+      "radius": 4,
+      "count": 328
+    },
+    {
+      "radius": 5,
+      "count": 166
+    },
+    {
+      "radius": 7,
+      "count": 141
+    },
+    {
+      "radius": 12,
+      "count": 77
+    },
+    {
+      "radius": 10,
+      "count": 64
+    },
+    {
+      "radius": 100,
+      "count": 16
+    },
+    {
+      "radius": 1,
+      "count": 13
+    },
+    {
+      "radius": 1.2,
+      "count": 7
+    },
+    {
+      "radius": 50,
+      "count": 6
+    },
+    {
+      "radius": 2,
+      "count": 5
+    },
+    {
+      "radius": 2.5,
+      "count": 4
+    },
+    {
+      "radius": 3,
+      "count": 2
+    }
+  ],
+  "grids": [
+    {
+      "name": "Modul",
+      "width": 100,
+      "height": 100,
+      "children": []
+    },
+    {
+      "name": "Desktop grid",
+      "width": 100,
+      "height": 100,
+      "children": []
+    },
+    {
+      "name": "Mobile grid",
+      "width": 100,
+      "height": 100,
+      "children": []
+    }
+  ],
+  "spacing": {
+    "source": "Spacing system",
+    "steps": []
+  },
+  "icons": [
+    "16/User Interface/ -",
+    "16/User Interface/ +",
+    "16/User Interface/ X",
+    "16/User Interface/Check",
+    "16/User Interface/Danger",
+    "16/User Interface/Loading",
+    "16/User Interface/Search",
+    "24/User Interface/ -",
+    "24/User Interface/ +",
+    "24/User Interface/Add user",
+    "24/User Interface/Bell",
+    "24/User Interface/Burger",
+    "24/User Interface/Calendar",
+    "24/User Interface/Camera",
+    "24/User Interface/Category",
+    "24/User Interface/Check",
+    "24/User Interface/Check square",
+    "24/User Interface/Close",
+    "24/User Interface/Copy",
+    "24/User Interface/Danger",
+    "24/User Interface/Document",
+    "24/User Interface/Document 2",
+    "24/User Interface/Document add",
+    "24/User Interface/Document delite",
+    "24/User Interface/Download 2",
+    "24/User Interface/Edit 1",
+    "24/User Interface/Edit 2",
+    "24/User Interface/Eye",
+    "24/User Interface/Filter",
+    "24/User Interface/Hide",
+    "24/User Interface/Home",
+    "24/User Interface/Image",
+    "24/User Interface/Info square",
+    "24/User Interface/Layers",
+    "24/User Interface/Link",
+    "24/User Interface/Link 2",
+    "24/User Interface/Loading",
+    "24/User Interface/Location",
+    "24/User Interface/Lock",
+    "24/User Interface/Lock check",
+    "24/User Interface/Lock open",
+    "24/User Interface/Lock x",
+    "24/User Interface/Login",
+    "24/User Interface/Logout",
+    "24/User Interface/Mail",
+    "24/User Interface/More circle",
+    "24/User Interface/More square",
+    "24/User Interface/Paperclip",
+    "24/User Interface/Save",
+    "24/User Interface/Scanner",
+    "24/User Interface/Search",
+    "24/User Interface/Send",
+    "24/User Interface/Settings",
+    "24/User Interface/Share",
+    "24/User Interface/Trash",
+    "24/User Interface/User",
+    "24/User Interface/Users",
+    "24/User Interface/X"
+  ]
+}

@@ -17,3 +17,6 @@ dist/
 # Python
 __pycache__/
 *.pyc
+
+# Исходники дизайна (10 МБ .fig) — артефакты живут в tools/fig/
+import/
