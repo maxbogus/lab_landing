@@ -2,12 +2,11 @@
 /**
  * Политика обработки персональных данных (152-ФЗ).
  * Реквизиты оператора берутся из единого источника site.mjs.
- * TODO: дополнить юридическим адресом и ОГРН, когда заказчик их подтвердит.
  */
 import Base from '../layouts/Base.astro';
 import { SITE } from '../lib/site.mjs';
 
-const updated = '30 ноября 2026';
+const updated = '7 декабря 2026';
 ---
 
 <Base
@@ -23,9 +22,9 @@ const updated = '30 ноября 2026';
 
       <h2>1. Общие положения</h2>
       <p>
-        Настоящая политика описывает, как {SITE.legalName} (ИНН {SITE.inn}, далее — Оператор)
-        обрабатывает персональные данные посетителей сайта. Политика составлена в соответствии
-        с Федеральным законом № 152-ФЗ «О персональных данных».
+        Настоящая политика описывает, как {SITE.legalNameFull} (ОГРН {SITE.ogrn}, ИНН {SITE.inn},
+        далее — Оператор) обрабатывает персональные данные посетителей сайта. Политика составлена
+        в соответствии с Федеральным законом № 152-ФЗ «О персональных данных».
       </p>
 
       <h2>2. Какие данные мы собираем</h2>
@@ -84,11 +83,15 @@ const updated = '30 ноября 2026';
 
       <h2>10. Контакты оператора</h2>
       <p>
-        {SITE.legalName} · ИНН {SITE.inn}
-        {SITE.ogrn ? ` · ОГРН ${SITE.ogrn}` : ''}
+        {SITE.legalNameFull}
+        <br />
+        ОГРН {SITE.ogrn} · ИНН {SITE.inn} · КПП {SITE.kpp}
+        <br />
+        Юридический адрес: {SITE.addresses.legal.zip}, {SITE.addresses.legal.text}
         <br />
         Email: <a href={`mailto:${SITE.contacts.email}`}>{SITE.contacts.email}</a>
-        {SITE.contacts.phone ? ` · Телефон: ${SITE.contacts.phone}` : ''}
+        · Телефон:
+        <a href={`tel:${SITE.contacts.phone.replace(/[^\d+]/g, '')}`}>{SITE.contacts.phone}</a>
       </p>
     </div>
   </section>

@@ -35,24 +35,49 @@ const canonical = Astro.site ? new URL(withBase(canonicalPath), Astro.site).href
 const ogImage = Astro.site ? new URL(withBase('/og-image.png'), Astro.site).href : withBase('/og-image.png');
 const year = new Date().getFullYear();
 
+const licenceActive = SITE.licence.status === 'active';
+
 const orgSchema = {
   '@context': 'https://schema.org',
   '@type': 'ProfessionalService',
   name: SITE.brand,
-  legalName: SITE.legalName,
+  legalName: SITE.legalNameFull,
   taxID: SITE.inn,
   description,
   areaServed: 'Россия',
+  foundingDate: SITE.registeredAt,
+  address: {
+    '@type': 'PostalAddress',
+    postalCode: SITE.addresses.legal.zip,
+    addressCountry: 'RU',
+    addressLocality: SITE.addresses.legal.city,
+    streetAddress: SITE.addresses.legal.street,
+  },
+  identifier: [
+    { '@type': 'PropertyValue', propertyID: 'ОГРН', value: SITE.ogrn },
+    { '@type': 'PropertyValue', propertyID: 'ИНН', value: SITE.inn },
+    { '@type': 'PropertyValue', propertyID: 'КПП', value: SITE.kpp },
+  ],
+  memberOf: {
+    '@type': 'Organization',
+    name: SITE.sro.fullName,
+    identifier: SITE.sro.number,
+  },
   founder: {
     '@type': 'Person',
-    name: 'Анастасия Владимировна Богуславская',
+    name: SITE.director.name,
     jobTitle: 'ГИП и ГАП',
   },
-  hasCredential: {
-    '@type': 'EducationalOccupationalCredential',
-    credentialCategory: 'license',
-    name: `Лицензия Минкультуры РФ № ${SITE.licence.number}`,
-  },
+  // Приостановленную лицензию не выдаём за действующую и в разметке.
+  ...(licenceActive
+    ? {
+        hasCredential: {
+          '@type': 'EducationalOccupationalCredential',
+          credentialCategory: 'license',
+          name: `Лицензия Минкультуры РФ № ${SITE.licence.number}`,
+        },
+      }
+    : {}),
   knowsAbout: ['объекты культурного наследия', 'ПСД', 'ГИКЭ', 'авторский надзор', 'лазерное сканирование'],
   ...(Astro.site ? { url: new URL(withBase('/'), Astro.site).href } : {}),
   ...(SITE.contacts.email ? { email: SITE.contacts.email } : {}),
@@ -127,7 +152,16 @@ const orgSchema = {
         <div class="site-footer__legal">
           <p class="site-footer__brand">© {year} {SITE.legalName}</p>
           <p class="site-footer__meta">
-            ИНН {SITE.inn} · Лицензия Минкультуры № {SITE.licence.number} от {SITE.licence.issuedAt}
+            ОГРН {SITE.ogrn} · ИНН {SITE.inn} · КПП {SITE.kpp}
+          </p>
+          <p class="site-footer__meta">
+            СРО: {SITE.sro.name} · № {SITE.sro.number}
+          </p>
+          <p class="site-footer__meta">
+            Лицензия Минкультуры № {SITE.licence.number}
+            {licenceActive
+              ? ` от ${SITE.licence.issuedAt}`
+              : ` — приостановлена с ${SITE.licence.suspendedFrom}`}
           </p>
         </div>
         <div class="site-footer__aside">

@@ -13,6 +13,7 @@ import Select from './ui/Select.astro';
 const topics = [
   'Чек-лист проверки ОКН',
   'Расчёт стоимости ПСД',
+  'Разбор объекта за 15 минут',
   'Копии лицензии и допусков',
   'Консультация по объекту',
 ];
@@ -26,8 +27,9 @@ const topics = [
         Чек-лист проверки ОКН перед покупкой под льготное финансирование ДОМ.РФ
       </h2>
       <p class="section-intro reveal">
-        Что проверить до сделки: предмет охраны, границы и режимы, состояние конструкций,
-        состав ПСД и требования ГИКЭ. Заодно посчитаем стоимость ПСД, если нужен расчёт.
+        Каждый месяц простоя объекта культурного наследия — прямые расходы на содержание
+        и риск предписаний органов охраны ОКН. Чем позже старт, тем дороже согласования.
+        Что проверить до сделки и какие документы нужны — разберём на 15-минутном звонке.
       </p>
 
       <ul class="leadblock__points">
@@ -37,7 +39,9 @@ const topics = [
       </ul>
 
       <p class="leadblock__contact">
-        Уже готовы обсуждать? <a href={`mailto:${SITE.contacts.email}`}>{SITE.contacts.email}</a>
+        Записаться на 15-минутный разбор объекта — заполните форму: покажем реальные сроки
+        и зафиксируем стоимость. Или напишите напрямую:
+        <a href={`mailto:${SITE.contacts.email}`}>{SITE.contacts.email}</a>
         {SITE.contacts.phone && <> · <a href={`tel:${SITE.contacts.phone.replace(/[^\d+]/g, '')}`}>{SITE.contacts.phone}</a></>}
       </p>
     </div>
@@ -66,7 +70,7 @@ const topics = [
       <input type="hidden" name="object" value="" data-lead-object-input />
 
       <Button class="leadform__submit" type="submit">Получить чек-лист</Button>
-      <p class="leadform__note">* Обязательные поля. Ответим в течение 24 часов в рабочие дни.</p>
+      <p class="leadform__note">* Обязательные поля. Разбор — в рабочие дни, ответ в течение 24 часов.</p>
       <p class="leadform__status" role="status" aria-live="polite" data-lead-status></p>
     </form>
   </div>
@@ -91,9 +95,11 @@ const topics = [
       ? 'Получить чек-лист'
       : topic.includes('Расчёт')
         ? 'Получить расчёт'
-        : topic.includes('лицензии')
-          ? 'Запросить документы'
-          : 'Отправить заявку';
+        : topic.includes('разбор')
+          ? 'Записаться на разбор'
+          : topic.includes('лицензии')
+            ? 'Запросить документы'
+            : 'Отправить заявку';
   }
 
   topicSelect?.addEventListener('change', syncSubmitLabel);

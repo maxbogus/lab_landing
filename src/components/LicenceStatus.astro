@@ -1,0 +1,105 @@
+---
+/**
+ * LicenceStatus — снятие возражения «а лицензия-то действует?».
+ *
+ * Блок не спорит с реестром, а объясняет последствия: что делаем сейчас,
+ * что фиксируем письменно и где проверить. Текст переключается по
+ * SITE.licence.status, поэтому после возобновления лицензии правки не нужны.
+ */
+import { SITE } from '../lib/site.mjs';
+
+const licenceActive = SITE.licence.status === 'active';
+
+const summary = licenceActive
+  ? `Лицензия Минкультуры РФ № ${SITE.licence.number} (${SITE.licence.registryNumber}) действует. Периодическое подтверждение соответствия — до ${SITE.licence.validUntil}.`
+  : `Действие лицензии Минкультуры РФ № ${SITE.licence.number} (${SITE.licence.registryNumber}) приостановлено с ${SITE.licence.suspendedFrom} приказом ${SITE.licence.suspensionOrder}; срок периодического подтверждения соответствия — ${SITE.licence.validUntil}. До восстановления действия лицензии работы, требующие её наличия, мы не выполняем и не включаем в договор.`;
+
+const items = [
+  {
+    title: 'Проектные работы',
+    text: `Идём по договору с действующим членом СРО проектировщиков — ${SITE.sro.fullName}, № ${SITE.sro.number}.`,
+  },
+  {
+    title: 'Лицензируемые этапы',
+    text: 'Объём, который можем закрыть сейчас, и дату старта остального фиксируем письменно по вашему объекту — до подписания договора.',
+  },
+  {
+    title: 'Ответственность',
+    text: 'Сроки, объём и гарантии — в договоре. Если экспертиза не пройдена по нашей вине, возвращаем стоимость проекта.',
+  },
+];
+---
+
+<section class="section section--surface" id="licence-status">
+  <div class="wrap licence-status">
+    <div class="licence-status__text">
+      <span class="kicker">Статус лицензии</span>
+      <h2 class="section-title reveal">Что это значит для вашего объекта</h2>
+      <p class="section-intro reveal">{summary}</p>
+      <a
+        class="licence-status__link"
+        href={SITE.licence.registryUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Проверить запись № {SITE.licence.registryId} в реестре Минкультуры →
+      </a>
+    </div>
+
+    <ul class="licence-status__list">
+      {items.map((item, index) => (
+        <li class="licence-status__item reveal" style={`transition-delay:${index * 60}ms`}>
+          <h3 class="licence-status__title">{item.title}</h3>
+          <p class="licence-status__text">{item.text}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .licence-status {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
+    gap: clamp(24px, 4vw, 56px);
+    align-items: start;
+  }
+
+  .licence-status__text .section-intro {
+    margin-bottom: 16px;
+  }
+
+  .licence-status__link {
+    font-size: 0.88rem;
+  }
+
+  .licence-status__list {
+    display: grid;
+    gap: 12px;
+  }
+
+  .licence-status__item {
+    padding: 14px 16px;
+    border: 1px solid var(--geo-stroke);
+    border-left: 2px solid var(--accent-action);
+    border-radius: var(--radius-s);
+    background: var(--bg-elevated);
+  }
+
+  .licence-status__title {
+    margin-bottom: 4px;
+    font-size: 0.95rem;
+  }
+
+  .licence-status__text {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    line-height: 1.55;
+  }
+
+  @media (max-width: 860px) {
+    .licence-status {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,9 +1,11 @@
 ---
 /**
- * Hero — оффер первого экрана.
+ * Hero — первый экран: боль заказчика и результат.
+ * Статус лицензии берётся из SITE: пока она приостановлена, бейдж не
+ * утверждает «действует», а ведёт в реестр Минкультуры.
  * Справа — карточка ГИП+ГАП (фото добавляется вместо фолбэка с инициалами).
  */
-import { SITE } from '../lib/site.mjs';
+import { SITE, companyAge } from '../lib/site.mjs';
 import Badge from './ui/Badge.astro';
 import Button from './ui/Button.astro';
 import ButtonRow from './ui/ButtonRow.astro';
@@ -13,29 +15,44 @@ interface Props {
 }
 
 const { stats } = Astro.props;
+
+const age = companyAge();
+const licenceActive = SITE.licence.status === 'active';
+const licenceLabel = licenceActive
+  ? `Лицензия Минкультуры № ${SITE.licence.number} от ${SITE.licence.issuedAt}`
+  : `Лицензия Минкультуры № ${SITE.licence.number} · приостановлена с ${SITE.licence.suspendedFrom}`;
 ---
 
 <section class="hero" id="hero">
   <div class="wrap hero__inner">
     <div class="hero__text">
       <div class="hero__badge">
-        <Badge tone="primary" mono>
-          Лицензия Минкультуры № {SITE.licence.number} от {SITE.licence.issuedAt}
-        </Badge>
+        <Badge tone={licenceActive ? 'primary' : 'warning'} mono>{licenceLabel}</Badge>
+        <a
+          class="hero__registry"
+          href={SITE.licence.registryUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          проверить в реестре Минкультуры →
+        </a>
       </div>
 
       <h1 class="hero__title">
-        Приспособление объектов культурного наследия <span class="hero__accent">под ключ</span>
+        Проектная документация и технический надзор для
+        <span class="hero__accent">объектов культурного наследия</span>
       </h1>
 
       <p class="hero__lead">
-        Обследование, концепция и ПСД под лицензией Минкультуры. ГИП и ГАП в одном лице:
-        проектирование на 30% быстрее, на 70% меньше замечаний на ГИКЭ.
+        {SITE.legalName}. {age} лет на рынке, действующий член СРО проектировщиков —
+        № {SITE.sro.number}. Гарантия возврата стоимости, если экспертиза не пройдена по нашей вине.
       </p>
 
       <div class="hero__cta">
         <ButtonRow>
-          <Button href="#lead" leadTopic="Расчёт стоимости ПСД">Получить расчёт стоимости ПСД</Button>
+          <Button href="#lead" leadTopic="Расчёт стоимости ПСД">
+            Получить расчёт стоимости и дорожную карту за 24 часа
+          </Button>
           <Button href="#geography" variant="ghost">Смотреть объекты</Button>
         </ButtonRow>
       </div>
@@ -84,7 +101,23 @@ const { stats } = Astro.props;
   }
 
   .hero__badge {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
     margin-bottom: 18px;
+  }
+
+  .hero__registry {
+    color: var(--text-muted);
+    font-size: 0.78rem;
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+  }
+
+  .hero__registry:hover {
+    color: var(--accent-action);
+    border-bottom-color: currentColor;
   }
 
   .hero__title {

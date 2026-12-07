@@ -23,12 +23,14 @@ src/pages/lab.astro          внутренний стенд (матрица + �
 src/pages/privacy.astro      политика ПД (152-ФЗ)
 src/layouts/Base.astro       SEO/OG/JSON-LD, шапка, футер, reveal, палитра
 src/components/              Navigation, Hero, Services, HeritageMap, Geography,
-                             Proof, People, Credentials, LeadForm, Contacts, MatrixControls
+                             Proof, People, Credentials, LicenceStatus, LeadForm,
+                             Contacts, MatrixControls
 src/components/ui/           атомы и молекулы DS: Logo, Button, Field, Select, Badge,
                              Icon, Heading, Text, BrandLockup, ButtonRow
 src/pages/design.astro       витрина дизайн-системы (noindex)
 src/lib/geo.mjs              parse/validate, stage, clusterObjects, silhouetteToSvg
-src/lib/site.mjs             SITE (бренд/юрлицо/лицензия/контакты) + withBase()
+src/lib/site.mjs             SITE (юрлицо/реквизиты/лицензия/СРО/контакты),
+                             companyAge(), licenceIsActive(), withBase()
 src/data/russia.geojson      контур РФ + 12 объектов со stage
 src/data/palettes.mjs        палитры, механики, STATUS_LABELS, STAGE_LABELS
 src/data/design-system.mjs   цвета/типографика/тени DS + BRAND_PALETTE (основная палитра)
@@ -36,7 +38,7 @@ src/styles/                  fonts.css, tokens.css (палитры + --ds-*), ba
 src/assets/fonts/            Unbounded + Inter (woff2, кириллица/латиница) + LICENSES.md
 public/                      favicon.svg, apple-touch-icon.png, og-image.png
 tools/                       build-russia-geojson.py, check-geojson.mjs, geo.test.mjs,
-                             design-system.test.mjs
+                             design-system.test.mjs, site.test.mjs
 tools/fig/                   extract.mjs — разбор .fig без зависимостей + артефакты
 tools/brand/                 конвейер логотипа: маска → potrace → SVG-путь, иконки, OG
 ```
@@ -93,7 +95,15 @@ python3 tools/build-russia-geojson.py   # пересборка контура (�
   поэтому кадр карты считается по объектам (`markers.getBounds()`), фолбэк — `mainlandBox()`.
 - `src/data/russia.geojson` — однострочный; править скриптом, не вручную.
 - Повторный запуск генератора затирает ручные правки geojson (но не `stage`, он в генераторе).
-- Лицензия/СРО/КОНТАКТЫ — демо-значения. Перед публикацией сверить с реестрами и заказчиком.
+- Лицензия/СРО/контакты — реальные с 07.12.2026. Статус лицензии меняется: единственный
+  источник — `SITE.licence.status`, текст в компонентах статус не дублирует.
+- Лицензия МКРФ 21688 приостановлена с 26.10.2026 (приказ № 1975): hero, блок «Статус
+  лицензии» и футер показывают это явно, а JSON-LD не выводит `hasCredential`.
+- `SITE.sroHistory` (исключение из АСРО «Межрегионпроект» в 2025 году) на сайте
+  не публикуется — это справка для ответа службе безопасности.
+- Публикуется только юридический адрес (Сущёвская, 21); почтовый и адрес прекращённого
+  членства в HTML не попадают.
+- ОГРН банка в карточке был 12-значным (невалидным); в данных — 1027700067328.
 - `import/` (исходный `.fig` ~10 МБ и JPG) в `.gitignore`: в репозитории только артефакты
   `tools/fig/` и результат конвейера `tools/brand/`.
 - `.fig` — это ZIP (`canvas.fig` + kiwi-схема raw-deflate + данные zstd). В декодере
@@ -104,9 +114,9 @@ python3 tools/build-russia-geojson.py   # пересборка контура (�
 
 ## Что ждёт данных от заказчика
 
-1. Актуальный статус лицензии № МКРФ 21688.
-2. СРО: вид, номер, дата, название.
-3. ОГРН и юридический адрес.
-4. Телефон, email, Telegram; фото Анастасии; PDF чек-листа.
-5. Подтверждение соотношения «бренд «Лаборатория Наследие» / юрлицо ООО «Лаборатория «Наследие»».
-6. Факты по 4 новым объектам (что именно делали, эффект) — сейчас нейтральный текст.
+1. Приказ/дата возобновления действия лицензии МКРФ 21688 — после этого `licence.status`
+   переводится в `'active'`.
+2. Подтверждение почтового адреса и ОГРН банка (в карточке была пропущена цифра).
+3. Фото Анастасии, PDF чек-листа.
+4. Подтверждение членства в СХР, если оно есть: без документов не публикуется.
+5. Факты по 4 новым объектам (что именно делали, эффект) — сейчас нейтральный текст.

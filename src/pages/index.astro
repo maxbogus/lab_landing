@@ -11,8 +11,10 @@ import Geography from '../components/Geography.astro';
 import Proof from '../components/Proof.astro';
 import People from '../components/People.astro';
 import Credentials from '../components/Credentials.astro';
+import LicenceStatus from '../components/LicenceStatus.astro';
 import LeadForm from '../components/LeadForm.astro';
 import Contacts from '../components/Contacts.astro';
+import { SITE, companyAge } from '../lib/site.mjs';
 import { groupByStage, parseRussiaGeo } from '../lib/geo.mjs';
 import rawGeo from '../data/russia.geojson?raw';
 
@@ -28,19 +30,21 @@ const stats = [
   { value: '30%', label: 'быстрее проектирование' },
 ];
 
-const description = `Обследование, концепция и ПСД по сохранению ОКН под лицензией Минкультуры. ГИП и ГАП в одном лице: 30% быстрее, 70% меньше замечаний на ГИКЭ. ${geo.objects.length} объектов в ${locations} городах и регионах.`;
+const age = companyAge();
+const description = `${SITE.legalName}: ${age} лет на рынке, действующий член СРО проектировщиков. Проектная документация и технический надзор для объектов культурного наследия. ${geo.objects.length} объектов в ${locations} городах и регионах.`;
 ---
 
 <Base
-  title="Приспособление ОКН под ключ — «Лаборатория Наследие» | лицензия МКРФ 21688"
+  title="Проектная документация и технадзор для ОКН — «Лаборатория Наследие»"
   description={description}
 >
   <Hero stats={stats} />
+  <Credentials />
+  <LicenceStatus />
   <Services />
   <Geography geo={geo} />
   <Proof done={groups.done.length} total={geo.objects.length} />
   <People />
-  <Credentials />
   <LeadForm />
   <Contacts />
 </Base>
