@@ -5,7 +5,8 @@
  * на главной — обычные #hash без перезагрузки.
  */
 import { SITE, withBase } from '../lib/site.mjs';
-import Logo from './ui/Logo.astro';
+import BrandLockup from './ui/BrandLockup.astro';
+import Button from './ui/Button.astro';
 
 const NAV_ITEMS = [
   { label: 'Услуги', hash: '#services' },
@@ -27,11 +28,7 @@ const link = (hash) => (onHome ? hash : `${withBase('/')}${hash}`);
 <header class="site-header">
   <div class="wrap site-header__in">
     <a class="brand" href={withBase('/')} aria-label={`${SITE.brand} — на главную`}>
-      <Logo class="brand__mark" size={32} />
-      <span class="brand__text">
-        <span class="brand__name">{SITE.brand}</span>
-        <span class="brand__tag">проектирование ОКН</span>
-      </span>
+      <BrandLockup size={32} />
     </a>
 
     <nav class="nav" aria-label="Основная навигация">
@@ -44,7 +41,9 @@ const link = (hash) => (onHome ? hash : `${withBase('/')}${hash}`);
       </ul>
     </nav>
 
-    <a class="btn btn--primary nav__cta" href={link('#lead')} data-lead-topic="Расчёт стоимости ПСД">Получить расчёт ПСД</a>
+    <Button class="nav__cta" href={link('#lead')} size="medium" leadTopic="Расчёт стоимости ПСД">
+      Получить расчёт ПСД
+    </Button>
 
     <button
       class="nav__burger"
@@ -127,30 +126,6 @@ const link = (hash) => (onHome ? hash : `${withBase('/')}${hash}`);
     text-decoration: none;
   }
 
-  .brand__mark {
-    color: var(--accent-action);
-    transition: color 0.2s var(--ease);
-  }
-
-  .brand:hover .brand__mark {
-    color: var(--accent-action-hover, var(--accent-action));
-  }
-
-  .brand__text {
-    display: grid;
-    line-height: 1.15;
-  }
-
-  .brand__name {
-    font-weight: 700;
-    letter-spacing: 0.02em;
-  }
-
-  .brand__tag {
-    font-size: 0.7rem;
-    color: var(--text-muted);
-  }
-
   .nav {
     margin-left: auto;
   }
@@ -172,7 +147,8 @@ const link = (hash) => (onHome ? hash : `${withBase('/')}${hash}`);
     color: var(--accent-action);
   }
 
-  .nav__cta {
+  /* Класс приходит на <a> из атома Button — нужен :global. */
+  :global(.nav__cta) {
     padding: 10px 16px;
     font-size: 0.85rem;
     white-space: nowrap;

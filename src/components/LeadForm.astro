@@ -6,6 +6,9 @@
  * Объект из попапа карты подставляется в скрытое поле через data-lead-object.
  */
 import { SITE, withBase } from '../lib/site.mjs';
+import Button from './ui/Button.astro';
+import Field from './ui/Field.astro';
+import Select from './ui/Select.astro';
 
 const topics = [
   'Чек-лист проверки ОКН',
@@ -44,28 +47,14 @@ const topics = [
         Объект: <b data-lead-object-value></b>
       </p>
 
-      <label class="field">
-        <span>Имя *</span>
-        <input type="text" name="name" autocomplete="name" required />
-      </label>
+      <Field id="lead-name" label="Имя" name="name" autocomplete="name" required />
 
       <div class="leadform__row">
-        <label class="field">
-          <span>Телефон</span>
-          <input type="tel" name="phone" autocomplete="tel" inputmode="tel" />
-        </label>
-        <label class="field">
-          <span>Email *</span>
-          <input type="email" name="email" autocomplete="email" required />
-        </label>
+        <Field id="lead-phone" label="Телефон" name="phone" type="tel" autocomplete="tel" inputmode="tel" />
+        <Field id="lead-email" label="Email" name="email" type="email" autocomplete="email" required />
       </div>
 
-      <label class="field">
-        <span>Что нужно</span>
-        <select name="topic">
-          {topics.map((topic) => <option value={topic}>{topic}</option>)}
-        </select>
-      </label>
+      <Select id="lead-topic" label="Что нужно" name="topic" options={topics} />
 
       <label class="field field--check">
         <input type="checkbox" name="consent" required />
@@ -76,7 +65,7 @@ const topics = [
 
       <input type="hidden" name="object" value="" data-lead-object-input />
 
-      <button class="btn btn--primary leadform__submit" type="submit">Получить чек-лист</button>
+      <Button class="leadform__submit" type="submit">Получить чек-лист</Button>
       <p class="leadform__note">* Обязательные поля. Ответим в течение 24 часов в рабочие дни.</p>
       <p class="leadform__status" role="status" aria-live="polite" data-lead-status></p>
     </form>
@@ -231,13 +220,7 @@ const topics = [
     gap: 12px;
   }
 
-  .field {
-    display: grid;
-    gap: 6px;
-    color: var(--text-muted);
-    font-size: 0.82rem;
-  }
-
+  /* .field остаётся только для строки согласия: остальные поля — атом Field. */
   .field input,
   .field select {
     min-height: var(--tap);
@@ -252,6 +235,13 @@ const topics = [
   .field select:focus {
     border-color: var(--accent-action);
     outline: none;
+  }
+
+  .field {
+    display: grid;
+    gap: 6px;
+    color: var(--text-muted);
+    font-size: 0.82rem;
   }
 
   .field--check {
@@ -269,7 +259,8 @@ const topics = [
     accent-color: var(--accent-action);
   }
 
-  .leadform__submit {
+  /* Класс приходит на <button> из атома Button. */
+  :global(.leadform__submit) {
     width: 100%;
     margin-top: 4px;
   }

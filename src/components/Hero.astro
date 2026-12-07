@@ -4,6 +4,9 @@
  * Справа — карточка ГИП+ГАП (фото добавляется вместо фолбэка с инициалами).
  */
 import { SITE } from '../lib/site.mjs';
+import Badge from './ui/Badge.astro';
+import Button from './ui/Button.astro';
+import ButtonRow from './ui/ButtonRow.astro';
 
 interface Props {
   stats: { value: string; label: string }[];
@@ -15,9 +18,11 @@ const { stats } = Astro.props;
 <section class="hero" id="hero">
   <div class="wrap hero__inner">
     <div class="hero__text">
-      <span class="hero__badge">
-        Лицензия Минкультуры № {SITE.licence.number} от {SITE.licence.issuedAt}
-      </span>
+      <div class="hero__badge">
+        <Badge tone="primary" mono>
+          Лицензия Минкультуры № {SITE.licence.number} от {SITE.licence.issuedAt}
+        </Badge>
+      </div>
 
       <h1 class="hero__title">
         Приспособление объектов культурного наследия <span class="hero__accent">под ключ</span>
@@ -29,8 +34,10 @@ const { stats } = Astro.props;
       </p>
 
       <div class="hero__cta">
-        <a class="btn btn--primary" href="#lead" data-lead-topic="Расчёт стоимости ПСД">Получить расчёт стоимости ПСД</a>
-        <a class="btn btn--ghost" href="#geography">Смотреть объекты</a>
+        <ButtonRow>
+          <Button href="#lead" leadTopic="Расчёт стоимости ПСД">Получить расчёт стоимости ПСД</Button>
+          <Button href="#geography" variant="ghost">Смотреть объекты</Button>
+        </ButtonRow>
       </div>
 
       <ul class="hero__stats" aria-label="Компания в цифрах">
@@ -77,21 +84,16 @@ const { stats } = Astro.props;
   }
 
   .hero__badge {
-    display: inline-block;
     margin-bottom: 18px;
-    padding: 6px 12px;
-    border: 1px solid var(--geo-stroke);
-    border-radius: 999px;
-    background: color-mix(in srgb, var(--bg-surface) 72%, transparent);
-    font-size: 0.75rem;
-    letter-spacing: 0.03em;
-    color: var(--text-muted);
   }
 
   .hero__title {
-    max-width: 20ch;
-    font-size: clamp(2rem, 5vw, 3.4rem);
+    max-width: 24ch;
+    font-family: var(--font-display);
+    font-size: var(--ds-text-h1);
+    font-weight: 400;
     line-height: 1.06;
+    letter-spacing: 0.05em;
   }
 
   .hero__accent {
@@ -106,9 +108,6 @@ const { stats } = Astro.props;
   }
 
   .hero__cta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
     margin-top: 28px;
   }
 
@@ -215,9 +214,7 @@ const { stats } = Astro.props;
   @media (max-width: 640px) {
     .hero__title {
       max-width: none;
-    }
-    .hero__cta .btn {
-      width: 100%;
+      letter-spacing: 0.03em;
     }
   }
 </style>

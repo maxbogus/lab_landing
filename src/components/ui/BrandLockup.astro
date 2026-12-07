@@ -1,0 +1,55 @@
+---
+/**
+ * BrandLockup — молекула «знак + название + подпись».
+ * Живёт внутри ссылки бренда в шапке; знак берётся из атома Logo,
+ * поэтому автоматически красится в accent активной палитры.
+ */
+import Logo from './Logo.astro';
+import { SITE } from '../../lib/site.mjs';
+
+interface Props {
+  /** Высота знака в px. */
+  size?: number;
+  /** Подпись под названием; `null` — скрыть. */
+  tagline?: string | null;
+  class?: string;
+}
+
+const { size = 32, tagline = 'проектирование ОКН', class: className = '' } = Astro.props;
+---
+
+<span class={['lockup', className].filter(Boolean).join(' ')}>
+  <Logo class="lockup__mark" size={size} />
+  <span class="lockup__text">
+    <span class="lockup__name">{SITE.brand}</span>
+    {tagline && <span class="lockup__tag">{tagline}</span>}
+  </span>
+</span>
+
+<style>
+  .lockup {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .lockup__mark {
+    color: var(--accent-action);
+    transition: color 0.2s var(--ease);
+  }
+
+  .lockup__text {
+    display: grid;
+    line-height: 1.15;
+  }
+
+  .lockup__name {
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+
+  .lockup__tag {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+  }
+</style>

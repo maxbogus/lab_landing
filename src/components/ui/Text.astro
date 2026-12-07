@@ -1,0 +1,56 @@
+---
+/**
+ * Text — атом абзаца по шкале DS.
+ * `size` — ступень (body-1…body-3), `tone` — цвет: обычный, приглушённый, самый тихий.
+ */
+interface Props {
+  size?: 1 | 2 | 3;
+  tone?: 'default' | 'muted' | 'subtle';
+  as?: 'p' | 'span' | 'div' | 'small';
+  class?: string;
+  id?: string;
+}
+
+const { size = 2, tone = 'default', as = 'p', class: className = '', id } = Astro.props;
+
+const Tag = as;
+const classes = [
+  'text',
+  `text--body-${size}`,
+  tone === 'default' ? null : `text--${tone}`,
+  className,
+]
+  .filter(Boolean)
+  .join(' ');
+---
+
+<Tag class={classes} id={id}><slot /></Tag>
+
+<style>
+  .text {
+    margin: 0;
+    line-height: var(--ds-leading-body);
+    color: var(--text-primary);
+    text-wrap: pretty;
+  }
+
+  .text--body-1 {
+    font-size: var(--ds-text-body-1);
+  }
+
+  .text--body-2 {
+    font-size: var(--ds-text-body-2);
+  }
+
+  .text--body-3 {
+    font-size: var(--ds-text-body-3);
+  }
+
+  .text--muted {
+    color: var(--text-muted);
+  }
+
+  .text--subtle {
+    color: var(--text-subtle);
+  }
+</style>

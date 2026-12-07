@@ -1,0 +1,68 @@
+---
+/**
+ * Badge — атом метки: статусы объектов, лицензии, теги услуг.
+ * Тона соответствуют смысловым палитрам DS (Primary, Success, Warning, Danger, Neutral).
+ */
+interface Props {
+  tone?: 'neutral' | 'primary' | 'success' | 'warning' | 'danger';
+  /** Моноширинная типографика для номеров лицензий и дат. */
+  mono?: boolean;
+  class?: string;
+}
+
+const { tone = 'neutral', mono = false, class: className = '' } = Astro.props;
+---
+
+<span class={['badge', `badge--${tone}`, mono ? 'badge--mono' : null, className].filter(Boolean).join(' ')}>
+  <slot />
+</span>
+
+<style>
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--ds-space-1);
+    padding: 4px 10px;
+    border: 1px solid transparent;
+    border-radius: var(--ds-radius-pill);
+    font-size: var(--ds-text-body-3);
+    font-weight: 600;
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+
+  .badge--mono {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.02em;
+  }
+
+  .badge--neutral {
+    background: var(--ds-grey-100);
+    border-color: var(--ds-grey-300);
+    color: var(--text-muted);
+  }
+
+  .badge--primary {
+    background: var(--ds-primary-sky);
+    border-color: var(--ds-primary-azure);
+    color: var(--ds-primary-dark-blue);
+  }
+
+  .badge--success {
+    background: var(--ds-success-light-green);
+    border-color: var(--ds-success-herbal);
+    color: var(--ds-success-dark-green);
+  }
+
+  .badge--warning {
+    background: var(--ds-warning-light-yellow);
+    border-color: var(--ds-warning-straw);
+    color: var(--ds-warning-dark-yellow);
+  }
+
+  .badge--danger {
+    background: var(--ds-danger-light-red);
+    border-color: var(--ds-danger-rubicund);
+    color: var(--ds-danger-dark-red);
+  }
+</style>

@@ -10,6 +10,8 @@
 - Astro 5 (`output: 'static'`), без UI-фреймворков
 - Leaflet 1.9.4 (vanilla JS + GeoJSON, динамический `import()` при приближении к вьюпорту)
 - Yarn 4 через Corepack (`packageManager`), Node — по `.nvmrc` (24.22.0)
+- Дизайн-система «Наследие DS» из макета Figma: токены `--ds-*`, атомы в `src/components/ui/`
+- Шрифты Unbounded + Inter, вендорены в `src/assets/fonts` (OFL 1.1), без внешнего CDN
 
 ## Команды
 
@@ -23,6 +25,9 @@
 | `yarn test` | тесты геомодуля (`node --test tools/*.test.mjs`) |
 | `yarn check` | `check-geojson` + тесты (локальный аналог CI-гейта) |
 | `node tools/leaflet-subset.mjs` | пересобрать `src/styles/leaflet-subset.css` |
+| `node tools/fig/extract.mjs` | вытащить токены из Figma-макета → `tools/fig/design-tokens.json` |
+| `python3 tools/brand/build-assets.py` | маска логотипа, `apple-touch-icon.png`, `og-image.png` |
+| `node tools/brand/trace.mjs` | трассировка маски в SVG-путь (`logo.path.txt`) |
 | `python3 tools/build-russia-geojson.py` | пересобрать `src/data/russia.geojson` из Natural Earth |
 
 ## Структура
@@ -30,6 +35,7 @@
 ```
 src/pages/index.astro                 главная: hero → услуги → география → цифры → люди → лицензии → форма → контакты
 src/pages/lab.astro                   внутренний стенд: матрица «механика × палитра»
+src/pages/design.astro               витрина дизайн-системы (noindex): цвета, шкала, атомы
 src/pages/privacy.astro               политика обработки ПД (152-ФЗ)
 src/layouts/Base.astro                каркас: SEO/OG/JSON-LD, шапка, футер, reveal-скрипт
 src/components/Navigation.astro       липкая шапка + мобильное меню
@@ -43,14 +49,44 @@ src/components/Credentials.astro      лицензия, членства, СРО
 src/components/LeadForm.astro         чек-лист + расчёт, 152-ФЗ, mailto
 src/components/Contacts.astro         финальный CTA и контакты
 src/components/MatrixControls.astro   переключатели осей (только /lab)
+src/components/ui/                    атомы и молекулы DS: Logo, Button, Field, Select,
+                                      Badge, Icon, Heading, Text, BrandLockup, ButtonRow
 src/lib/geo.mjs                       разбор/валидация, стадии, кластеры, SVG-проекция
 src/lib/site.mjs                      бренд, юрлицо, лицензия, контакты, withBase()
 src/data/russia.geojson               контур РФ + 12 объектов (stage)
 src/data/palettes.mjs                 палитры, механики, подписи статусов и стадий
-src/styles/tokens.css                 CSS-переменные палитр
+src/data/design-system.mjs            цвета/типографика/тени DS + палитра brand
+src/styles/tokens.css                 CSS-переменные палитр + примитивы --ds-*
+src/styles/fonts.css                  @font-face Unbounded/Inter (сабсеты, swap)
 src/styles/base.css                   раскладка, типографика, кнопки, секции, reveal
 src/styles/leaflet-subset.css         сгенерированный subset Leaflet CSS
 tools/                                генератор геоданных, проверки, тесты
+tools/fig/                            извлечение токенов из .fig + артефакты
+tools/brand/                          конвейер логотипа и бренд-ассетов
+public/                               favicon.svg, apple-touch-icon.png, og-image.png
+```
+
+## Дизайн-система
+
+Палитра по умолчанию — `brand` («Наследие DS»): синий Primary/Navy на тёплом фоне
+Foundation/Warm grey 50. Палитры `material`, `modern`, `digital` остались альтернативами
+на `/lab`. Тёплые/холодные оттенки, кегли, отступы и тени берутся только из токенов
+(`--ds-*` в `tokens.css`), литеральные hex в компонентах не пишем.
+
+Иерархия: **атомы** (`Button`, `Field`, `Select`, `Badge`, `Icon`, `Heading`, `Text`,
+`Logo`) → **молекулы** (`BrandLockup`, `ButtonRow`) → **организмы** (существующие
+секции: `Hero`, `LeadForm`, `Navigation`). Витрина со всеми состояниями — `/design`
+(noindex). Стили дизайн-системы пришли из Figma: макет разбирает
+`tools/fig/extract.mjs`, читаемый источник правды — `src/data/design-system.mjs`,
+а `tools/design-system.test.mjs` следит, чтобы макет, `.mjs` и `tokens.css` совпадали.
+
+Логотип — inline-SVG с `currentColor` (`src/components/ui/Logo.astro`), поэтому знак
+сам подхватывает активную палитру. Он векторизован из растрового исходника:
+конвейер описан в `tools/brand/README.md`.
+
+```bash
+node tools/fig/extract.mjs     # макет → design-tokens.json (нужен import/*.fig)
+python3 tools/brand/build-assets.py && node tools/brand/trace.mjs
 ```
 
 ## Данные

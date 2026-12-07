@@ -1,0 +1,38 @@
+---
+/**
+ * ButtonRow — молекула: группа кнопок с единым ритмом отступов.
+ * На мобильных кнопки растягиваются на всю ширину (как в макете).
+ */
+interface Props {
+  align?: 'start' | 'center' | 'between';
+  class?: string;
+}
+
+const { align = 'start', class: className = '' } = Astro.props;
+---
+
+<div class={['btn-row', `btn-row--${align}`, className].filter(Boolean).join(' ')}>
+  <slot />
+</div>
+
+<style>
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ds-space-3);
+  }
+
+  .btn-row--center {
+    justify-content: center;
+  }
+
+  .btn-row--between {
+    justify-content: space-between;
+  }
+
+  @media (max-width: 640px) {
+    .btn-row :global(.btn) {
+      width: 100%;
+    }
+  }
+</style>

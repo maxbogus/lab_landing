@@ -1,0 +1,48 @@
+---
+/**
+ * Button — атом кнопки дизайн-системы «Наследие DS».
+ *
+ * Варианты: `primary` (заливка accent-action), `ghost` (контур), `link` (текстовая).
+ * Размеры повторяют Button_Link/Normal|Medium|Small из макета: 18/24, 16/20, 14/16.
+ * Визуальные стили живут в base.css (.btn*), атом даёт типизированный API и
+ * гарантирует одинаковую разметку во всех секциях.
+ */
+interface Props {
+  /** Если задан — рендерится ссылка, иначе кнопка. */
+  href?: string;
+  variant?: 'primary' | 'ghost' | 'link';
+  size?: 'normal' | 'medium' | 'small';
+  type?: 'button' | 'submit';
+  /** Растянуть на всю ширину контейнера. */
+  block?: boolean;
+  /** Тема заявки: её читает форма лид-магнита. */
+  leadTopic?: string;
+  class?: string;
+}
+
+const {
+  href,
+  variant = 'primary',
+  size = 'normal',
+  type = 'button',
+  block = false,
+  leadTopic,
+  class: className = '',
+} = Astro.props;
+
+const classes = [
+  'btn',
+  `btn--${variant}`,
+  `btn--${size}`,
+  block ? 'btn--block' : null,
+  className,
+]
+  .filter(Boolean)
+  .join(' ');
+
+const Tag = href ? 'a' : 'button';
+---
+
+<Tag class={classes} href={href} type={href ? undefined : type} data-lead-topic={leadTopic}>
+  <slot />
+</Tag>

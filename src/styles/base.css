@@ -103,13 +103,13 @@ a {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: var(--tap);
-  padding: 12px 22px;
+  min-height: 48px;
+  padding: 12px 24px;
   border: 1px solid transparent;
   border-radius: var(--radius-m);
   font-weight: 600;
-  font-size: 0.95rem;
-  line-height: 1.2;
+  font-size: var(--ds-text-body-2);
+  line-height: 1.25;
   text-decoration: none;
   cursor: pointer;
   transition:
@@ -117,6 +117,27 @@ a {
     border-color 0.18s var(--ease),
     color 0.18s var(--ease),
     transform 0.18s var(--ease);
+}
+
+/* Размеры из макета: Button_Link/Normal 18/24, Medium 16/20, Small 14/16. */
+.btn--normal {
+  font-size: var(--ds-text-body-1);
+}
+
+.btn--medium {
+  min-height: 44px;
+  padding: 10px 20px;
+  font-size: var(--ds-text-body-2);
+}
+
+.btn--small {
+  min-height: 36px;
+  padding: 8px 14px;
+  font-size: var(--ds-text-body-3);
+}
+
+.btn--block {
+  width: 100%;
 }
 
 .btn:hover {
@@ -130,7 +151,8 @@ a {
 }
 
 .btn--primary:hover {
-  background: color-mix(in srgb, var(--accent-action) 86%, var(--text-primary));
+  background: var(--accent-action-hover, var(--accent-action));
+  border-color: var(--accent-action-hover, var(--accent-action));
 }
 
 .btn--ghost {
@@ -142,6 +164,21 @@ a {
 .btn--ghost:hover {
   border-color: var(--accent-action);
   color: var(--accent-action);
+}
+
+.btn--link {
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--accent-action);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.btn--link:hover {
+  color: var(--accent-action-hover, var(--accent-action));
+  transform: none;
 }
 
 .card {

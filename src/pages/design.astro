@@ -1,0 +1,476 @@
+---
+/**
+ * /design — витрина дизайн-системы «Наследие DS».
+ *
+ * Внутренний стенд (noindex): показывает токены, которые пришли из макета
+ * Figma, и атомы, собранные по ним. Источник данных — src/data/design-system.mjs,
+ * поэтому страница не может разойтись с палитрой `brand` в tokens.css:
+ * расхождение ловит тест tools/design-system.test.mjs.
+ */
+import Base from '../layouts/Base.astro';
+import Badge from '../components/ui/Badge.astro';
+import BrandLockup from '../components/ui/BrandLockup.astro';
+import Button from '../components/ui/Button.astro';
+import Field from '../components/ui/Field.astro';
+import Heading from '../components/ui/Heading.astro';
+import Icon from '../components/ui/Icon.astro';
+import Logo from '../components/ui/Logo.astro';
+import Select from '../components/ui/Select.astro';
+import Text from '../components/ui/Text.astro';
+import {
+  BRAND_PALETTE,
+  DS_BUTTON_TEXT,
+  DS_COLORS,
+  DS_FIELD_TEXT,
+  DS_FONTS,
+  DS_META,
+  DS_RADIUS,
+  DS_SCALES,
+  DS_SHADOWS,
+  DS_SPACE,
+  DS_TYPE_SCALE,
+} from '../data/design-system.mjs';
+import { withBase } from '../lib/site.mjs';
+
+const colorGroups = Object.entries(DS_COLORS);
+const scales = Object.entries(DS_SCALES);
+const ICONS = ['check', 'close', 'search', 'mail', 'phone', 'map-pin', 'arrow-right'];
+const TONES = ['primary', 'success', 'warning', 'danger', 'neutral'];
+const topTopics = ['Чек-лист проверки ОКН', 'Расчёт стоимости ПСД', 'Консультация по объекту'];
+---
+
+<Base
+  title="Дизайн-система «Наследие DS» — внутренний стенд"
+  description="Токены и атомы из макета Figma: палитра, типографика, тени, поля, кнопки. Внутренняя страница, не для индексации."
+  canonicalPath="/design/"
+  noindex
+>
+  <section class="section">
+    <div class="wrap ds">
+      <p class="ds__back"><a href={withBase('/')}>← На главную</a></p>
+      <span class="kicker">Внутренний стенд</span>
+      <h1 class="section-title">Наследие DS</h1>
+      <p class="lead">
+        Дизайн-система из макета Figma: {DS_META.colors} цветов, шкала типографики
+        Desktop/Mobile, тени, сетка и {DS_META.components === 0 ? 'атомы, собранные в проекте' : 'компоненты'}.
+        Источник — {DS_META.source}.
+      </p>
+
+      <section class="ds__block" aria-labelledby="ds-logo">
+        <Heading level={2} as="h2" id="ds-logo">Логотип</Heading>
+        <p class="ds__note">
+          Векторизован из растрового исходника (traced SVG): один контур на цвет,
+          заливка — <code>currentColor</code>, поэтому знак следует за палитрой.
+        </p>
+        <div class="ds__row ds__row--marks">
+          <div class="ds__mark"><Logo size={72} title="Знак «Лаборатория Наследие»" /><span>72 px</span></div>
+          <div class="ds__mark"><Logo size={40} /><span>40 px</span></div>
+          <div class="ds__mark"><Logo size={24} /><span>24 px</span></div>
+          <div class="ds__mark ds__mark--lockup"><BrandLockup size={40} /></div>
+          <div class="ds__mark ds__mark--inverse"><BrandLockup size={40} /></div>
+        </div>
+      </section>
+
+      <section class="ds__block" aria-labelledby="ds-colors">
+        <Heading level={2} as="h2" id="ds-colors">Палитра</Heading>
+        <p class="ds__note">
+          Пять смысловых групп по шесть ступеней. Основная палитра сайта — <b>{BRAND_PALETTE.name}</b>:
+          акцент <code>{BRAND_PALETTE.vars['--accent-action']}</code>, фон <code>{BRAND_PALETTE.vars['--bg-base']}</code>.
+        </p>
+        {colorGroups.map(([group, tones]) => (
+          <div class="ds__group">
+            <h3 class="ds__group-title">{group}</h3>
+            <ul class="ds__swatches">
+              {Object.entries(tones).map(([name, hex]) => (
+                <li class="ds__swatch">
+                  <span class="ds__chip" style={`background:${hex}`} aria-hidden="true"></span>
+                  <b>{name}</b>
+                  <code>{hex}</code>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+
+        {scales.map(([name, steps]) => (
+          <div class="ds__group">
+            <h3 class="ds__group-title">{name}</h3>
+            <ul class="ds__scale">
+              {Object.entries(steps).map(([step, hex]) => (
+                <li style={`background:${hex}`} title={`${step}: ${hex}`}>
+                  <span>{step}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </section>
+
+      <section class="ds__block" aria-labelledby="ds-type">
+        <Heading level={2} as="h2" id="ds-type">Типографика</Heading>
+        <p class="ds__note">
+          H1 — {DS_FONTS.display.family} (только он), остальное — {DS_FONTS.text.family}.
+          В скобках — мобильный кегль.
+        </p>
+        <ul class="ds__type">
+          {DS_TYPE_SCALE.map((row) => (
+            <li class="ds__type-row">
+              <span class="ds__type-tag">{row.id}</span>
+              <span
+                class="ds__type-sample"
+                style={`font-family:${row.desktop.family === 'display'
+                  ? 'var(--font-display)'
+                  : 'var(--font-body)'};font-size:${row.desktop.size}px;line-height:${row.desktop.lineHeight}px;font-weight:${row.desktop.weight}`}
+              >
+                Наследие
+              </span>
+              <span class="ds__type-meta">
+                {row.desktop.size}/{row.desktop.lineHeight} · mobile {row.mobile.size}/{row.mobile.lineHeight}
+              </span>
+            </li>
+          ))}
+        </ul>
+        <div class="ds__row">
+          <Badge tone="neutral" mono>Button {DS_BUTTON_TEXT.normal.size}/{DS_BUTTON_TEXT.normal.lineHeight}</Badge>
+          <Badge tone="neutral" mono>Medium {DS_BUTTON_TEXT.medium.size}/{DS_BUTTON_TEXT.medium.lineHeight}</Badge>
+          <Badge tone="neutral" mono>Small {DS_BUTTON_TEXT.small.size}/{DS_BUTTON_TEXT.small.lineHeight}</Badge>
+          <Badge tone="neutral" mono>Field {DS_FIELD_TEXT.primary.size}/{DS_FIELD_TEXT.primary.lineHeight}</Badge>
+        </div>
+      </section>
+
+      <section class="ds__block" aria-labelledby="ds-buttons">
+        <Heading level={2} as="h2" id="ds-buttons">Кнопки</Heading>
+        <div class="ds__stack">
+          <div class="ds__row">
+            <Button>Primary</Button>
+            <Button variant="ghost">Ghost</Button>
+            <Button variant="link">Link</Button>
+          </div>
+          <div class="ds__row">
+            <Button size="normal">Normal 18/24</Button>
+            <Button size="medium">Medium 16/20</Button>
+            <Button size="small">Small 14/16</Button>
+          </div>
+          <div class="ds__row ds__row--wide">
+            <Button block>Block</Button>
+          </div>
+        </div>
+      </section>
+
+      <section class="ds__block" aria-labelledby="ds-fields">
+        <Heading level={2} as="h2" id="ds-fields">Поля</Heading>
+        <div class="ds__form">
+          <Field id="ds-name" label="Имя" hint="Как к вам обращаться" placeholder="Анна" required />
+          <Field
+            id="ds-email"
+            label="Email"
+            type="email"
+            error="Похоже, в адресе опечатка"
+            placeholder="anna@example.ru"
+          />
+          <Select id="ds-topic" label="Что нужно" options={topTopics} />
+        </div>
+      </section>
+
+      <section class="ds__block" aria-labelledby="ds-badges">
+        <Heading level={2} as="h2" id="ds-badges">Метки</Heading>
+        <div class="ds__row">
+          {TONES.map((tone) => <Badge tone={tone}>{tone}</Badge>)}
+        </div>
+      </section>
+
+      <section class="ds__block" aria-labelledby="ds-icons">
+        <Heading level={2} as="h2" id="ds-icons">Иконки</Heading>
+        <p class="ds__note">Глифы 24 из раздела «User Interface»: обводка 1.5, цвет — currentColor.</p>
+        <ul class="ds__icons">
+          {ICONS.map((name) => (
+            <li>
+              <Icon name={name} />
+              <code>{name}</code>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="ds__block" aria-labelledby="ds-metrics">
+        <Heading level={2} as="h2" id="ds-metrics">Тени, радиусы, отступы</Heading>
+        <div class="ds__metrics">
+          <div>
+            <h3 class="ds__group-title">Тени</h3>
+            <ul class="ds__shadows">
+              {Object.entries(DS_SHADOWS).map(([key, shadow]) => (
+                <li style={`box-shadow:${shadow.css}`}>{key}</li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h3 class="ds__group-title">Радиусы</h3>
+            <ul class="ds__row">
+              {Object.entries(DS_RADIUS).map(([key, px]) => (
+                <li class="ds__radius" style={`border-radius:${Math.min(px, 24)}px`}>
+                  {key} · {px}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h3 class="ds__group-title">Отступы (модуль {DS_SPACE.base} px)</h3>
+            <ul class="ds__space">
+              {Object.entries(DS_SPACE.steps).map(([step, px]) => (
+                <li>
+                  <span style={`width:${px}px`}></span>
+                  <code>{step} · {px}px</code>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+        <p class="ds__note">
+          Извлечено из {DS_META.source}: kiwi v{DS_META.kiwiVersion}, {DS_META.nodes} узлов,
+          компонентов в макете — {DS_META.components}. Пересобрать: <code>node tools/fig/extract.mjs</code>.
+        </p>
+      </section>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .ds {
+    display: grid;
+    gap: clamp(28px, 4vw, 44px);
+  }
+
+  .ds__back {
+    margin-bottom: 4px;
+    font-size: 0.85rem;
+  }
+
+  .ds__block {
+    display: grid;
+    gap: 14px;
+    padding-top: clamp(20px, 3vw, 28px);
+    border-top: 1px solid var(--geo-stroke);
+  }
+
+  .ds__note {
+    max-width: 72ch;
+    color: var(--text-muted);
+    font-size: 0.88rem;
+  }
+
+  .ds__note code,
+  .ds__swatch code,
+  .ds__icons code,
+  .ds__space code {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+
+  .ds__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .ds__row--wide {
+    max-width: 420px;
+  }
+
+  .ds__stack {
+    display: grid;
+    gap: 12px;
+  }
+
+  /* --- Логотип --- */
+  .ds__row--marks {
+    align-items: flex-end;
+    gap: 24px;
+  }
+
+  .ds__mark {
+    display: grid;
+    justify-items: center;
+    gap: 6px;
+    padding: 14px 18px;
+    border: 1px solid var(--geo-stroke);
+    border-radius: var(--ds-radius-lg);
+    background: var(--bg-surface);
+    color: var(--accent-action);
+    font-size: 0.72rem;
+    color: var(--text-muted);
+  }
+
+  .ds__mark--lockup,
+  .ds__mark--inverse {
+    color: var(--text-primary);
+  }
+
+  .ds__mark--inverse {
+    background: var(--accent-action);
+    border-color: var(--accent-action);
+    color: var(--accent-contrast);
+  }
+
+  .ds__mark--inverse :global(.lockup__name) {
+    color: var(--accent-contrast);
+  }
+
+  .ds__mark--inverse :global(.lockup__tag) {
+    color: color-mix(in srgb, var(--accent-contrast) 78%, transparent);
+  }
+
+  .ds__mark--inverse :global(.lockup__mark) {
+    color: var(--accent-contrast);
+  }
+
+  /* --- Палитра --- */
+  .ds__group-title {
+    margin: 0 0 8px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .ds__swatches {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+    gap: 10px;
+  }
+
+  .ds__swatch {
+    display: grid;
+    gap: 2px;
+    font-size: 0.78rem;
+  }
+
+  .ds__chip {
+    height: 44px;
+    margin-bottom: 6px;
+    border: 1px solid var(--geo-stroke);
+    border-radius: var(--ds-radius-md);
+  }
+
+  .ds__scale {
+    display: grid;
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    overflow: hidden;
+    border: 1px solid var(--geo-stroke);
+    border-radius: var(--ds-radius-md);
+  }
+
+  .ds__scale li {
+    display: grid;
+    place-items: end center;
+    height: 46px;
+    padding-bottom: 4px;
+    font-size: 0.66rem;
+    color: var(--text-primary);
+  }
+
+  /* --- Типографика --- */
+  .ds__type {
+    display: grid;
+    gap: 10px;
+  }
+
+  .ds__type-row {
+    display: grid;
+    grid-template-columns: 72px minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed var(--geo-stroke);
+  }
+
+  .ds__type-tag {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .ds__type-sample {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .ds__type-meta {
+    font-size: 0.74rem;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* --- Формы, иконки, метрики --- */
+  .ds__form {
+    display: grid;
+    gap: 16px;
+    max-width: 460px;
+  }
+
+  .ds__icons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .ds__icons li {
+    display: grid;
+    justify-items: center;
+    gap: 4px;
+    min-width: 78px;
+    padding: 12px 8px;
+    border: 1px solid var(--geo-stroke);
+    border-radius: var(--ds-radius-md);
+    background: var(--bg-surface);
+    color: var(--accent-action);
+  }
+
+  .ds__metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+  }
+
+  .ds__shadows {
+    display: grid;
+    gap: 12px;
+  }
+
+  .ds__shadows li {
+    padding: 12px;
+    border-radius: var(--ds-radius-md);
+    background: var(--bg-surface);
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+
+  .ds__radius {
+    padding: 10px 12px;
+    border: 1px solid var(--geo-stroke);
+    background: var(--bg-surface);
+    font-size: 0.72rem;
+    color: var(--text-muted);
+  }
+
+  .ds__space {
+    display: grid;
+    gap: 6px;
+  }
+
+  .ds__space li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .ds__space span {
+    height: 10px;
+    border-radius: 2px;
+    background: var(--accent-secondary);
+  }
+</style>

@@ -1,0 +1,147 @@
+---
+/**
+ * Field — молекула поля формы: подпись + контрол + подсказка/ошибка.
+ *
+ * Размеры текста взяты из макета (Fields/Text 1 — 16/24, Fields/Text 2 — 14/16).
+ * `aria-describedby` связывает контрол с подсказкой и ошибкой, поэтому
+ * валидация формы остаётся доступной для скринридеров.
+ */
+interface Props {
+  id: string;
+  label: string;
+  name?: string;
+  type?: 'text' | 'email' | 'tel' | 'url';
+  hint?: string;
+  error?: string;
+  placeholder?: string;
+  autocomplete?: string;
+  inputmode?: 'text' | 'email' | 'tel' | 'numeric' | 'url';
+  required?: boolean;
+  /** Многострочное поле вместо input. */
+  textarea?: boolean;
+  rows?: number;
+  class?: string;
+}
+
+const {
+  id,
+  label,
+  name = id,
+  type = 'text',
+  hint,
+  error,
+  placeholder,
+  autocomplete,
+  inputmode,
+  required = false,
+  textarea = false,
+  rows = 4,
+  class: className = '',
+} = Astro.props;
+
+const hintId = hint ? `${id}-hint` : undefined;
+const errorId = error ? `${id}-error` : undefined;
+const describedBy = [errorId, hintId].filter(Boolean).join(' ') || undefined;
+
+const controlClass = ['field__control', error ? 'field__control--invalid' : null].filter(Boolean).join(' ');
+---
+
+<div class={['field', className].filter(Boolean).join(' ')}>
+  <label class="field__label" for={id}>
+    {label}
+    {required && <span class="field__required" aria-hidden="true">*</span>}
+  </label>
+
+  {
+    textarea ? (
+      <textarea
+        class={controlClass}
+        id={id}
+        name={name}
+        rows={rows}
+        placeholder={placeholder}
+        required={required}
+        aria-invalid={error ? 'true' : undefined}
+        aria-describedby={describedBy}
+      />
+    ) : (
+      <input
+        class={controlClass}
+        id={id}
+        name={name}
+        type={type}
+        placeholder={placeholder}
+        autocomplete={autocomplete}
+        inputmode={inputmode}
+        required={required}
+        aria-invalid={error ? 'true' : undefined}
+        aria-describedby={describedBy}
+      />
+    )
+  }
+
+  {hint && <p class="field__hint" id={hintId}>{hint}</p>}
+  {error && <p class="field__error" id={errorId}>{error}</p>}
+</div>
+
+<style>
+  .field {
+    display: grid;
+    gap: var(--ds-space-2);
+  }
+
+  .field__label {
+    font-size: var(--ds-text-body-3);
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: var(--text-primary);
+  }
+
+  .field__required {
+    margin-left: 2px;
+    color: var(--ds-danger-medium-red);
+  }
+
+  .field__control {
+    width: 100%;
+    min-height: var(--tap);
+    padding: 10px 12px;
+    border: 1px solid var(--geo-stroke);
+    border-radius: var(--ds-radius-md);
+    background: var(--bg-elevated);
+    color: var(--text-primary);
+    font-size: var(--ds-text-body-2);
+    line-height: 1.45;
+    transition:
+      border-color 0.18s var(--ease),
+      box-shadow 0.18s var(--ease);
+  }
+
+  .field__control::placeholder {
+    color: var(--text-subtle);
+  }
+
+  .field__control:focus-visible {
+    border-color: var(--accent-action);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-secondary) 28%, transparent);
+    outline: none;
+  }
+
+  .field__control--invalid {
+    border-color: var(--ds-danger-medium-red);
+  }
+
+  .field__hint,
+  .field__error {
+    font-size: var(--ds-text-body-3);
+    line-height: 1.45;
+  }
+
+  .field__hint {
+    color: var(--text-muted);
+  }
+
+  .field__error {
+    color: var(--ds-danger-dark-red);
+  }
+</style>

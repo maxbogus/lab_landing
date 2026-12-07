@@ -12,6 +12,8 @@
 - Leaflet 1.9.4, подключается динамическим `import()` при приближении к вьюпорту
 - Yarn 4.19 (Corepack), Node по `.nvmrc`
 - Тесты — встроенный `node --test`, без дополнительных зависимостей
+- Дизайн-система «Наследие DS» из Figma: токены `--ds-*`, атомы/молекулы в `src/components/ui/`
+- Шрифты Unbounded + Inter локально (`src/assets/fonts`, OFL), без внешнего CDN
 
 ## Структура
 
@@ -22,12 +24,21 @@ src/pages/privacy.astro      политика ПД (152-ФЗ)
 src/layouts/Base.astro       SEO/OG/JSON-LD, шапка, футер, reveal, палитра
 src/components/              Navigation, Hero, Services, HeritageMap, Geography,
                              Proof, People, Credentials, LeadForm, Contacts, MatrixControls
+src/components/ui/           атомы и молекулы DS: Logo, Button, Field, Select, Badge,
+                             Icon, Heading, Text, BrandLockup, ButtonRow
+src/pages/design.astro       витрина дизайн-системы (noindex)
 src/lib/geo.mjs              parse/validate, stage, clusterObjects, silhouetteToSvg
 src/lib/site.mjs             SITE (бренд/юрлицо/лицензия/контакты) + withBase()
 src/data/russia.geojson      контур РФ + 12 объектов со stage
 src/data/palettes.mjs        палитры, механики, STATUS_LABELS, STAGE_LABELS
-src/styles/                  tokens.css (палитры), base.css (раскладка), leaflet-subset.css
-tools/                       build-russia-geojson.py, check-geojson.mjs, geo.test.mjs
+src/data/design-system.mjs   цвета/типографика/тени DS + BRAND_PALETTE (основная палитра)
+src/styles/                  fonts.css, tokens.css (палитры + --ds-*), base.css, leaflet-subset.css
+src/assets/fonts/            Unbounded + Inter (woff2, кириллица/латиница) + LICENSES.md
+public/                      favicon.svg, apple-touch-icon.png, og-image.png
+tools/                       build-russia-geojson.py, check-geojson.mjs, geo.test.mjs,
+                             design-system.test.mjs
+tools/fig/                   extract.mjs — разбор .fig без зависимостей + артефакты
+tools/brand/                 конвейер логотипа: маска → potrace → SVG-путь, иконки, OG
 ```
 
 ## Команды
@@ -39,7 +50,10 @@ yarn build
 yarn preview
 node tools/check-geojson.mjs   # геоданные: stage, границы, счётчики
 yarn test                      # node --test tools/*.test.mjs
-yarn check                     # geojson + тесты (локальный CI-гейт)
+yarn check                     # geojson + тесты (включая дизайн-систему)
+node tools/fig/extract.mjs     # макет .fig → tools/fig/design-tokens.json (нужен import/)
+python3 tools/brand/build-assets.py   # маска логотипа + apple-touch-icon + og-image
+node tools/brand/trace.mjs      # маска → SVG-путь (potrace ставится вне проекта)
 python3 tools/build-russia-geojson.py   # пересборка контура (осторожно: список объектов внутри)
 ```
 
@@ -56,7 +70,17 @@ python3 tools/build-russia-geojson.py   # пересборка контура (�
 ## Конвенции
 
 - Внутренние ссылки — только через `withBase()` (GitHub Pages project-site).
-- Палитра и `localStorage` — только на `/lab`; главная всегда `material`.
+- Палитра и `localStorage` — только на `/lab`; главная всегда `brand` («Наследие DS»),
+  `material` / `modern` / `digital` — альтернативы на стенде.
+- Цвета, кегли, отступы, радиусы и тени — только токены (`--ds-*`, семантика из
+  `tokens.css`). Литеральные hex в компонентах не пишем.
+- Новые UI-элементы начинаются с атомов `src/components/ui/`; атом рендерит готовые
+  классы (`.btn*`, `.field*`), поэтому `base.css` остаётся совместимым слоем.
+- Класс, переданный атому через props, живёт в области видимости родителя — стили
+  такого класса пишем через `:global(.class)`, иначе Astro-scope его не достанет.
+- Логотип — inline-SVG с `currentColor`; PNG/SVG-файл вместо атома не подставляем.
+- Шрифты — только через `@font-face` из `src/assets/fonts` (Vite сам переписывает путь
+  под `base`); ссылки на CDN не добавляем.
 - Попапы карты собираются через `textContent`, без `innerHTML` с данными.
 - Reveal-анимации включаются классом `.js`; без JS контент виден.
 - Новые зависимости не добавляем без необходимости.
@@ -70,6 +94,13 @@ python3 tools/build-russia-geojson.py   # пересборка контура (�
 - `src/data/russia.geojson` — однострочный; править скриптом, не вручную.
 - Повторный запуск генератора затирает ручные правки geojson (но не `stage`, он в генераторе).
 - Лицензия/СРО/КОНТАКТЫ — демо-значения. Перед публикацией сверить с реестрами и заказчиком.
+- `import/` (исходный `.fig` ~10 МБ и JPG) в `.gitignore`: в репозитории только артефакты
+  `tools/fig/` и результат конвейера `tools/brand/`.
+- `.fig` — это ZIP (`canvas.fig` + kiwi-схема raw-deflate + данные zstd). В декодере
+  `varuint64` дочитывает байт при переполнении сдвига — иначе поток разъезжается.
+- `apple-touch-icon.png` и `og-image.png` — растровые артефакты: пересобирать скриптом,
+  руками не править (иначе разойдутся с логотипом).
+- `og:image` собирается как абсолютный URL только при заданном `site` (CI).
 
 ## Что ждёт данных от заказчика
 

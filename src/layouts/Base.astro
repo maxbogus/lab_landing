@@ -18,6 +18,8 @@ interface Props {
   palette?: 'brand' | 'material' | 'modern' | 'digital';
   persistPalette?: boolean;
   canonicalPath?: string;
+  /** Внутренние стенды (/design) не должны попадать в индекс. */
+  noindex?: boolean;
 }
 
 const {
@@ -26,6 +28,7 @@ const {
   palette = 'brand',
   persistPalette = false,
   canonicalPath = '/',
+  noindex = false,
 } = Astro.props;
 
 const canonical = Astro.site ? new URL(withBase(canonicalPath), Astro.site).href : null;
@@ -73,7 +76,7 @@ const orgSchema = {
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#faf9f8" />
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow'} />
     {canonical && <link rel="canonical" href={canonical} />}
 
     <!-- Иконки бренда: знак из дизайн-системы (traced SVG + iOS-растр). -->
@@ -131,6 +134,7 @@ const orgSchema = {
           <nav class="site-footer__links" aria-label="Служебные ссылки">
             <a href={withBase('/privacy/')}>Политика обработки ПД</a>
             <a href={withBase('/lab/')}>Лаборатория визуализаций</a>
+            <a href={withBase('/design/')}>Дизайн-система</a>
           </nav>
           <a
             class="site-footer__credit"

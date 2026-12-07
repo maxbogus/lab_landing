@@ -1,0 +1,78 @@
+---
+/**
+ * Select — атом выпадающего списка (раздел «Select controls» дизайн-системы).
+ * Нативный <select> с кастомной стрелкой: клавиатура и мобильные пикеры
+ * работают без JS, поэтому форма остаётся доступной.
+ */
+interface Props {
+  id: string;
+  label: string;
+  name?: string;
+  options: string[];
+  value?: string;
+  required?: boolean;
+  class?: string;
+}
+
+const { id, label, name = id, options, value, required = false, class: className = '' } = Astro.props;
+---
+
+<div class={['select', className].filter(Boolean).join(' ')}>
+  <label class="select__label" for={id}>{label}</label>
+  <div class="select__control">
+    <select id={id} name={name} required={required}>
+      {options.map((option) => <option value={option} selected={option === value}>{option}</option>)}
+    </select>
+    <span class="select__arrow" aria-hidden="true"></span>
+  </div>
+</div>
+
+<style>
+  .select {
+    display: grid;
+    gap: var(--ds-space-2);
+  }
+
+  .select__label {
+    font-size: var(--ds-text-body-3);
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: var(--text-primary);
+  }
+
+  .select__control {
+    position: relative;
+  }
+
+  .select__control select {
+    width: 100%;
+    min-height: var(--tap);
+    padding: 10px 36px 10px 12px;
+    border: 1px solid var(--geo-stroke);
+    border-radius: var(--ds-radius-md);
+    background: var(--bg-elevated);
+    color: var(--text-primary);
+    font-size: var(--ds-text-body-2);
+    appearance: none;
+    cursor: pointer;
+  }
+
+  .select__control select:focus-visible {
+    border-color: var(--accent-action);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-secondary) 28%, transparent);
+    outline: none;
+  }
+
+  .select__arrow {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    width: 8px;
+    height: 8px;
+    margin-top: -6px;
+    border-right: 2px solid var(--text-muted);
+    border-bottom: 2px solid var(--text-muted);
+    transform: rotate(45deg);
+    pointer-events: none;
+  }
+</style>
