@@ -1,18 +1,21 @@
 ---
 /**
  * Каркас страницы: мета/OG/JSON-LD, липкая шапка, футер с реквизитами.
- * Палитра по умолчанию — «Материальная память»; переключение и сохранение
+ * Палитра по умолчанию — «Наследие DS» (brand); переключение и сохранение
  * доступны только там, где явно передан persistPalette (страница /lab).
  */
+import '../styles/fonts.css';
 import '../styles/tokens.css';
 import '../styles/base.css';
 import Navigation from '../components/Navigation.astro';
 import { SITE, withBase } from '../lib/site.mjs';
+import unboundedCyrillic from '../assets/fonts/unbounded-cyrillic-400.woff2?url';
+import unboundedLatin from '../assets/fonts/unbounded-latin-400.woff2?url';
 
 interface Props {
   title?: string;
   description?: string;
-  palette?: 'material' | 'modern' | 'digital';
+  palette?: 'brand' | 'material' | 'modern' | 'digital';
   persistPalette?: boolean;
   canonicalPath?: string;
 }
@@ -20,12 +23,13 @@ interface Props {
 const {
   title = `${SITE.brand} — приспособление объектов культурного наследия под ключ`,
   description = 'Обследование, концепция, ПСД и авторский надзор по сохранению объектов культурного наследия. Лицензия Минкультуры, ГИП и ГАП в одном лице.',
-  palette = 'material',
+  palette = 'brand',
   persistPalette = false,
   canonicalPath = '/',
 } = Astro.props;
 
 const canonical = Astro.site ? new URL(withBase(canonicalPath), Astro.site).href : null;
+const ogImage = Astro.site ? new URL(withBase('/og-image.png'), Astro.site).href : withBase('/og-image.png');
 const year = new Date().getFullYear();
 
 const orgSchema = {
@@ -68,21 +72,31 @@ const orgSchema = {
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#f4f1ea" />
+    <meta name="theme-color" content="#faf9f8" />
     <meta name="robots" content="index, follow" />
     {canonical && <link rel="canonical" href={canonical} />}
+
+    <!-- Иконки бренда: знак из дизайн-системы (traced SVG + iOS-растр). -->
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+    <link rel="apple-touch-icon" href={withBase('/apple-touch-icon.png')} />
+
+    <!-- H1 набран Unbounded: предзагружаем оба сабсета, чтобы не ждать LCP. -->
+    <link rel="preload" as="font" type="font/woff2" href={unboundedCyrillic} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={unboundedLatin} crossorigin />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={SITE.brand} />
     <meta property="og:locale" content="ru_RU" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     {canonical && <meta property="og:url" content={canonical} />}
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23A63C3C'/><path d='M16 5l9 7v15H7V12z' fill='none' stroke='%23F4F1EA' stroke-width='2.5'/></svg>" />
+    <meta name="twitter:image" content={ogImage} />
 
     {persistPalette && (
       <script is:inline>

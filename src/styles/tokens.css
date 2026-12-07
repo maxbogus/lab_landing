@@ -2,17 +2,44 @@
    «Лаборатория Наследие» — дизайн-токены и оси матрицы.
    Ось Y (палитры) переключается ТОЛЬКО подменой значений :root-переменных
    через атрибут data-palette. Перерисовка мгновенная, без JS-рекомпозиции.
+   Примитивы дизайн-системы (--ds-*) — в конце файла.
    ========================================================================= */
 
-/* --- 1. Материальная память (дефолт): академичность, фундаментальность --- */
+/* --- 0. Наследие DS (brand): основная палитра из макета ------------------ */
 :root,
+:root[data-palette='brand'] {
+  --bg-base: #faf9f8;          /* тёплый камень из Foundation/Warm grey 50 */
+  --bg-surface: #ffffff;
+  --bg-elevated: #ffffff;
+  --text-primary: #212121;     /* Neutral/Black */
+  --text-muted: #5b5953;       /* Warm grey 800: AA 6.5:1 на bg-base */
+  --text-subtle: #79766f;      /* Warm grey 700: только декор */
+  --accent-action: #0663c7;    /* Primary/Navy */
+  --accent-action-hover: #0053ad; /* Primary/D_Blue */
+  --accent-secondary: #4196f0; /* Primary/Azure */
+  --geo-fill: #f4f6fa;         /* Foundation/Blue 50 */
+  --geo-stroke: #cdd4e6;       /* Foundation/Blue 200 */
+  --map-grid: rgba(33, 33, 33, 0.08);
+  --marker-concept: #e48900;   /* Warning/D_Yellow */
+  --marker-okn-regional: #0663c7;
+  --marker-okn-federal: #212121;
+  /* Группы легенды: реализовано / в работе */
+  --marker-done: #009262;      /* Success/M_Green */
+  --marker-active: #ffa826;    /* Warning/Lemon */
+  --accent-contrast: #ffffff;
+  --shadow-sheet: 0 -12px 48px rgba(33, 33, 33, 0.22);
+}
+
+/* --- 1. Материальная память: академичность, фундаментальность --- */
 :root[data-palette='material'] {
   --bg-base: #f4f1ea;          /* теплый камень */
   --bg-surface: #fbfaf6;
   --bg-elevated: #ffffff;
   --text-primary: #2c2c2c;     /* графит */
   --text-muted: #7a736a;
+  --text-subtle: #948c81;
   --accent-action: #a63c3c;    /* терракота: кнопки, активные маркеры */
+  --accent-action-hover: #8e3232;
   --accent-secondary: #d4af37; /* приглушенное золото: статусы «Реализовано» */
   --geo-fill: #e7e1d3;
   --geo-stroke: #b9af9a;
@@ -34,7 +61,9 @@
   --bg-elevated: #2a2f34;
   --text-primary: #e8e6e1;     /* мраморная крошка */
   --text-muted: #9aa0a3;
+  --text-subtle: #b6bcbf;
   --accent-action: #4a6c6f;    /* окисленная медь */
+  --accent-action-hover: #3d5a5c;
   --accent-secondary: #c8b273; /* латунь */
   --geo-fill: #262b30;
   --geo-stroke: #3d464c;
@@ -55,7 +84,9 @@
   --bg-elevated: #ffffff;
   --text-primary: #0f172a;     /* чернильно-синий */
   --text-muted: #64748b;
+  --text-subtle: #94a3b8;
   --accent-action: #0d9488;    /* лазерный бирюзовый */
+  --accent-action-hover: #0b7c72;
   --accent-secondary: #f59e0b; /* янтарь */
   --geo-fill: #edf1f2;
   --geo-stroke: #cbd5e1;
@@ -71,7 +102,8 @@
 
 :root {
   /* Прочие токены (не зависят от палитры) */
-  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-display: 'Unbounded', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --container: 1120px;
   --header-h: 64px;
   --radius-s: 6px;
@@ -80,6 +112,101 @@
   --tap: 44px;                 /* зона касания, mobile-first */
   --safe-bottom: env(safe-area-inset-bottom, 0px);
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* =========================================================================
+   Примитивы «Наследие DS» (из Figma: tools/fig/design-tokens.json).
+   Используются атомами из src/components/ui и витриной /design.
+   ========================================================================= */
+:root {
+  /* --- Нейтральная шкала --- */
+  --ds-neutral-black: #212121;
+  --ds-neutral-dark-grey: #656564;
+  --ds-neutral-grey: #868685;
+  --ds-neutral-light-grey: #a8a8a7;
+  --ds-neutral-grey-blue: #b3b3b2;
+  --ds-neutral-silver: #cacac8;
+  --ds-neutral-white: #e0e0de;
+
+  /* --- Primary --- */
+  --ds-primary-dark-blue: #0053ad;
+  --ds-primary-navy: #0663c7;
+  --ds-primary-medium-blue: #0671e0;
+  --ds-primary-azure: #4196f0;
+  --ds-primary-sky: #dbedff;
+  --ds-primary-light-blue: #eef5fc;
+
+  /* --- Success --- */
+  --ds-success-dark-green: #115b43;
+  --ds-success-forest: #1b6e53;
+  --ds-success-medium-green: #009262;
+  --ds-success-herbal: #32c997;
+  --ds-success-mint: #84dfc1;
+  --ds-success-light-green: #f1fbf8;
+
+  /* --- Warning --- */
+  --ds-warning-dark-yellow: #e48900;
+  --ds-warning-lemon: #ffa826;
+  --ds-warning-medium-yellow: #ffb240;
+  --ds-warning-straw: #ffc670;
+  --ds-warning-sand: #ffd596;
+  --ds-warning-light-yellow: #fff8ec;
+
+  /* --- Danger --- */
+  --ds-danger-dark-red: #c33025;
+  --ds-danger-scarlet: #e01507;
+  --ds-danger-medium-red: #e02b1d;
+  --ds-danger-raspberry: #ff5a4f;
+  --ds-danger-rubicund: #f0857d;
+  --ds-danger-light-red: #fff1f0;
+
+  /* --- Foundation: тёплая сетка фонов и бордеров --- */
+  --ds-grey-50: #faf9f8;
+  --ds-grey-100: #f7f6f5;
+  --ds-grey-200: #efede9;
+  --ds-grey-300: #d6d3cb;
+  --ds-grey-400: #c0bcb3;
+  --ds-grey-800: #5b5953;
+  --ds-blue-50: #f4f6fa;
+  --ds-blue-200: #cdd4e6;
+
+  /* --- Типографика: desktop-кегли, мобильные — через clamp() --- */
+  --ds-text-h1: clamp(1.75rem, 1.2rem + 2.6vw, 4rem);      /* 28 → 64 */
+  --ds-text-h2: clamp(1.25rem, 1rem + 1.4vw, 2.25rem);     /* 20 → 36 */
+  --ds-text-h3: clamp(1.125rem, 1rem + 0.9vw, 1.75rem);    /* 18 → 28 */
+  --ds-text-h4: clamp(1rem, 0.95rem + 0.4vw, 1.25rem);     /* 16 → 20 */
+  --ds-text-body-1: clamp(1rem, 0.95rem + 0.35vw, 1.125rem); /* 16 → 18 */
+  --ds-text-body-2: clamp(0.875rem, 0.85rem + 0.2vw, 1rem);  /* 14 → 16 */
+  --ds-text-body-3: clamp(0.75rem, 0.72rem + 0.15vw, 0.875rem); /* 12 → 14 */
+  --ds-leading-tight: 1.15;
+  --ds-leading-heading: 1.22;
+  --ds-leading-body: 1.55;
+
+  /* --- Скругления --- */
+  --ds-radius-xs: 4px;
+  --ds-radius-sm: 5px;
+  --ds-radius-md: 7px;
+  --ds-radius-lg: 10px;
+  --ds-radius-xl: 12px;
+  --ds-radius-pill: 100px;
+
+  /* --- Шаг сетки (модуль 4 px) --- */
+  --ds-space-1: 4px;
+  --ds-space-2: 8px;
+  --ds-space-3: 12px;
+  --ds-space-4: 16px;
+  --ds-space-5: 24px;
+  --ds-space-6: 32px;
+  --ds-space-7: 48px;
+  --ds-space-8: 64px;
+
+  /* --- Тени --- */
+  --ds-shadow-sm: 0 2px 4px rgba(171, 190, 209, 0.6);
+  --ds-shadow-md: 0 4px 8px rgba(171, 190, 209, 0.4);
+  --ds-shadow-lg: 0 6px 12px rgba(171, 190, 209, 0.3);
+  --ds-shadow-xl: 0 8px 16px rgba(171, 190, 209, 0.4);
+  --ds-shadow-brand-soft: 0 1px 20px rgba(6, 99, 199, 0.08);
+  --ds-shadow-brand-strong: 2px 6px 27px rgba(6, 99, 199, 0.11);
 }
 
 /* Смена палитры — мгновенная, но цвета плавно догоняют (учёт RDM ниже) */

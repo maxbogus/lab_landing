@@ -5,6 +5,7 @@
  * на главной — обычные #hash без перезагрузки.
  */
 import { SITE, withBase } from '../lib/site.mjs';
+import Logo from './ui/Logo.astro';
 
 const NAV_ITEMS = [
   { label: 'Услуги', hash: '#services' },
@@ -26,7 +27,7 @@ const link = (hash) => (onHome ? hash : `${withBase('/')}${hash}`);
 <header class="site-header">
   <div class="wrap site-header__in">
     <a class="brand" href={withBase('/')} aria-label={`${SITE.brand} — на главную`}>
-      <span class="brand__mark" aria-hidden="true"></span>
+      <Logo class="brand__mark" size={32} />
       <span class="brand__text">
         <span class="brand__name">{SITE.brand}</span>
         <span class="brand__tag">проектирование ОКН</span>
@@ -127,11 +128,12 @@ const link = (hash) => (onHome ? hash : `${withBase('/')}${hash}`);
   }
 
   .brand__mark {
-    width: 14px;
-    height: 14px;
-    border-radius: 3px;
-    background: var(--accent-action);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-action) 22%, transparent);
+    color: var(--accent-action);
+    transition: color 0.2s var(--ease);
+  }
+
+  .brand:hover .brand__mark {
+    color: var(--accent-action-hover, var(--accent-action));
   }
 
   .brand__text {
