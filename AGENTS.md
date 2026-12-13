@@ -24,11 +24,13 @@ src/pages/privacy.astro      политика ПД (152-ФЗ)
 src/layouts/Base.astro       SEO/OG/JSON-LD, шапка, футер, reveal, палитра
 src/components/              Navigation, Hero, Services, HeritageMap, Geography,
                              Proof, People, Credentials, LicenceStatus, LeadForm,
-                             Contacts, MatrixControls
+                             Contacts, MatrixControls, PointCloudTimeline
 src/components/ui/           атомы и молекулы DS: Logo, Button, Field, Select, Badge,
                              Icon, Heading, Text, BrandLockup, ButtonRow
 src/pages/design.astro       витрина дизайн-системы (noindex)
 src/lib/geo.mjs              parse/validate, stage, clusterObjects, silhouetteToSvg
+src/lib/pointcloud.mjs       buildPointCloud из пикселей скана (mulberry32, chooseStep) — Фаза 1
+src/lib/cloud.mjs            parsePointCloud: LAS/LAZ → облако через laz-perf (WASM) — Фаза 2
 src/lib/site.mjs             SITE (юрлицо/реквизиты/лицензия/СРО/контакты),
                              companyAge(), licenceIsActive(), withBase()
 src/data/russia.geojson      контур РФ + 12 объектов со stage
@@ -36,10 +38,13 @@ src/data/palettes.mjs        палитры, механики, STATUS_LABELS, ST
 src/data/design-system.mjs   цвета/типографика/тени DS + BRAND_PALETTE (основная палитра)
 src/styles/                  fonts.css, tokens.css (палитры + --ds-*), base.css, leaflet-subset.css
 src/assets/fonts/            Unbounded + Inter (woff2, кириллица/латиница) + LICENSES.md
+src/assets/scan-novokirochny/ облако точек: обзор-1600/2000 + превью станций (WebP, <300 КБ)
 public/                      favicon.svg, apple-touch-icon.png, og-image.png
 tools/                       build-russia-geojson.py, check-geojson.mjs, geo.test.mjs,
                              design-system.test.mjs, site.test.mjs
 tools/fig/                   extract.mjs — разбор .fig без зависимостей + артефакты
+tools/scan/                  build-scan-assets.py (скан→WebP), fake-cloud-preview.mjs (превью облака),
+                             morph-frames.mjs (морфинг «старое→новое», P1-5)
 tools/brand/                 конвейер логотипа: маска → potrace → SVG-путь, иконки, OG
 ```
 
@@ -57,6 +62,9 @@ node tools/fig/extract.mjs     # макет .fig → tools/fig/design-tokens.jso
 python3 tools/brand/build-assets.py   # маска логотипа + apple-touch-icon + og-image
 node tools/brand/trace.mjs      # маска → SVG-путь (potrace ставится вне проекта)
 python3 tools/build-russia-geojson.py   # пересборка контура (осторожно: список объектов внутри)
+python3 tools/scan/build-scan-assets.py # скан FARO → src/assets/scan-novokirochny/ (+ contact sheet)
+node tools/scan/fake-cloud-preview.mjs  # превью облака точек (после сборки ассетов)
+node tools/scan/morph-frames.mjs       # анимация морфинга «старое→новое» (P1-5)
 ```
 
 ## Данные
@@ -94,6 +102,10 @@ python3 tools/build-russia-geojson.py   # пересборка контура (�
 - Контур РФ разорван антимеридианом: `countryLayer.getBounds()` даёт −180…180 (весь мир),
   поэтому кадр карты считается по объектам (`markers.getBounds()`), фолбэк — `mainlandBox()`.
 - `src/data/russia.geojson` — однострочный; править скриптом, не вручную.
+- Облако точек: реальные данные — LAS/LAZ (ReCap → E57 → децимация), декод в браузере через `laz-perf` (WASM, Apache-2.0), `src/lib/cloud.mjs` (`parsePointCloud`). GitHub Pages не даёт COOP/COEP → WASM только single-thread (laz-perf этого и не требует). Экспорт E57 — на Windows (ReCap) и это блокер Фазы 2; до него секция рисует скан из скриншота одним тоном, без «разлёта».
+- Папка скана «Новокирочный со сферами» (~4.9 ГБ) в `.gitignore`: в git — только
+  ассеты `src/assets/scan-novokirochny/` и артефакты `tools/scan/`. Исходник есть
+  только локально, поэтому `tools/scan/build-scan-assets.py` на CI не запускается.
 - Повторный запуск генератора затирает ручные правки geojson (но не `stage`, он в генераторе).
 - Лицензия/СРО/контакты — реальные с 07.12.2026. Статус лицензии меняется: единственный
   источник — `SITE.licence.status`, текст в компонентах статус не дублирует.

@@ -13,6 +13,7 @@
   },
   "dependencies": {
     "astro": "^5.0.0",
+    "laz-perf": "^0.0.7",
     "leaflet": "^1.9.4"
   },
   "devDependencies": {

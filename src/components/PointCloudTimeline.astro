@@ -1,0 +1,412 @@
+---
+/**
+ * PointCloudTimeline — облако точек из лазерного скана «Новокирочный».
+ *
+ * Прогрессивное улучшение:
+ *  1) по умолчанию (и без JS) виден статичный обзор скана — обычный <img>;
+ *  2) когда секция подходит к вьюпорту, из тех же пикселей собирается «облако»
+ *     (src/lib/pointcloud.mjs) и рисуется WebGL-сценой одним благородным тоном —
+ *     скульптурный рендер скана, без «разлёта» и неона. Вращается перетаскиванием
+ *     (мышь/палец) в пределах дуги ±~30°; отпустишь — через паузу вернётся в центр.
+ *
+ * Тяжёлый WebGL не грузится на первом экране: инициализация — по
+ * IntersectionObserver, поэтому картинка — не LCP. При ошибке/без WebGL
+ * остаётся статичный обмер.
+ */
+import overview from '../assets/scan-novokirochny/overview-1600.webp';
+
+interface Props {
+  /** Продающая секция или внутренний стенд (пока не различаются поведением). */
+  variant?: 'sales' | 'lab';
+}
+
+const { variant = 'sales' } = Astro.props;
+---
+
+<section class:list={['section', 'cloud']} id="scan" data-variant={variant}>
+  <div class="wrap">
+    <span class="kicker">3D-обследование</span>
+    <h2 class="section-title reveal">Обмеряем объект облаком точек — 8 станций, около 200 млн измерений</h2>
+    <p class="section-intro reveal">
+      Лазерный сканер сшивает станции «по сферам» в единую модель здания — точный
+      цифровой слепок объекта, с которого начинается проект приспособления.
+    </p>
+
+    <figure class="cloud__stage" data-cloud-stage>
+      <img
+        class="cloud__still"
+        src={overview.src}
+        width={overview.width}
+        height={overview.height}
+        alt="Облако точек: результат лазерного сканирования здания на Новокирочном переулке"
+        loading="lazy"
+        decoding="async"
+      />
+      <canvas class="cloud__canvas" data-cloud-canvas aria-hidden="true"></canvas>
+      <p class="cloud__meta" aria-hidden="true">8 станций · ~200 млн точек · сшивка по сферам</p>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .cloud__stage {
+    /* Тёмный «зал сканера»: точки светлые, поэтому панель не из светлой палитры
+       UI. Локальный токен, чтобы сцена и фон не расходились. */
+    --cloud-bg: #0e1116;
+    position: relative;
+    margin: clamp(24px, 4vw, 40px) 0 0;
+    border: 1px solid var(--geo-stroke);
+    border-radius: var(--radius-l);
+    overflow: hidden;
+    background: var(--cloud-bg);
+    isolation: isolate;
+    /* Вращение — горизонтальным жестом; вертикальный скролл на таче сохраняется. */
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .cloud__still {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .cloud__canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: none;
+    touch-action: pan-y;
+  }
+
+  .cloud__stage[data-live] .cloud__canvas {
+    display: block;
+  }
+
+  /* visibility, а не display: layout держится по картинке, кадр не «прыгает». */
+  .cloud__stage[data-live] .cloud__still {
+    visibility: hidden;
+  }
+
+  /* Курсор «схватить» — только когда сцена живая (WebGL), чтобы не обманывать
+     на статичном фолбэке без интерактива. */
+  .cloud__stage[data-live] {
+    cursor: grab;
+  }
+
+  .cloud__meta {
+    position: absolute;
+    top: clamp(10px, 2vw, 16px);
+    right: clamp(12px, 2vw, 20px);
+    margin: 0;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.7rem;
+    letter-spacing: 0.02em;
+    pointer-events: none;
+  }
+
+  @media (max-width: 640px) {
+    .cloud__meta {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  import { buildPointCloud, chooseStep } from '../lib/pointcloud.mjs';
+
+  const stage = document.querySelector('[data-cloud-stage]');
+  const canvas = stage?.querySelector('[data-cloud-canvas]');
+  const still = stage?.querySelector('.cloud__still');
+
+  const VERTEX = `
+    attribute vec3 aPos;
+    attribute float aShade;
+    uniform float uRotY;
+    uniform float uScale;
+    uniform float uSize;
+    varying float vShade;
+    varying float vDepth;
+    void main() {
+      float c = cos(uRotY);
+      float s = sin(uRotY);
+      vec3 r = vec3(aPos.x * c + aPos.z * s, aPos.y, -aPos.x * s + aPos.z * c);
+      vec2 xy = vec2(r.x, r.y) * uScale;
+      gl_Position = vec4(xy, r.z * 0.5, 1.0);
+      float depth = clamp(0.5 + r.z, 0.0, 1.0);
+      gl_PointSize = uSize * (0.6 + 0.8 * depth);
+      vShade = aShade;
+      vDepth = depth;
+    }
+  `;
+
+  const FRAGMENT = `
+    precision mediump float;
+    varying float vShade;
+    varying float vDepth;
+    uniform vec3 uColor;
+    uniform float uOpacity;
+    void main() {
+      vec2 d = gl_PointCoord - vec2(0.5);
+      float r2 = dot(d, d);
+      if (r2 > 0.25) discard;
+      float a = smoothstep(0.25, 0.0, r2) * uOpacity;
+      // Один благородный тон; глубина и освещённость мягко приглушают дальние
+      // точки — как на скульптурном рендере скана, без «неона».
+      float light = mix(0.55, 1.0, vShade) * mix(0.65, 1.0, vDepth);
+      gl_FragColor = vec4(uColor * light, a);
+    }
+  `;
+
+  /** Разбирает CSS-цвет (#rgb / #rrggbb / rgb() / rgba()) в нормализованный [r,g,b] 0..1. */
+  function parseColor(raw, fallback) {
+    const text = (raw || '').trim();
+    const hex = text.match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i);
+    if (hex) {
+      const h = hex[1].length === 3 ? hex[1].replace(/./g, '$&$&') : hex[1];
+      return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
+    }
+    const parts = text.match(/[0-9.]+/g);
+    if (!parts || parts.length < 3) return fallback;
+    return [Number(parts[0]) / 255, Number(parts[1]) / 255, Number(parts[2]) / 255];
+  }
+
+  /** Значение токена DS (CSS custom property) как нормализованный RGB с фолбэком. */
+  function readTokenColor(el, prop, fallback) {
+    return parseColor(getComputedStyle(el).getPropertyValue(prop), fallback);
+  }
+
+  /** Цвет фона секции — тёмный «зал сканера» — как нормализованный RGB. */
+  function readBackground(el) {
+    return parseColor(getComputedStyle(el).backgroundColor, [0.055, 0.066, 0.086]);
+  }
+
+  function createRenderer(gl, cloud) {
+    const compile = (type, src) => {
+      const shader = gl.createShader(type);
+      gl.shaderSource(shader, src);
+      gl.compileShader(shader);
+      if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+        console.warn('[cloud] shader:', gl.getShaderInfoLog(shader));
+        return null;
+      }
+      return shader;
+    };
+
+    const vs = compile(gl.VERTEX_SHADER, VERTEX);
+    const fs = compile(gl.FRAGMENT_SHADER, FRAGMENT);
+    if (!vs || !fs) return null;
+
+    const program = gl.createProgram();
+    gl.attachShader(program, vs);
+    gl.attachShader(program, fs);
+    gl.linkProgram(program);
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+      console.warn('[cloud] link:', gl.getProgramInfoLog(program));
+      return null;
+    }
+    gl.useProgram(program);
+
+    const makeBuffer = (data) => {
+      const buf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
+      return buf;
+    };
+    for (const [data, name, size] of [
+      [cloud.positions, 'aPos', 3],
+      [cloud.shade, 'aShade', 1],
+    ]) {
+      const loc = gl.getAttribLocation(program, name);
+      gl.bindBuffer(gl.ARRAY_BUFFER, makeBuffer(data));
+      gl.enableVertexAttribArray(loc);
+      gl.vertexAttribPointer(loc, size, gl.FLOAT, false, 0, 0);
+    }
+
+    const u = {
+      rot: gl.getUniformLocation(program, 'uRotY'),
+      scale: gl.getUniformLocation(program, 'uScale'),
+      size: gl.getUniformLocation(program, 'uSize'),
+      color: gl.getUniformLocation(program, 'uColor'),
+      opacity: gl.getUniformLocation(program, 'uOpacity'),
+    };
+    // Один благородный тон из токена DS (Warm grey 200) — «камень/серебро» скана.
+    gl.uniform3fv(u.color, readTokenColor(stage, '--ds-grey-200', [0.937, 0.929, 0.914]));
+    gl.uniform1f(u.opacity, 0.92);
+    gl.disable(gl.DEPTH_TEST);
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+
+    const bg = readBackground(stage);
+    let dpr = 1;
+
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = Math.max(1, Math.round(stage.clientWidth * dpr));
+      const h = Math.max(1, Math.round(stage.clientHeight * dpr));
+      if (canvas.width !== w || canvas.height !== h) {
+        canvas.width = w;
+        canvas.height = h;
+      }
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.uniform1f(u.size, 2.6 * dpr);
+      gl.uniform1f(u.scale, 0.92);
+    }
+
+    function draw(rot) {
+      resize();
+      gl.clearColor(bg[0], bg[1], bg[2], 1);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.uniform1f(u.rot, rot);
+      gl.drawArrays(gl.POINTS, 0, cloud.count);
+    }
+
+    return { draw };
+  }
+
+  async function start() {
+    if (!stage || !canvas || !still) return;
+    const gl = canvas.getContext('webgl', { alpha: false, antialias: true });
+    if (!gl) return; // без WebGL остаётся статичный обмер
+
+    try {
+      const img = new Image();
+      img.decoding = 'async';
+      img.src = still.getAttribute('src');
+      await img.decode();
+
+      const off = document.createElement('canvas');
+      off.width = img.naturalWidth;
+      off.height = img.naturalHeight;
+      const ctx = off.getContext('2d', { willReadFrequently: true });
+      if (!ctx) return;
+      ctx.drawImage(img, 0, 0);
+
+      const imageData = ctx.getImageData(0, 0, off.width, off.height);
+      const cloud = buildPointCloud(imageData, {
+        step: chooseStep(off.width, off.height, 60000),
+      });
+      if (cloud.count === 0) return;
+
+      const renderer = createRenderer(gl, cloud);
+      if (!renderer) return;
+      stage.setAttribute('data-live', '');
+
+      const MAX_ROT = 0.5; // ~29°: дальше «плоское» облако читается ребром
+      const HOLD_DELAY = 1600; // пауза после отпускания до авто-возврата, мс
+      const RETURN_MS = 700; // длительность возврата в центр, мс
+      const SWAY_AMP = 0.12; // «дыхание» в покое, рад
+      const SWAY_SPEED = 0.00012;
+      const clamp = (value, lo, hi) => (value < lo ? lo : value > hi ? hi : value);
+      const easeOut = (t) => 1 - (1 - t) ** 3;
+
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      // Драйвер угла: idle (дыхание) → drag → hold (стоит) → return (сам в центр).
+      let phase = 'idle';
+      let rot = reduced ? 0 : Math.sin(performance.now() * SWAY_SPEED) * SWAY_AMP;
+      renderer.draw(rot); // первый кадр сразу — без «пустого» мига после data-live
+
+      let dragging = false;
+      let startX = 0;
+      let startRot = 0;
+      let returnFrom = 0;
+      let returnStart = 0;
+      let holdTimer = 0;
+      let visible = false;
+      let raf = 0;
+
+      const tick = (now) => {
+        if (!reduced && phase === 'idle') {
+          rot = Math.sin(now * SWAY_SPEED) * SWAY_AMP;
+        } else if (!reduced && phase === 'return') {
+          const t = clamp((now - returnStart) / RETURN_MS, 0, 1);
+          rot = returnFrom + (0 - returnFrom) * easeOut(t);
+          if (t >= 1) phase = 'idle';
+        }
+        renderer.draw(rot);
+        raf = visible ? requestAnimationFrame(tick) : 0;
+      };
+
+      const onDown = (event) => {
+        if (event.pointerType === 'mouse' && event.button !== 0) return;
+        dragging = true;
+        phase = 'drag';
+        clearTimeout(holdTimer);
+        startX = event.clientX;
+        startRot = rot;
+        stage.style.cursor = 'grabbing';
+        try {
+          stage.setPointerCapture(event.pointerId);
+        } catch {
+          /* захват указателя не критичен */
+        }
+        if (visible && !raf) raf = requestAnimationFrame(tick);
+      };
+
+      const onMove = (event) => {
+        if (!dragging) return;
+        const width = stage.clientWidth || 1;
+        const dx = event.clientX - startX;
+        // Абсолютное «схватывание»: обратное движение оживает сразу, а на пределе
+        // угол жёстко стоит — контролл «неактивен», без мёртвой зоны.
+        rot = clamp(startRot + (dx / width) * 2 * MAX_ROT, -MAX_ROT, MAX_ROT);
+        if (!visible) renderer.draw(rot); // вне вьюпорта rAF не крутится — рисуем сразу
+      };
+
+      const onUp = (event) => {
+        if (!dragging) return;
+        dragging = false;
+        stage.style.cursor = '';
+        try {
+          stage.releasePointerCapture(event.pointerId);
+        } catch {
+          /* указатель уже отпущен */
+        }
+        phase = 'hold';
+        if (reduced) {
+          renderer.draw(rot);
+          return;
+        }
+        clearTimeout(holdTimer);
+        // Ракурс остаётся; через паузу — плавный авто-возврат в центр.
+        holdTimer = setTimeout(() => {
+          phase = 'return';
+          returnFrom = rot;
+          returnStart = performance.now();
+          if (visible && !raf) raf = requestAnimationFrame(tick);
+        }, HOLD_DELAY);
+      };
+
+      stage.addEventListener('pointerdown', onDown);
+      stage.addEventListener('pointermove', onMove);
+      stage.addEventListener('pointerup', onUp);
+      stage.addEventListener('pointercancel', onUp);
+      window.addEventListener('resize', () => renderer.draw(rot), { passive: true });
+
+      const visibility = new IntersectionObserver((entries) => {
+        visible = entries.some((entry) => entry.isIntersecting);
+        if (visible && !raf) raf = requestAnimationFrame(tick);
+      });
+      visibility.observe(stage);
+    } catch (error) {
+      console.warn('[cloud] WebGL-сцена недоступна, остаётся статичный обмер:', error);
+    }
+  }
+
+  if (stage && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        observer.disconnect();
+        start();
+      },
+      { rootMargin: '360px 0px' }
+    );
+    observer.observe(stage);
+  } else if (stage) {
+    start();
+  }
+</script>
+

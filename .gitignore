@@ -20,3 +20,14 @@ __pycache__/
 
 # Исходники дизайна (10 МБ .fig) — артефакты живут в tools/fig/
 import/
+
+# Исходники лазерного скана FARO ReCap (~4.9 ГБ) — в git не попадают.
+# Веб-ассеты собираются скриптом tools/scan/build-scan-assets.py в src/assets/.
+Новокирочный со сферами/
+
+# Крупные регенерируемые растровые артефакты скана (собираются локально
+# скриптами tools/scan/*; нужен исходник скана 4.9 ГБ). В git — только .webp для
+# сайта; PNG-дубликаты, контактные листы и превью морфинга не тянем.
+src/assets/scan-novokirochny/*.png
+tools/scan/preview-grid.*
+tools/scan/morph-preview.*

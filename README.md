@@ -29,11 +29,13 @@
 | `python3 tools/brand/build-assets.py` | маска логотипа, `apple-touch-icon.png`, `og-image.png` |
 | `node tools/brand/trace.mjs` | трассировка маски в SVG-путь (`logo.path.txt`) |
 | `python3 tools/build-russia-geojson.py` | пересобрать `src/data/russia.geojson` из Natural Earth |
+| `python3 tools/scan/build-scan-assets.py` | ассеты облака точек из скана FARO → `src/assets/scan-novokirochny/` (нужна локальная папка скана) |
+| `node tools/scan/fake-cloud-preview.mjs` | превью «фейкового» облака точек → `tools/scan/fake-cloud-preview.webp` |
 
 ## Структура
 
 ```
-src/pages/index.astro                 главная: hero → юр. прозрачность → статус лицензии → услуги → география → цифры → люди → форма → контакты
+src/pages/index.astro                 главная: hero → юр. прозрачность → статус лицензии → услуги → география → 3D-скан → цифры → люди → форма → контакты
 src/pages/lab.astro                   внутренний стенд: матрица «механика × палитра»
 src/pages/design.astro               витрина дизайн-системы (noindex): цвета, шкала, атомы
 src/pages/privacy.astro               политика обработки ПД (152-ФЗ)
@@ -43,6 +45,7 @@ src/components/Hero.astro             оффер, ГИП+ГАП, SVG-силуэ�
 src/components/Services.astro         3 услуги + широкая CTA-карточка
 src/components/HeritageMap.astro      карта, кластеры, попапы, CTA; variant="lab" — режимы
 src/components/Geography.astro        заголовок, легенда 2 групп, триггеры, список 12 объектов
+src/components/PointCloudTimeline.astro  облако точек: WebGL-сцена + статичный обмер (Фаза 1)
 src/components/Proof.astro            цифры доверия
 src/components/People.astro           Анастасия (МАРХИ+МГСУ) и команда
 src/components/Credentials.astro      юрлицо, СРО, лицензия, специализация, адрес, реквизиты
@@ -53,16 +56,19 @@ src/components/MatrixControls.astro   переключатели осей (то�
 src/components/ui/                    атомы и молекулы DS: Logo, Button, Field, Select,
                                       Badge, Icon, Heading, Text, BrandLockup, ButtonRow
 src/lib/geo.mjs                       разбор/валидация, стадии, кластеры, SVG-проекция
+src/lib/pointcloud.mjs                 генерация «фейкового» облака точек из пикселей скана
 src/lib/site.mjs                      бренд, юрлицо, реквизиты, лицензия, СРО, companyAge(), withBase()
 src/data/russia.geojson               контур РФ + 12 объектов (stage)
 src/data/palettes.mjs                 палитры, механики, подписи статусов и стадий
 src/data/design-system.mjs            цвета/типографика/тени DS + палитра brand
+src/assets/scan-novokirochny/          обзор скана + превью станций (WebP, <300 КБ)
 src/styles/tokens.css                 CSS-переменные палитр + примитивы --ds-*
 src/styles/fonts.css                  @font-face Unbounded/Inter (сабсеты, swap)
 src/styles/base.css                   раскладка, типографика, кнопки, секции, reveal
 src/styles/leaflet-subset.css         сгенерированный subset Leaflet CSS
 tools/                                генератор геоданных, проверки, тесты (geo, DS, site)
 tools/fig/                            извлечение токенов из .fig + артефакты
+tools/scan/                           конвейер ассетов лазерного скана + превью облака
 tools/brand/                          конвейер логотипа и бренд-ассетов
 public/                               favicon.svg, apple-touch-icon.png, og-image.png
 ```

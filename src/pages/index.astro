@@ -8,6 +8,7 @@ import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import Services from '../components/Services.astro';
 import Geography from '../components/Geography.astro';
+import PointCloudTimeline from '../components/PointCloudTimeline.astro';
 import Proof from '../components/Proof.astro';
 import People from '../components/People.astro';
 import Credentials from '../components/Credentials.astro';
@@ -43,6 +44,7 @@ const description = `${SITE.legalName}: ${age} лет на рынке, дейс�
   <LicenceStatus />
   <Services />
   <Geography geo={geo} />
+  <PointCloudTimeline />
   <Proof done={groups.done.length} total={geo.objects.length} />
   <People />
   <LeadForm />
