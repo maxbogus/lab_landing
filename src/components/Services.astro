@@ -3,7 +3,7 @@
  * Services — три направления работ + широкая CTA-карточка.
  * Формулировки опираются на факты из портфеля (лазерное сканирование,
  * ПСД, членство в СРО, авторский надзор), без выдуманных цифр.
- * Статус лицензии здесь не пересказывается: за него отвечает блок «Статус лицензии».
+ * Статус лицензии здесь не пересказывается: за него отвечает блок «Документы».
  */
 const services = [
   {
@@ -15,8 +15,9 @@ const services = [
   {
     tag: 'ПСД · концепция',
     title: 'Концепция приспособления и проектная документация',
-    text: '2–3 сценария использования, задание и концепция, согласование с охраной, ПСД под льготный кредит ДОМ.РФ. Лицензируемые этапы — по статусу лицензии Минкультуры.',
-    note: 'Концепция · ЗКЗ · ГИКЭ · ПСД',
+    text: '2–3 сценария использования, задание и концепция, согласование с охраной, ПСД под льготный кредит ДОМ.РФ.',
+    note: 'Концепция · историко-культурная экспертиза (ГИКЭ) · проектная документация',
+    link: { href: '#documents', label: 'Что входит сейчас → Документы' },
   },
   {
     tag: 'Надзор',
@@ -32,8 +33,7 @@ const services = [
     <span class="kicker">Услуги</span>
     <h2 class="section-title reveal">Что мы делаем</h2>
     <p class="section-intro reveal">
-      Полный цикл по объекту культурного наследия: от обмеров и концепции до ПСД и надзора на стройке.
-      Один подрядчик — одна ответственность за результат.
+      Цикл проектирования по объекту культурного наследия: от обмеров и концепции до ПСД и надзора на стройке.
     </p>
 
     <div class="services">
@@ -43,6 +43,9 @@ const services = [
           <h3 class="service__title">{service.title}</h3>
           <p class="service__text">{service.text}</p>
           <p class="service__note">{service.note}</p>
+          {service.link && (
+            <a class="service__link" href={service.link.href}>{service.link.label}</a>
+          )}
         </article>
       ))}
 
@@ -77,12 +80,10 @@ const services = [
     background: var(--bg-elevated);
     transition:
       border-color 0.2s var(--ease),
-      transform 0.2s var(--ease),
       box-shadow 0.2s var(--ease);
   }
 
   .service.is-visible:hover {
-    transform: translateY(-3px);
     border-color: var(--accent-action);
     box-shadow: 0 16px 40px rgba(0, 0, 0, 0.08);
   }
@@ -120,6 +121,12 @@ const services = [
     color: var(--text-muted);
     font-size: 0.75rem;
     letter-spacing: 0.04em;
+  }
+
+  .service__link {
+    margin-top: 10px;
+    font-size: 0.84rem;
+    font-weight: 600;
   }
 
   .service--wide {

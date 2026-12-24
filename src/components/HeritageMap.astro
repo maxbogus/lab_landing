@@ -44,7 +44,7 @@ const mapData = JSON.stringify({
     variant === 'lab' && (
       <ol class="stages" aria-label="Стадии проекта">
         <li class="stage">Обследование</li>
-        <li class="stage">Концепция / ЗКЗ</li>
+        <li class="stage">Концепция</li>
         <li class="stage">ПСД</li>
         <li class="stage">Реализация</li>
       </ol>
@@ -184,7 +184,11 @@ const mapData = JSON.stringify({
       maxZoom: 7,
       zoomSnap: 0.5,
     });
-    L.control.zoom({ position: 'bottomleft' }).addTo(map);
+    L.control.zoom({
+      position: 'bottomleft',
+      zoomInTitle: 'Приблизить',
+      zoomOutTitle: 'Отдалить',
+    }).addTo(map);
     map.attributionControl.setPrefix(false);
     map.attributionControl.addAttribution('Границы: Natural Earth (public domain)');
 

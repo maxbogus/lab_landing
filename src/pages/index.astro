@@ -11,24 +11,23 @@ import Geography from '../components/Geography.astro';
 import PointCloudTimeline from '../components/PointCloudTimeline.astro';
 import Proof from '../components/Proof.astro';
 import People from '../components/People.astro';
-import Credentials from '../components/Credentials.astro';
-import LicenceStatus from '../components/LicenceStatus.astro';
+import Documents from '../components/Documents.astro';
+import Faq from '../components/Faq.astro';
 import LeadForm from '../components/LeadForm.astro';
 import Contacts from '../components/Contacts.astro';
 import { SITE, companyAge } from '../lib/site.mjs';
-import { groupByStage, parseRussiaGeo } from '../lib/geo.mjs';
+import { parseRussiaGeo } from '../lib/geo.mjs';
 import rawGeo from '../data/russia.geojson?raw';
 
 // Битые данные уронят сборку с понятным сообщением, а не карту в браузере.
 const geo = parseRussiaGeo(rawGeo);
-const groups = groupByStage(geo.objects);
 const locations = new Set(geo.objects.map((object) => object.location)).size;
+const federalCount = geo.objects.filter((object) => object.status === 'okn-federal').length;
 
 const stats = [
   { value: String(geo.objects.length), label: 'объектов в портфеле' },
   { value: String(locations), label: 'городов и регионов' },
-  { value: String(groups.done.length), label: 'реализовано' },
-  { value: '30%', label: 'быстрее проектирование' },
+  { value: String(federalCount), label: 'федеральных ОКН' },
 ];
 
 const age = companyAge();
@@ -40,13 +39,13 @@ const description = `${SITE.legalName}: ${age} лет на рынке, дейс�
   description={description}
 >
   <Hero stats={stats} />
-  <Credentials />
-  <LicenceStatus />
   <Services />
   <Geography geo={geo} />
   <PointCloudTimeline />
-  <Proof done={groups.done.length} total={geo.objects.length} />
+  <Proof />
   <People />
+  <Documents />
+  <Faq total={geo.objects.length} locations={locations} />
   <LeadForm />
   <Contacts />
 </Base>

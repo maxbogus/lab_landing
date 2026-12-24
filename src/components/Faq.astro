@@ -1,0 +1,117 @@
+---
+/**
+ * Faq — частые вопросы (answer-first, AEO).
+ * Ответы опираются на данные сайта (SITE, услуги, блок «Документы»);
+ * разметка FAQPage добавляется в JSON-LD рядом с секцией.
+ * Количество объектов/городов приходит из index.astro, чтобы не расходиться с картой.
+ */
+interface Props {
+  total: number;
+  locations: number;
+}
+
+const { total, locations } = Astro.props;
+
+const faq = [
+  {
+    q: 'Что входит в проектную документацию для объекта культурного наследия?',
+    a: 'Обследование, обмеры (включая лазерное сканирование), концепция приспособления, задание на проектирование и проектная документация (ПСД). Лицензируемые этапы выполняем по статусу лицензии Минкультуры: сейчас — ПСД в части, не требующей лицензии; остальное — после восстановления её действия.',
+  },
+  {
+    q: 'Можно ли получить льготный кредит ДОМ.РФ под ваш проект?',
+    a: 'Мы готовим концепцию и ПСД под требования программы ДОМ.РФ; часть объектов портфеля отмечена как применимая для программы. Границы работ и состав документов под конкретный объект фиксируем письменно до договора.',
+  },
+  {
+    q: 'Что делать, пока лицензия Минкультуры приостановлена?',
+    a: 'До восстановления действия лицензии выполняем работы, не требующие лицензии: обследование, обмеры, лазерное сканирование, концепцию, задание на проектирование и ПСД в нелицензируемой части. Работы по консервации, реставрации, воссозданию и приспособлению инженерных систем — после возобновления лицензии. Границы подтверждаем до договора.',
+  },
+  {
+    q: 'Кто отвечает за проект?',
+    a: 'Главный архитектор и главный инженер проекта — один специалист (Анастасия Богуславская): архитектурные и инженерные решения принимаются в одном цикле. Если экспертиза не пройдена по нашей вине, возвращаем стоимость проекта — условие фиксируется в договоре.',
+  },
+  {
+    q: 'Сколько стоит обследование и проектная документация?',
+    a: 'Стоимость зависит от площади, состава работ и категории объекта. Оставьте заявку — пришлём расчёт в течение 24 часов в рабочие дни.',
+  },
+  {
+    q: 'Вы работаете только в Москве?',
+    a: `Нет, работаем по России: в портфеле ${total} объектов в ${locations} городах и регионах — от Калуги до Иркутска.`,
+  },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map(({ q, a }) => ({
+    '@type': 'Question',
+    name: q,
+    acceptedAnswer: { '@type': 'Answer', text: a },
+  })),
+};
+---
+
+<section class="section" id="faq">
+  <div class="wrap">
+    <span class="kicker">Вопросы</span>
+    <h2 class="section-title reveal">Частые вопросы</h2>
+
+    <div class="faq">
+      {faq.map((item, index) => (
+        <details class="faq__item reveal" style={`transition-delay:${index * 40}ms`}>
+          <summary class="faq__q">{item.q}</summary>
+          <p class="faq__a">{item.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script type="application/ld+json" is:inline set:html={JSON.stringify(faqSchema)} />
+
+<style>
+  .faq {
+    display: grid;
+    gap: 10px;
+  }
+
+  .faq__item {
+    border: 1px solid var(--geo-stroke);
+    border-radius: var(--radius-s);
+    background: var(--bg-elevated);
+  }
+
+  .faq__q {
+    position: relative;
+    padding: 14px 44px 14px 16px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .faq__q::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq__q::after {
+    content: '+';
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--accent-action);
+    font-weight: 700;
+    font-size: 1.1rem;
+  }
+
+  .faq__item[open] .faq__q::after {
+    content: '–';
+  }
+
+  .faq__a {
+    padding: 0 16px 16px;
+    color: var(--text-muted);
+    font-size: 0.88rem;
+    line-height: 1.6;
+  }
+</style>

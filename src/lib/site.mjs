@@ -77,6 +77,8 @@ export const SITE = {
     decision: 'Решение Совета Ассоциации от 07.04.2025',
     status: 'member',
     registryUpdatedAt: '18.11.2026',
+    /** Реестр членов СРО (НОПРИЗ). URL подтвердить у заказчика перед публикацией. */
+    registryUrl: 'https://reestr.nopriz.ru/',
   },
   /**
    * Прекращённое членство того же юрлица (ОГРН/ИНН совпадают). В реестре запись
@@ -120,7 +122,7 @@ export const SITE = {
     email: 'heritage.lab@yandex.ru',
     telegram: 'https://t.me/A_Boguslavskaia',
     telegramLabel: '@A_Boguslavskaia',
-    city: 'Москва',
+    area: 'Работаем по России',
     responseTime: '≤ 24 ч в рабочие дни',
   },
   /** Разработчик сайта — кредит в правом нижнем углу футера. */

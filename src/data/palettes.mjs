@@ -91,7 +91,7 @@ export const VISUALIZATIONS = [
 export const STATUS_LABELS = {
   'okn-federal': 'ОКН федерального значения',
   'okn-regional': 'ОКН регионального значения',
-  concept: 'Концепция / ЗКЗ',
+  concept: 'Концепция',
 };
 
 /** Две группы клиентской легенды: реализовано / в работе. */

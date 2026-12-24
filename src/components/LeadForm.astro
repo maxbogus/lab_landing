@@ -1,6 +1,6 @@
 ---
 /**
- * LeadForm — лид-магнит (чек-лист) + запрос расчёта ПСД.
+ * LeadForm — заявка: расчёт ПСД, чек-лист, документы, разбор, консультация.
  * Статический сайт без бэкенда: заявка формируется в письмо через mailto.
  * Если появится Formspree/вебхук — достаточно заменить обработчик submit.
  * Объект из попапа карты подставляется в скрытое поле через data-lead-object.
@@ -11,8 +11,8 @@ import Field from './ui/Field.astro';
 import Select from './ui/Select.astro';
 
 const topics = [
-  'Чек-лист проверки ОКН',
   'Расчёт стоимости ПСД',
+  'Чек-лист проверки ОКН',
   'Разбор объекта за 15 минут',
   'Копии лицензии и допусков',
   'Консультация по объекту',
@@ -22,25 +22,22 @@ const topics = [
 <section class="section section--surface" id="lead">
   <div class="wrap leadblock">
     <div class="leadblock__text">
-      <span class="kicker">Лид-магнит</span>
-      <h2 class="section-title reveal">
-        Чек-лист проверки ОКН перед покупкой под льготное финансирование ДОМ.РФ
+      <span class="kicker">Первый шаг</span>
+      <h2 class="section-title reveal" data-lead-title>
+        Получить расчёт стоимости ПСД
       </h2>
       <p class="section-intro reveal">
         Каждый месяц простоя объекта культурного наследия — прямые расходы на содержание
         и риск предписаний органов охраны ОКН. Чем позже старт, тем дороже согласования.
-        Что проверить до сделки и какие документы нужны — разберём на 15-минутном звонке.
+        Расскажите, что за объект и на какой он стадии, — оценим объём и сроки.
       </p>
 
       <ul class="leadblock__points">
-        <li>Без звонков «просто узнать про акцию» — только по вашему запросу.</li>
-        <li>Ответ в течение 24 часов в рабочие дни.</li>
         <li>Расчёт ПСД — по площади, составу работ и категории объекта.</li>
       </ul>
 
       <p class="leadblock__contact">
-        Записаться на 15-минутный разбор объекта — заполните форму: покажем реальные сроки
-        и зафиксируем стоимость. Или напишите напрямую:
+        Оставьте заявку — пришлём расчёт и план первого шага. Или напишите напрямую:
         <a href={`mailto:${SITE.contacts.email}`}>{SITE.contacts.email}</a>
         {SITE.contacts.phone && <> · <a href={`tel:${SITE.contacts.phone.replace(/[^\d+]/g, '')}`}>{SITE.contacts.phone}</a></>}
       </p>
@@ -69,8 +66,8 @@ const topics = [
 
       <input type="hidden" name="object" value="" data-lead-object-input />
 
-      <Button class="leadform__submit" type="submit">Получить чек-лист</Button>
-      <p class="leadform__note">* Обязательные поля. Разбор — в рабочие дни, ответ в течение 24 часов.</p>
+      <Button class="leadform__submit" type="submit">Получить расчёт</Button>
+      <p class="leadform__note">* Обязательные поля. Ответ — в рабочие дни, в течение 24 часов.</p>
       <p class="leadform__status" role="status" aria-live="polite" data-lead-status></p>
     </form>
   </div>
@@ -86,8 +83,16 @@ const topics = [
   const objectValue = form?.querySelector('[data-lead-object-value]');
   const topicSelect = form?.querySelector('select[name="topic"]');
   const submitBtn = form?.querySelector('button[type="submit"]');
+  const titleEl = document.querySelector('[data-lead-title]');
+  const TITLES = {
+    'Расчёт стоимости ПСД': 'Получить расчёт стоимости ПСД',
+    'Чек-лист проверки ОКН': 'Получить чек-лист проверки ОКН',
+    'Разбор объекта за 15 минут': 'Разбор объекта за 15 минут',
+    'Копии лицензии и допусков': 'Запросить копии лицензии и допусков',
+    'Консультация по объекту': 'Консультация по вашему объекту',
+  };
 
-  /** Кнопка повторяет выбранный запрос: расчёт, чек-лист или документы. */
+  /** Кнопка и заголовок повторяют выбранный запрос: расчёт, чек-лист или документы. */
   function syncSubmitLabel() {
     if (!submitBtn || !topicSelect) return;
     const topic = topicSelect.value;
@@ -100,6 +105,7 @@ const topics = [
           : topic.includes('лицензии')
             ? 'Запросить документы'
             : 'Отправить заявку';
+    if (titleEl) titleEl.textContent = TITLES[topic] ?? 'Получить расчёт стоимости ПСД';
   }
 
   topicSelect?.addEventListener('change', syncSubmitLabel);

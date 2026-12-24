@@ -20,11 +20,6 @@ const locations = new Set(geo.objects.map((object) => object.location)).size;
 const west = geo.objects.reduce((a, b) => (b.lon < a.lon ? b : a));
 const east = geo.objects.reduce((a, b) => (b.lon > a.lon ? b : a));
 
-const byStatus = geo.objects.reduce((acc, object) => {
-  acc[object.status] = (acc[object.status] ?? 0) + 1;
-  return acc;
-}, {});
-
 const triggers = [
   { value: '−40%', label: 'срок согласования', object: 'ДК «Алюминщик»' },
   { value: '7 → 2', label: 'выездных обследований', object: 'Сентинский храм' },
@@ -40,11 +35,6 @@ const stageOrder = ['done', 'in-progress'];
     <h2 class="section-title reveal">
       {total} объектов в {locations} городах и регионах — от {west.locationGenitive || west.location} до {east.locationGenitive || east.location}
     </h2>
-    <p class="section-intro reveal">
-      {byStatus['okn-federal']} федеральных ОКН, {byStatus['okn-regional']} региональных,
-      {byStatus.concept} концепции приспособления. На карте — реализованные проекты и те, что в работе.
-    </p>
-
     <div class="geo">
       <div class="geo__map">
         <HeritageMap geo={geo} />

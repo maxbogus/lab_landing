@@ -1,0 +1,346 @@
+---
+/**
+ * Documents — документы и статус лицензии в одном блоке.
+ *
+ * Объединяет реквизиты (юрлицо, СРО, лицензия, адрес) и объяснение статуса
+ * лицензии Минкультуры: что можем делать сейчас, что — после восстановления,
+ * и где проверить запись в реестре. Ссылка на реестр — одна на весь блок.
+ *
+ * Статус берётся из SITE.licence.status: после возобновления лицензии тексты
+ * переключаются сами, правки не нужны. История прекращённого членства
+ * (SITE.sroHistory) намеренно не публикуется.
+ */
+import { SITE } from '../lib/site.mjs';
+import Badge from './ui/Badge.astro';
+
+type Tone = 'neutral' | 'primary' | 'success' | 'warning' | 'danger';
+
+interface Row {
+  label: string;
+  value: string;
+  note?: string;
+  wide?: boolean;
+  href?: string;
+  hrefLabel?: string;
+  status?: { tone: Tone; text: string };
+}
+
+const licenceActive = SITE.licence.status === 'active';
+
+const rows: Row[] = [
+  {
+    label: 'Юрлицо',
+    value: SITE.legalName,
+    note: `ОГРН ${SITE.ogrn} · ИНН ${SITE.inn} · КПП ${SITE.kpp}`,
+  },
+  {
+    label: 'СРО',
+    value: `${SITE.sro.name} · № ${SITE.sro.number}`,
+    note: `с ${SITE.sro.since} · является членом`,
+    href: SITE.sro.registryUrl,
+    hrefLabel: 'запись в реестре НОПРИЗ',
+  },
+  {
+    label: 'Лицензия',
+    value: `Минкультуры РФ № ${SITE.licence.number}`,
+    note: `${SITE.licence.registryNumber} · от ${SITE.licence.issuedAt}, переоформлена ${SITE.licence.reissuedAt}`,
+    status: licenceActive
+      ? { tone: 'success', text: 'действует' }
+      : { tone: 'warning', text: `приостановлена с ${SITE.licence.suspendedFrom}` },
+    href: SITE.licence.registryUrl,
+    hrefLabel: `запись № ${SITE.licence.registryId} в реестре Минкультуры`,
+  },
+  {
+    label: 'Специализация',
+    value:
+      'Проектная документация, приспособление ОКН для современного использования, технический надзор',
+    wide: true,
+  },
+  {
+    label: 'Адрес',
+    value: `${SITE.addresses.legal.zip}, ${SITE.addresses.legal.text}`,
+    note: `${SITE.director.position}: ${SITE.director.name}`,
+  },
+  {
+    label: 'Членства',
+    value: SITE.memberships.join(' · '),
+  },
+];
+
+/**
+ * Что статус лицензии значит для объекта: один блок вместо повторений.
+ * Границы «сейчас / после восстановления» — по перечню лицензии (SITE.licence.scope),
+ * помечены как требующие подтверждения заказчиком до договора.
+ */
+const statusItems = licenceActive
+  ? [
+      {
+        title: 'Проектные работы',
+        text: 'Лицензия действует: проектная документация и технический надзор по перечню лицензии. Договор — с действующим членом СРО проектировщиков.',
+      },
+      {
+        title: 'Проверка записи',
+        text: `Периодическое подтверждение соответствия — до ${SITE.licence.validUntil}. Запись в реестре — по ссылке выше.`,
+      },
+    ]
+  : [
+      {
+        title: 'Сейчас',
+        text: 'Обследование, обмеры, лазерное сканирование, концепция приспособления, задание на проектирование и ПСД в части, не требующей лицензии Минкультуры.',
+      },
+      {
+        title: 'После восстановления лицензии',
+        text: 'Проектная документация по консервации, реставрации и воссозданию ОКН, а также ПСД и технадзор по приспособлению инженерных систем — по перечню лицензии.',
+      },
+      {
+        title: 'Статус приказа',
+        text: `Приказ ${SITE.licence.suspensionOrder}; периодическое подтверждение — до ${SITE.licence.validUntil}.`,
+      },
+    ];
+
+/** Реквизиты для договора: не в первом экране, но в один клик. */
+const requisites: [string, string][] = [
+  ['Полное наименование', SITE.legalNameFull],
+  ['СРО', `${SITE.sro.fullName} · № ${SITE.sro.number}`],
+  ['Расчётный счёт', SITE.bank.account],
+  ['Банк', SITE.bank.name],
+  ['БИК', SITE.bank.bik],
+  ['Корр. счёт', SITE.bank.corrAccount],
+];
+---
+
+<section class="section" id="documents">
+  <div class="wrap">
+    <span class="kicker">Документы</span>
+    <h2 class="section-title reveal">Документы и статус лицензии</h2>
+    <p class="section-intro reveal">
+      {SITE.legalNameFull}. Реквизиты, членство в СРО и лицензия Минкультуры — со ссылками на реестры.
+    </p>
+
+    <ul class="credentials">
+      {rows.map((row, index) => (
+        <li
+          class:list={['credentials__row', { 'credentials__row--wide': row.wide }, 'reveal']}
+          style={`transition-delay:${index * 40}ms`}
+        >
+          <span class="credentials__label">{row.label}</span>
+          <span class="credentials__value">{row.value}</span>
+          {(row.note || row.status || row.href) && (
+            <span class="credentials__aside">
+              {row.note && <span class="credentials__note">{row.note}</span>}
+              {row.status && <Badge tone={row.status.tone} mono>{row.status.text}</Badge>}
+              {row.href && (
+                <a
+                  class="credentials__link"
+                  href={row.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {row.hrefLabel ?? 'подробнее'} →
+                </a>
+              )}
+            </span>
+          )}
+        </li>
+      ))}
+    </ul>
+
+    <div class="documents__status reveal">
+      <h3 class="documents__status-title">Что это значит для вашего объекта</h3>
+      <ul class="documents__list">
+        {statusItems.map((item, index) => (
+          <li class="documents__item" style={`transition-delay:${index * 60}ms`}>
+            <h4 class="documents__item-title">{item.title}</h4>
+            <p class="documents__item-text">{item.text}</p>
+          </li>
+        ))}
+      </ul>
+      {!licenceActive && (
+        <p class="documents__marker">
+          Границы работ уточняются под объект и подтверждаются до договора.
+        </p>
+      )}
+    </div>
+
+    <details class="credentials__details reveal">
+      <summary class="credentials__summary">Полные реквизиты для договора</summary>
+      <dl class="credentials__dl">
+        {requisites.map(([term, value]) => (
+          <div class="credentials__pair">
+            <dt>{term}</dt>
+            <dd>{value}</dd>
+          </div>
+        ))}
+      </dl>
+    </details>
+
+    <p class="credentials__cta">
+      Нужны копии лицензии и допусков для банка или заявки ДОМ.РФ?
+      <a href="#lead" data-lead-topic="Копии лицензии и допусков">Запросить документы →</a>
+    </p>
+  </div>
+</section>
+
+<style>
+  .credentials {
+    display: grid;
+    gap: 10px;
+  }
+
+  .credentials__row {
+    display: grid;
+    grid-template-columns: 140px minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: 6px 18px;
+    padding: 14px 16px;
+    border: 1px solid var(--geo-stroke);
+    border-radius: var(--radius-s);
+    background: var(--bg-elevated);
+    align-items: baseline;
+  }
+
+  .credentials__row--wide {
+    grid-template-columns: 140px minmax(0, 1fr);
+  }
+
+  .credentials__row--wide .credentials__aside {
+    grid-column: 2;
+  }
+
+  .credentials__label {
+    color: var(--text-muted);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .credentials__value {
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+
+  .credentials__aside {
+    display: grid;
+    gap: 6px;
+    justify-items: start;
+  }
+
+  /* Бейдж приходит из атома Badge: длинный статус не должен обрезаться на мобильном. */
+  .credentials__aside :global(.badge) {
+    white-space: normal;
+  }
+
+  .credentials__note {
+    color: var(--text-muted);
+    font-size: 0.82rem;
+  }
+
+  .credentials__link {
+    font-size: 0.78rem;
+  }
+
+  .documents__status {
+    display: grid;
+    gap: 12px;
+    margin-top: 18px;
+    padding: clamp(16px, 2.4vw, 24px);
+    border: 1px solid var(--geo-stroke);
+    border-radius: var(--radius-m);
+    background: var(--bg-elevated);
+  }
+
+  .documents__status-title {
+    font-size: 1rem;
+  }
+
+  .documents__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+  }
+
+  .documents__item {
+    padding: 12px 14px;
+    border: 1px solid var(--geo-stroke);
+    border-left: 2px solid var(--accent-action);
+    border-radius: var(--radius-s);
+    background: var(--bg-surface);
+  }
+
+  .documents__item-title {
+    margin-bottom: 4px;
+    font-size: 0.9rem;
+  }
+
+  .documents__item-text {
+    color: var(--text-muted);
+    font-size: 0.84rem;
+    line-height: 1.55;
+  }
+
+  .documents__marker {
+    color: var(--text-muted);
+    font-size: 0.78rem;
+    font-style: italic;
+  }
+
+  .credentials__details {
+    margin-top: 18px;
+    border: 1px solid var(--geo-stroke);
+    border-radius: var(--radius-s);
+    background: var(--bg-elevated);
+  }
+
+  .credentials__summary {
+    padding: 12px 16px;
+    color: var(--accent-action);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .credentials__dl {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 10px 24px;
+    margin: 0;
+    padding: 4px 16px 16px;
+  }
+
+  .credentials__pair {
+    display: grid;
+    gap: 2px;
+  }
+
+  .credentials__pair dt {
+    color: var(--text-muted);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .credentials__pair dd {
+    margin: 0;
+    font-size: 0.88rem;
+    font-weight: 600;
+  }
+
+  .credentials__cta {
+    margin-top: 18px;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+
+  @media (max-width: 760px) {
+    .credentials__row,
+    .credentials__row--wide {
+      grid-template-columns: 1fr;
+      gap: 4px;
+    }
+
+    .credentials__row--wide .credentials__aside {
+      grid-column: auto;
+    }
+  }
+</style>

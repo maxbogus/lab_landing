@@ -63,6 +63,15 @@ a {
 
 .section {
   padding-block: clamp(56px, 8vw, 96px);
+  /* Ниже первого экрана секции рендерятся по мере приближения к вьюпорту. */
+  content-visibility: auto;
+  contain-intrinsic-size: auto 640px;
+}
+
+/* Секция облака точек зависит от реальных размеров трека при инициализации —
+   её пропускаем, чтобы не сбить расчёт pin-скролла. */
+.cloud {
+  content-visibility: visible;
 }
 
 .section--surface {
@@ -243,5 +252,13 @@ a {
 
   .btn:hover {
     transform: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root[data-palette] {
+    --text-muted: var(--text-primary);
+    --text-subtle: var(--text-primary);
+    --geo-stroke: var(--text-primary);
   }
 }
