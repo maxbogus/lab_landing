@@ -6,8 +6,11 @@
  *  1) по умолчанию (и без JS) виден статичный обзор скана — обычный <img>;
  *  2) когда секция подходит к вьюпорту, из тех же пикселей собирается «облако»
  *     (src/lib/pointcloud.mjs) и рисуется WebGL-сценой одним благородным тоном —
- *     скульптурный рендер скана, без «разлёта» и неона. Вращается перетаскиванием
- *     (мышь/палец) в пределах дуги ±~30°; отпустишь — через паузу вернётся в центр.
+ *     скульптурный рендер скана, без «разлёта» и неона. Захват крутит облако в
+ *     пределах дуги ±~57°; отпустишь — через паузу вернётся в центр («дыхания»
+ *     в покое нет);
+ *  3) скролл-параллакс (десктоп, без reduced-motion): карточка «прилипает» и
+ *     растёт до фуллскрина на середине трека, затем уменьшается обратно.
  *
  * Тяжёлый WebGL не грузится на первом экране: инициализация — по
  * IntersectionObserver, поэтому картинка — не LCP. При ошибке/без WebGL
@@ -31,32 +34,63 @@ const { variant = 'sales' } = Astro.props;
       Лазерный сканер сшивает станции «по сферам» в единую модель здания — точный
       цифровой слепок объекта, с которого начинается проект приспособления.
     </p>
+  </div>
 
-    <figure class="cloud__stage" data-cloud-stage>
-      <img
-        class="cloud__still"
-        src={overview.src}
-        width={overview.width}
-        height={overview.height}
-        alt="Облако точек: результат лазерного сканирования здания на Новокирочном переулке"
-        loading="lazy"
-        decoding="async"
-      />
-      <canvas class="cloud__canvas" data-cloud-canvas aria-hidden="true"></canvas>
-      <p class="cloud__meta" aria-hidden="true">8 станций · ~200 млн точек · сшивка по сферам</p>
-    </figure>
+  <div class="cloud__track" data-cloud-track>
+    <div class="cloud__viewport" data-cloud-viewport>
+      <figure class="cloud__stage" data-cloud-stage>
+        <img
+          class="cloud__still"
+          src={overview.src}
+          width={overview.width}
+          height={overview.height}
+          alt="Облако точек: результат лазерного сканирования здания на Новокирочном переулке"
+          loading="lazy"
+          decoding="async"
+        />
+        <canvas class="cloud__canvas" data-cloud-canvas aria-hidden="true"></canvas>
+        <p class="cloud__meta" aria-hidden="true">8 станций · ~200 млн точек · сшивка по сферам</p>
+      </figure>
+    </div>
   </div>
 </section>
 
 <style>
+  .cloud__track {
+    position: relative;
+  }
+
+  /* Пин включается JS-классом cloud--pin только на десктопе и без reduced-motion:
+     трек получает запас по высоте, а вьюпорт «прилипает» и центрирует карточку. */
+  .cloud--pin .cloud__track {
+    height: 240vh;
+  }
+
+  .cloud--pin .cloud__viewport {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+  }
+
   .cloud__stage {
     /* Тёмный «зал сканера»: точки светлые, поэтому панель не из светлой палитры
        UI. Локальный токен, чтобы сцена и фон не расходились. */
     --cloud-bg: #0e1116;
+    /* Та же ширина, что у .wrap: карточка не расползается, пока не включён фуллскрин. */
+    width: min(100% - 32px, var(--container));
     position: relative;
-    margin: clamp(24px, 4vw, 40px) 0 0;
+    margin: clamp(24px, 4vw, 40px) auto 0;
     border: 1px solid var(--geo-stroke);
-    border-radius: var(--radius-l);
+    /* На фуллскрине скругление и рамка гаснут (--cloud-zoom 0→1 задаёт скролл). */
+    border-radius: calc(var(--radius-l) * (1 - var(--cloud-zoom, 0)));
+    border-color: color-mix(
+      in srgb,
+      var(--geo-stroke) calc((1 - var(--cloud-zoom, 0)) * 100%),
+      transparent
+    );
     overflow: hidden;
     background: var(--cloud-bg);
     isolation: isolate;
@@ -64,6 +98,10 @@ const { variant = 'sales' } = Astro.props;
     touch-action: pan-y;
     user-select: none;
     -webkit-user-select: none;
+  }
+
+  .cloud--pin .cloud__stage {
+    will-change: transform;
   }
 
   .cloud__still {
@@ -105,6 +143,7 @@ const { variant = 'sales' } = Astro.props;
     font-size: 0.7rem;
     letter-spacing: 0.02em;
     pointer-events: none;
+    opacity: calc(1 - var(--cloud-zoom, 0));
   }
 
   @media (max-width: 640px) {
@@ -241,17 +280,23 @@ const { variant = 'sales' } = Astro.props;
 
     const bg = readBackground(stage);
     let dpr = 1;
+    let cover = 1;
 
     function resize() {
       dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const w = Math.max(1, Math.round(stage.clientWidth * dpr));
-      const h = Math.max(1, Math.round(stage.clientHeight * dpr));
+      const cw = Math.max(1, stage.clientWidth);
+      const ch = Math.max(1, stage.clientHeight);
+      // Канвас рендерится в разрешении фуллскрина (cover), а карточку показывает
+      // CSS scale(): при зуме точки не мылятся и буфер не пересоздаётся на скролле.
+      cover = Math.max(window.innerWidth / cw, window.innerHeight / ch);
+      const w = Math.max(1, Math.round(cw * cover * dpr));
+      const h = Math.max(1, Math.round(ch * cover * dpr));
       if (canvas.width !== w || canvas.height !== h) {
         canvas.width = w;
         canvas.height = h;
       }
       gl.viewport(0, 0, canvas.width, canvas.height);
-      gl.uniform1f(u.size, 2.6 * dpr);
+      gl.uniform1f(u.size, 2.6 * dpr * cover);
       gl.uniform1f(u.scale, 0.92);
     }
 
@@ -294,18 +339,19 @@ const { variant = 'sales' } = Astro.props;
       if (!renderer) return;
       stage.setAttribute('data-live', '');
 
-      const MAX_ROT = 0.5; // ~29°: дальше «плоское» облако читается ребром
+      // Захват крутит облако шире, чем в первой версии (±~57°). Дальше плоское
+      // облако читается ребром, поэтому это настраиваемая константа.
+      const MAX_ROT = 1.0;
       const HOLD_DELAY = 1600; // пауза после отпускания до авто-возврата, мс
       const RETURN_MS = 700; // длительность возврата в центр, мс
-      const SWAY_AMP = 0.12; // «дыхание» в покое, рад
-      const SWAY_SPEED = 0.00012;
       const clamp = (value, lo, hi) => (value < lo ? lo : value > hi ? hi : value);
       const easeOut = (t) => 1 - (1 - t) ** 3;
 
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      // Драйвер угла: idle (дыхание) → drag → hold (стоит) → return (сам в центр).
+      // «Дыхания» в покое нет: сцена стоит, пока её не крутят. Фазы: idle → drag →
+      // hold (стоит) → return (сам в центр).
       let phase = 'idle';
-      let rot = reduced ? 0 : Math.sin(performance.now() * SWAY_SPEED) * SWAY_AMP;
+      let rot = 0;
       renderer.draw(rot); // первый кадр сразу — без «пустого» мига после data-live
 
       let dragging = false;
@@ -314,19 +360,18 @@ const { variant = 'sales' } = Astro.props;
       let returnFrom = 0;
       let returnStart = 0;
       let holdTimer = 0;
-      let visible = false;
       let raf = 0;
 
       const tick = (now) => {
-        if (!reduced && phase === 'idle') {
-          rot = Math.sin(now * SWAY_SPEED) * SWAY_AMP;
-        } else if (!reduced && phase === 'return') {
-          const t = clamp((now - returnStart) / RETURN_MS, 0, 1);
-          rot = returnFrom + (0 - returnFrom) * easeOut(t);
-          if (t >= 1) phase = 'idle';
-        }
+        const t = clamp((now - returnStart) / RETURN_MS, 0, 1);
+        rot = returnFrom * (1 - easeOut(t));
         renderer.draw(rot);
-        raf = visible ? requestAnimationFrame(tick) : 0;
+        if (t >= 1) {
+          phase = 'idle';
+          raf = 0;
+          return;
+        }
+        raf = requestAnimationFrame(tick);
       };
 
       const onDown = (event) => {
@@ -334,6 +379,10 @@ const { variant = 'sales' } = Astro.props;
         dragging = true;
         phase = 'drag';
         clearTimeout(holdTimer);
+        if (raf) {
+          cancelAnimationFrame(raf);
+          raf = 0;
+        }
         startX = event.clientX;
         startRot = rot;
         stage.style.cursor = 'grabbing';
@@ -342,7 +391,6 @@ const { variant = 'sales' } = Astro.props;
         } catch {
           /* захват указателя не критичен */
         }
-        if (visible && !raf) raf = requestAnimationFrame(tick);
       };
 
       const onMove = (event) => {
@@ -352,7 +400,7 @@ const { variant = 'sales' } = Astro.props;
         // Абсолютное «схватывание»: обратное движение оживает сразу, а на пределе
         // угол жёстко стоит — контролл «неактивен», без мёртвой зоны.
         rot = clamp(startRot + (dx / width) * 2 * MAX_ROT, -MAX_ROT, MAX_ROT);
-        if (!visible) renderer.draw(rot); // вне вьюпорта rAF не крутится — рисуем сразу
+        renderer.draw(rot);
       };
 
       const onUp = (event) => {
@@ -365,17 +413,14 @@ const { variant = 'sales' } = Astro.props;
           /* указатель уже отпущен */
         }
         phase = 'hold';
-        if (reduced) {
-          renderer.draw(rot);
-          return;
-        }
+        if (reduced) return; // без анимации возврата: ракурс остаётся
         clearTimeout(holdTimer);
         // Ракурс остаётся; через паузу — плавный авто-возврат в центр.
         holdTimer = setTimeout(() => {
           phase = 'return';
           returnFrom = rot;
           returnStart = performance.now();
-          if (visible && !raf) raf = requestAnimationFrame(tick);
+          if (!raf) raf = requestAnimationFrame(tick);
         }, HOLD_DELAY);
       };
 
@@ -384,15 +429,77 @@ const { variant = 'sales' } = Astro.props;
       stage.addEventListener('pointerup', onUp);
       stage.addEventListener('pointercancel', onUp);
       window.addEventListener('resize', () => renderer.draw(rot), { passive: true });
-
-      const visibility = new IntersectionObserver((entries) => {
-        visible = entries.some((entry) => entry.isIntersecting);
-        if (visible && !raf) raf = requestAnimationFrame(tick);
-      });
-      visibility.observe(stage);
     } catch (error) {
       console.warn('[cloud] WebGL-сцена недоступна, остаётся статичный обмер:', error);
     }
+  }
+
+  // --- Scroll-параллакс: карточка → фуллскрин → карточка --------------------
+  // Прогресс трека p (0→1) ведёт «колокол» zoom (0→1→0): карточка растёт до
+  // фуллскрина и обратно. Скролл масштабирует только через CSS transform; сама
+  // WebGL-сцена не перерисовывается (канвас уже в разрешении cover).
+  const section = stage?.closest('.cloud');
+  const track = section?.querySelector('[data-cloud-track]');
+  const clamp01 = (value) => (value < 0 ? 0 : value > 1 ? 1 : value);
+  const smoothstep = (t) => t * t * (3 - 2 * t);
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const wideScreen = window.matchMedia('(min-width: 768px)');
+
+  let pinActive = false;
+  let pinRaf = 0;
+  let pinQueued = false;
+
+  function applyPin() {
+    pinQueued = false;
+    if (!pinActive || !stage || !track) return;
+    const range = track.offsetHeight - window.innerHeight;
+    if (range <= 0) return;
+    const p = clamp01(-track.getBoundingClientRect().top / range);
+    const tri = 1 - Math.abs(2 * p - 1); // 0 → 1 → 0
+    const zoom = smoothstep(tri);
+    if (zoom < 0.001) {
+      stage.style.transform = '';
+      stage.style.removeProperty('--cloud-zoom');
+      return;
+    }
+    const cw = Math.max(1, stage.clientWidth);
+    const ch = Math.max(1, stage.clientHeight);
+    const cover = Math.max(window.innerWidth / cw, window.innerHeight / ch);
+    stage.style.transform = `scale(${(1 + zoom * (cover - 1)).toFixed(4)})`;
+    stage.style.setProperty('--cloud-zoom', zoom.toFixed(3));
+  }
+
+  function onPinScroll() {
+    if (pinQueued) return;
+    pinQueued = true;
+    pinRaf = requestAnimationFrame(applyPin);
+  }
+
+  function syncPin() {
+    const should = Boolean(stage && track) && !reducedMotion.matches && wideScreen.matches;
+    if (should !== pinActive) {
+      pinActive = should;
+      section?.classList.toggle('cloud--pin', pinActive);
+      if (pinActive) {
+        window.addEventListener('scroll', onPinScroll, { passive: true });
+      } else {
+        window.removeEventListener('scroll', onPinScroll);
+        if (pinRaf) cancelAnimationFrame(pinRaf);
+        pinQueued = false;
+        if (stage) {
+          stage.style.transform = '';
+          stage.style.removeProperty('--cloud-zoom');
+        }
+      }
+    }
+    if (pinActive) applyPin();
+  }
+
+  if (stage && track) {
+    reducedMotion.addEventListener('change', syncPin);
+    wideScreen.addEventListener('change', syncPin);
+    window.addEventListener('resize', syncPin, { passive: true });
+    syncPin();
   }
 
   if (stage && 'IntersectionObserver' in window) {
