@@ -31,3 +31,8 @@ import/
 src/assets/scan-novokirochny/*.png
 tools/scan/preview-grid.*
 tools/scan/morph-preview.*
+
+# Внутренний каталог объектов (реальные адреса, ссылки на папки, служебные
+# объекты). В публичный репозиторий не коммитим — см. правило 01-safety.
+ledger/
+

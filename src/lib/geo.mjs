@@ -6,7 +6,7 @@
  * В бандл клиента не попадает — клиент получает уже нормализованный payload.
  */
 
-const KNOWN_STATUSES = new Set(['okn-federal', 'okn-regional', 'concept']);
+const KNOWN_STATUSES = new Set(['okn-federal', 'okn-regional', 'concept', 'okn', 'other']);
 
 /** Стадии жизненного цикла: две группы клиентской легенды. */
 export const KNOWN_STAGES = new Set(['done', 'in-progress']);

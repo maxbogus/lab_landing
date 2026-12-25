@@ -413,6 +413,15 @@ const mapData = JSON.stringify({
     fill: var(--marker-concept);
   }
 
+  /* Категория не уточнена (новые объекты) — нейтральный цвет. */
+  .map .object-marker--okn {
+    fill: var(--marker-okn-regional);
+  }
+
+  .map .object-marker--other {
+    fill: var(--marker-concept);
+  }
+
   .cluster-marker {
     display: grid;
     place-items: center;

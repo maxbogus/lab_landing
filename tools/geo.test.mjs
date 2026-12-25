@@ -141,13 +141,13 @@ test('silhouetteToSvg строит путь и маркеры внутри viewB
   }
 });
 
-test('боевые данные: 12 объектов, 6 реализовано, 6 в работе, Москва — кластер', () => {
+test('боевые данные: 35 объектов, 19 реализовано, 16 в работе, Москва — кластер', () => {
   const geo = parseRussiaGeo(readFileSync(join(root, 'src/data/russia.geojson'), 'utf8'));
 
-  assert.equal(geo.objects.length, 12);
+  assert.equal(geo.objects.length, 35);
   const groups = groupByStage(geo.objects);
-  assert.equal(groups.done.length, 6);
-  assert.equal(groups['in-progress'].length, 6);
+  assert.equal(groups.done.length, 19);
+  assert.equal(groups['in-progress'].length, 16);
   assert.equal(new Set(geo.objects.map((o) => o.location)).size, 10);
   assert.ok(
     geo.objects.every((o) => o.locationGenitive),
@@ -156,10 +156,12 @@ test('боевые данные: 12 объектов, 6 реализовано, 
 
   const clusters = clusterObjects(geo.objects, 0.25);
   assert.equal(clusters.length, 10);
-  const moscow = clusters.find((c) => c.objects.length === 3);
+  // Все московские объекты (и старые, и новые) склеиваются в один кластер.
+  const moscow = clusters.find((c) => c.objects.length > 3);
   assert.ok(moscow);
-  assert.deepEqual(
-    moscow.objects.map((o) => o.id).sort(),
-    ['gitis', 'mosconsv', 'ryabushinsky']
-  );
+  assert.equal(moscow.objects.length, 26);
+  assert.ok(moscow.objects.every((o) => o.location === 'Москва'));
+  for (const id of ['gitis', 'mosconsv', 'ryabushinsky']) {
+    assert.ok(moscow.objects.some((o) => o.id === id), `в кластере должен быть ${id}`);
+  }
 });

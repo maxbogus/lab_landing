@@ -33,7 +33,7 @@ src/lib/pointcloud.mjs       buildPointCloud из пикселей скана (m
 src/lib/cloud.mjs            parsePointCloud: LAS/LAZ → облако через laz-perf (WASM) — Фаза 2
 src/lib/site.mjs             SITE (юрлицо/реквизиты/лицензия/СРО/контакты),
                              companyAge(), licenceIsActive(), withBase()
-src/data/russia.geojson      контур РФ + 12 объектов со stage
+src/data/russia.geojson      контур РФ + 35 объектов со stage
 src/data/palettes.mjs        палитры, механики, STATUS_LABELS, STAGE_LABELS
 src/data/design-system.mjs   цвета/типографика/тени DS + BRAND_PALETTE (основная палитра)
 src/styles/                  fonts.css, tokens.css (палитры + --ds-*), base.css, leaflet-subset.css
@@ -71,11 +71,11 @@ node tools/scan/morph-frames.mjs       # анимация морфинга «с�
 
 - Контракт: `id, name, location, lat, lon, year, status, stage, domRfEligible,
   description, businessValue, ctaText`.
-- `status`: `okn-federal | okn-regional | concept`.
+- `status`: `okn-federal | okn-regional | concept | okn | other` (`okn` — ОКН, категория не уточнена; `other` — не-ОКН).
 - `stage`: `done | in-progress` — две группы клиентской легенды.
 - Валидация на сборке: неизвестные статусы/стадии, точки вне контура, пустая группа → ошибка.
-- Кластеризация: `clusterObjects(objects, 0.25)` на сборке; три объекта Москвы — один маркер.
-- Генератор `tools/build-russia-geojson.py` содержит синхронизированную копию 12 объектов.
+- Кластеризация: `clusterObjects(objects, 0.25)` на сборке; все московские объекты — один маркер.
+- Генератор `tools/build-russia-geojson.py` содержит синхронизированную копию 35 объектов.
 
 ## Конвенции
 
@@ -131,4 +131,4 @@ node tools/scan/morph-frames.mjs       # анимация морфинга «с�
 2. Подтверждение почтового адреса и ОГРН банка (в карточке была пропущена цифра).
 3. Фото Анастасии, PDF чек-листа.
 4. Подтверждение членства в СХР, если оно есть: без документов не публикуется.
-5. Факты по 4 новым объектам (что именно делали, эффект) — сейчас нейтральный текст.
+5. Категории ОКН (федеральный/региональный) новых объектов не проставлены — общий статус `okn`; уточнить. Факты по 4 нейтральным объектам: 3 заполнены из папок (Рябушинские, ГИТИС, ЦИРК), у `mosconsv` папки нет — остаётся нейтральным.

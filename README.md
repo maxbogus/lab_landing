@@ -44,7 +44,7 @@ src/components/Navigation.astro       липкая шапка + мобильно
 src/components/Hero.astro             оффер, ГИП+ГАП, SVG-силуэт РФ
 src/components/Services.astro         3 услуги + широкая CTA-карточка
 src/components/HeritageMap.astro      карта, кластеры, попапы, CTA; variant="lab" — режимы
-src/components/Geography.astro        заголовок, легенда 2 групп, триггеры, список 12 объектов
+src/components/Geography.astro        заголовок, легенда 2 групп, триггеры, список всех объектов
 src/components/PointCloudTimeline.astro  облако точек: WebGL-сцена + статичный обмер (Фаза 1)
 src/components/Proof.astro            цифры доверия
 src/components/People.astro           Анастасия (МАРХИ+МГСУ) и команда
@@ -58,7 +58,7 @@ src/components/ui/                    атомы и молекулы DS: Logo, B
 src/lib/geo.mjs                       разбор/валидация, стадии, кластеры, SVG-проекция
 src/lib/pointcloud.mjs                 генерация «фейкового» облака точек из пикселей скана
 src/lib/site.mjs                      бренд, юрлицо, реквизиты, лицензия, СРО, companyAge(), withBase()
-src/data/russia.geojson               контур РФ + 12 объектов (stage)
+src/data/russia.geojson               контур РФ + 35 объектов (stage)
 src/data/palettes.mjs                 палитры, механики, подписи статусов и стадий
 src/data/design-system.mjs            цвета/типографика/тени DS + палитра brand
 src/assets/scan-novokirochny/          обзор скана + превью станций (WebP, <300 КБ)
@@ -111,7 +111,7 @@ python3 tools/brand/build-assets.py && node tools/brand/trace.mjs
   "lat": 55.7564,
   "lon": 37.60423,
   "year": "XIX век",
-  "status": "okn-regional",      // okn-federal | okn-regional | concept
+  "status": "okn",               // okn-federal | okn-regional | concept | okn | other
   "stage": "done",              // done | in-progress
   "domRfEligible": false,
   "description": "…",
@@ -124,13 +124,13 @@ python3 tools/brand/build-assets.py && node tools/brand/trace.mjs
 
 - `status` и `stage` входят в белые списки;
 - каждая точка лежит внутри контура РФ;
-- обе группы легенды непустые (`done=6`, `in-progress=6`);
+- обе группы легенды непустые (`done=19`, `in-progress=16`);
 - цифры в заголовках и легенде считаются из данных, а не хардкодятся.
 
-Близкие точки кластеризуются на сборке (`clusterObjects`, порог 0.25°): три московских
-объекта показываются одним маркером «Москва · 3 объекта» со списком в попапе.
+Близкие точки кластеризуются на сборке (`clusterObjects`, порог 0.25°): все московские
+объекты показываются одним маркером «Москва · 26 объектов» со списком в попапе.
 
-`tools/build-russia-geojson.py` содержит синхронизированный список объектов (12 шт., со `stage`).
+`tools/build-russia-geojson.py` содержит синхронизированный список объектов (35 шт., со `stage`).
 Правьте данные либо в geojson, либо в генераторе — и держите их согласованными.
 
 ## Контент и юридические заметки
